@@ -5,3 +5,11 @@
 - Pourquoi : reconstruire le besoin depuis les données, justifier chaque distracteur et replanifier sans transformer la réserve finale en aléa disponible ; volumes fictifs, aucun minimum universel en litres.
 - SVG/relecture : méthode, journal et décision distincts, totaux inconnus ; quatre nouveaux rendus FR/EN inspectés, variantes générées, calculs directs/inverses et sens technique relus.
 - Sources consultées le 01/10/2026 : IR033, 27 questions/75 min — [AMC1 ARA.FCL.300(b), tableau IR](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67) ; seuil 75 % — [FCL.025(b)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=4) ; protection de la réserve — [NCO.OP.125(b), AMC3, révision mars 2026](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596). Ces références ne constituent pas une calibration des QCM.
+
+## IR_040_001 — terminé
+
+- Conservé : explications physiologiques existantes, structure et identifiants ; énoncé et choix pertinents de Q7.
+- Modifié : objectif, prérequis, distinction observation/diagnostic et cas de surveillance ; Q13 réalignée FR/EN, accents réparés, hypothèses concurrentes et informations manquantes explicitées.
+- Pourquoi : relier les mécanismes aux indices, choisir une barrière et reconnaître ce que les informations ne prouvent pas.
+- SVG : chronologie et sources séparées du schéma de cours ; quatre nouveaux rendus FR/EN inspectés, sans cause ni capteur correct désigné.
+- Relecture/sources : aucun diagnostic médical déduit ; IR040, 35 questions/60 min — [AMC1 ARA.FCL.300(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67) ; seuil 75 % — [FCL.025(b)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=4), consultés le 01/10/2026 ; aucune valeur médicale réglementaire ajoutée.
