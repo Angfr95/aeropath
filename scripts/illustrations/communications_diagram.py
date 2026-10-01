@@ -15,4 +15,4 @@ def draw(s, t, en):
     s.text(935,340,t('Vérifier l’indicatif','Check callsign'),21,anchor='middle')
     s.text(935,385,t('Clarifier tout doute','Clarify any doubt'),21,anchor='middle')
     s.wrap(95,530,t('Niveau, cap, vitesse, QNH, piste, code SSR : vérifier les éléments de sécurité.','Level, heading, speed, QNH, runway, SSR code: verify safety-related items.'),1000,24,line=32)
-    s.text(95,620,t('SERA.8015(e) • Schéma de principe, pas une transcription radio complète.','SERA.8015(e) • Principle diagram, not a complete radio transcript.'),18,MUTED)
+    s.text(95,595,t('SERA.8015(e) • Schéma de principe, pas une transcription radio complète.','SERA.8015(e) • Principle diagram, not a complete radio transcript.'),18,MUTED)

@@ -54,15 +54,8 @@ def taf(s,t,en):
 
 
 def professional_com(s,t,en):
-    s.text(65,215,t('Dossier de dialogue : conserver les éléments non modifiés','Dialogue brief: retain unchanged items'),23,CYAN)
-    rows=[('1','AER452',t('Cap 220 · 4 000 ft · 170 kt','Heading 220 · 4,000 ft · 170 kt')),
-          ('2','AER425',t('Vitesse 160 kt','Speed 160 kt')),
-          ('3','AER452',t('Cap 230 · maintenez 3 000 ft','Heading 230 · maintain 3,000 ft'))]
-    for i,(n,who,msg) in enumerate(rows):
-        y=255+90*i;s.rect(65,y,1070,72,'#1c344b',radius=10)
-        s.text(85,y+43,n,23,AMBER);s.text(150,y+43,who,23,CYAN);s.text(385,y+43,msg,23,WHITE)
-    s.wrap(65,555,t('Pour chaque ligne : à qui ? Quel paramètre change ? Que reste-t-il à appliquer ?',
-                    'For each line: who is addressed? Which item changes? What remains in force?'),1020,23,AMBER)
+    from communications_diagram import draw
+    draw(s,t,en)
 
 
 def sensors(s,t,en):
