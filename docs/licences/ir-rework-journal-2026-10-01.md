@@ -21,3 +21,11 @@
 - Pourquoi : reconstruire la géométrie, traiter le vent et reconnaître données incompatibles ou informations manquantes.
 - SVG : méthode et exercice distincts ; quatre rendus FR/EN inspectés, angle droit vérifié, hauteur intermédiaire et distance laissées inconnues.
 - Relecture/sources : calculs directs/inverses et réciproques vérifiés ; IR062, 44 questions/60 min — [AMC1 ARA.FCL.300(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67) ; seuil 75 % — [FCL.025(b)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=4), consultés le 01/10/2026 ; distances et altitudes d'exercice fictives.
+
+## IR_062_002 — terminé
+
+- Conservé : principes LOC/glide path, exemple de pente du cours, limites d'interception et identifiants.
+- Modifié : origine du profil, modes armé/actif, 15 QCM FR/EN ; Q1 conserve le nouveau profil, Q11 combine deux GS de durées différentes, Q15 oppose des erreurs de référence et de portée crédibles.
+- Pourquoi : combiner référence verticale, géométrie, GS et validité du guidage sans confondre calcul et autorisation.
+- SVG : nouveau profil distinct du cours ; quatre rendus FR/EN inspectés, hauteur et altitude inconnues, aucune solution affichée.
+- Relecture/sources : calculs par taux et distances recoupés, hypothèses explicites ; IR062, 44 questions/60 min — [AMC1 ARA.FCL.300(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67) ; seuil 75 % — [FCL.025(b)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=4), consultés le 01/10/2026 ; profil et contrainte chiffrée fictifs, sans minimum opérationnel universel.
