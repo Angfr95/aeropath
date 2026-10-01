@@ -1497,7 +1497,7 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
-('18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Coordonnées, routes et temps UTC', 'Coordinates, tracks and UTC', '**Objectif :** Résoudre et vérifier les exercices de coordonnées, routes et temps utc.
+('18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Coordonnées, routes et temps UTC', 'Coordinates, tracks and UTC', '**Objectif :** L’élève peut transformer un dossier de coordonnées en distances, calculer caps et vitesses sol avec le vent, réviser une arrivée UTC et préciser les limites du modèle.
 
 ## Lire les coordonnées
 
@@ -1505,27 +1505,47 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 
 La latitude mesure l’angle au nord ou au sud de l’équateur ; la longitude l’angle à l’est ou à l’ouest du méridien origine. Dans le modèle sphérique d’exercice, 1 minute de latitude vaut environ 1 NM ; 1 degré de latitude vaut 60 NM. Deux points du même méridien séparés de 2°30′ de latitude sont distants d’environ 150 NM. Ne pas appliquer directement cette règle à une différence de longitude hors de l’équateur.
 
+### Lire avant de calculer
+Convertir degrés/minutes par degrés + minutes/60, ou travailler entièrement en minutes d’arc. Les minutes ne sont pas des centièmes de degré. Identifier les hémisphères et le trajet imposé : à longitude constante, une latitude nord croissante correspond à une route vraie vers le nord. Les coordonnées fixent des points, pas une durée ni une route autorisée. Les distances du chapitre utilisent une sphère d’exercice ; une route opérationnelle demande les données et contraintes appropriées.
+
 ## Distance sur un parallèle
 
 Sur un parallèle de latitude φ, distance ≈ 60 × différence de longitude en degrés × cos φ, en NM. À 60° de latitude, cos φ = 0,5 : 4° de longitude représentent 120 NM le long du parallèle. Cette distance n’est généralement pas celle de l’orthodromie entre les points. Vérifier le passage du méridien 180° : entre 179°E et 179°W, le petit écart est 2°, pas 358°.
+
+### Pourquoi le cosinus ?
+Le rayon du cercle parallèle vaut R cos φ : sa circonférence et la longueur d’un degré de longitude diminuent donc avec cos φ. La latitude reste constante sur la branche considérée. Ne pas appliquer cette formule seule à deux points de latitudes différentes ni remplacer une orthodromie par le parallèle. Dans un dossier à plusieurs branches, calculer chaque distance selon sa géométrie, puis utiliser sa propre vitesse sol. Conserver les décimales jusqu’à l’arrondi final des horaires.
 
 ## Orthodromie et loxodromie
 
 Sur une sphère, l’arc mineur de grand cercle donne la plus courte distance entre deux points non antipodaux. Une loxodromie coupe les méridiens sous un angle constant : sa route vraie est constante. Sur une projection de Mercator, elle apparaît droite, alors qu’une orthodromie est généralement courbe. Les méridiens et l’équateur sont des cas particuliers de grands cercles. Pour une route orthodromique, la route vraie change généralement en cours de trajet.
 
+### Géométrie et exécution d’une route
+La loxodromie fixe la route vraie au sol, pas le cap de l’avion : un vent changeant impose d’ajuster le cap pour rester sur cette route. Sur une orthodromie, même le vent inchangé doit être recomposé par rapport à la route locale qui varie. Une ligne droite sur Mercator ne prouve ni une distance minimale ni un temps minimal. Un passage imposé par un point intermédiaire ne peut pas être supprimé par un argument de plus courte distance ; les coordonnées seules ne permettent pas de conclure à une clairance ou à l’absence d’obstacles.
+
 ## Conventions de cap et temps
 
-Dans les exercices, route magnétique = route vraie − déclinaison Est, ou + déclinaison Ouest ; normaliser entre 000° et 359°. Le cap nécessite ensuite une correction de vent. Pour UTC, conserver la date lors du passage de minuit : 23:40 + 1 h 35 = 01:15 le lendemain. La rotation terrestre de 15° par heure donne une différence de temps solaire, pas automatiquement le fuseau civil, qui suit des choix administratifs.
+Dans les exercices, route magnétique = route vraie − déclinaison Est, ou + déclinaison Ouest ; normaliser entre 000° et 359°. Calculer le cap vrai avec un vent exprimé en référence vraie, puis convertir ce cap en magnétique ; ne pas confondre cap et route. Pour UTC, conserver la date lors du passage de minuit : 23:40 + 1 h 35 = 01:15 le lendemain. La rotation terrestre de 15° par heure donne une différence de temps solaire, pas automatiquement le fuseau civil, qui suit des choix administratifs.
+
+### Construire le triangle, puis le journal de navigation
+Le vecteur sol est la somme du vecteur air et du vent. Le vent est nommé par sa **provenance** : un vent du nord pousse vers le sud. Dans les exercices, directions du vent et routes sont vraies, TAS et vent constants par branche. Orienter le nez vers le vent pour annuler le déplacement traversier.
+
+En composantes le long de la route : noter Wtr le vent **vers la droite** (signé) et Wlong le vent dans le sens de la route (positif arrière, négatif face). Avec δ = cap vrai − route vraie, TAS sin δ = −Wtr. Sur la solution de marche avant, GS = TAS cos δ + Wlong. Il faut |Wtr|<TAS et GS>0 pour cette solution. Pour un vent purement traversier de module W, |δ|=arcsin(W/TAS), GS=√(TAS²−W²) ; pour un vent aligné, δ=0 et GS=TAS±W. Ne pas retrancher un vent traversier entier à TAS. Utiliser la calculatrice en degrés.
+
+**Exemple guidé indépendant :** branche de 84 NM vers l’ouest, TAS 160 kt, vent provenant du 000° vrai à 32 kt, déclinaison 5° Est. Le vent pousse vers le sud ; le nez doit viser au nord de l’ouest. δ=+arcsin(32/160)=+11,54° ; cap vrai 281,54°, cap magnétique 276,54°. GS=√(160²−32²)=156,77 kt ; durée=60×84/156,77=32,15 min. Contrôle vectoriel : la composante air vers le nord vaut 32 kt et annule le vent ; la composante restante est vers l’ouest. Une déviation compas n’est pas une déclinaison : il faudrait une correction supplémentaire pour demander un cap compas.
+
+Établir une ligne par branche : coordonnées → trajet → distance → route vraie → vent/cap vrai/GS → cap magnétique → temps. Somme des temps en minutes, puis ajout à UTC avec la date. En vol, remplacer le temps prévu des branches terminées par le temps réel ; recalculer seulement les branches restantes avec leurs nouveaux vents. Une heure civile d’ouverture nécessite le décalage UTC applicable à la date ; la longitude ne le fournit pas.
 
 **Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. La matière 061 comporte 55 questions en 135 minutes dans le tableau EASA cité. Ce chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.
 
 ## Références
 
-- [EASA — programme Part-FCL](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=8)
+- [EASA — recueil Aircrew / Part-FCL](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no)
 - [EASA — format de la matière, AMC1 ARA.FCL.300(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67)
 - [FAA PHAK — navigation](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation)
+- [NOAA — Mercator et loxodromie](https://www.nauticalcharts.noaa.gov/learn/nautical-cartography.html)
+- [FAA PHAK, chapitre 16 — triangle des vitesses](https://www.faa.gov/sites/faa.gov/files/18_phak_ch16.pdf)
 
-**Support de révision ATPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Solve and cross-check exercises on coordinates, tracks and utc.
+**Support de révision ATPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** The learner can turn a coordinate dossier into distances, calculate headings and groundspeeds with wind, revise a UTC arrival and state the model limitations.
 
 ## Read coordinates
 
@@ -1533,149 +1553,201 @@ Dans les exercices, route magnétique = route vraie − déclinaison Est, ou + d
 
 Latitude measures angle north or south of the equator; longitude measures angle east or west of the prime meridian. In the exercise’s spherical model, one minute of latitude is approximately 1 NM; one degree is 60 NM. Two points on the same meridian separated by 2°30′ latitude are approximately 150 NM apart. Do not directly apply this rule to longitude differences away from the equator.
 
+### Read before calculating
+Convert degrees/minutes using degrees + minutes/60, or work entirely in arcminutes. Minutes are not hundredths of a degree. Identify hemispheres and the specified path: at constant longitude, increasing north latitude means a true track towards north. Coordinates establish points, not duration or an authorised route. Chapter distances use a training sphere; operational routing needs appropriate data and constraints.
+
 ## Distance along a parallel
 
 Along a parallel at latitude φ, distance ≈ 60 × longitude difference in degrees × cos φ, in NM. At latitude 60°, cos φ = 0.5: 4° longitude represents 120 NM along the parallel. This generally differs from great-circle distance between the points. Check the 180° meridian crossing: between 179°E and 179°W, the smaller difference is 2°, not 358°.
+
+### Why the cosine?
+A latitude circle has radius R cos φ, so its circumference and the length of one degree of longitude shrink with cos φ. Latitude stays constant on that leg. Do not use this formula alone for points at different latitudes or substitute a parallel for a great circle. In a multi-leg dossier, calculate each distance using its geometry and then its own groundspeed. Keep decimals until the final time rounding.
 
 ## Great circle and rhumb line
 
 On a sphere, the minor great-circle arc gives the shortest distance between two non-antipodal points. A rhumb line crosses meridians at a constant angle: its true course is constant. On a Mercator chart it appears straight, while a great circle generally curves. Meridians and the equator are special great-circle cases. True course generally changes along a great-circle route.
 
+### Geometry and flying the route
+A rhumb line fixes true ground track, not aircraft heading: changing wind requires heading adjustments to stay on track. Along a great circle, even unchanged wind must be resolved against the changing local track. A straight line on Mercator proves neither minimum distance nor minimum time. A required intermediate fix cannot be removed on shortest-distance grounds; coordinates alone establish neither clearance nor obstacle freedom.
+
 ## Heading and time conventions
 
-In these exercises, magnetic course = true course − east variation, or + west variation; normalise between 000° and 359°. Heading then requires wind correction. For UTC, retain the date across midnight: 23:40 + 1 h 35 = 01:15 next day. Earth’s rotation of 15° per hour gives a solar-time difference, not automatically the civil time zone, which follows administrative choices.
+In these exercises, magnetic course = true course − east variation, or + west variation; normalise between 000° and 359°. Calculate true heading using wind in the true reference, then convert that heading to magnetic; distinguish heading from ground track. For UTC, retain the date across midnight: 23:40 + 1 h 35 = 01:15 next day. Earth’s rotation of 15° per hour gives a solar-time difference, not automatically the civil time zone, which follows administrative choices.
+
+### Build the wind triangle, then the navigation log
+Ground velocity is air velocity plus wind. Wind is named for where it comes **from**: north wind moves air south. Exercise wind directions and tracks are true, with constant TAS and wind on each leg. Point the nose into wind to cancel cross-track motion.
+
+Resolve components along the track: let Wcross be wind **towards the right** (signed) and Walong wind along track (positive tailwind, negative headwind). With δ = true heading − true track, TAS sin δ = −Wcross. For the forward-flight solution, GS = TAS cos δ + Walong. This solution requires |Wcross|<TAS and GS>0. For pure crosswind of magnitude W, |δ|=arcsin(W/TAS), GS=√(TAS²−W²); for aligned wind, δ=0 and GS=TAS±W. Do not subtract the whole crosswind from TAS. Use degree mode on the calculator.
+
+**Independent guided example:** 84 NM westbound leg, TAS 160 kt, wind from 000° true at 32 kt, variation 5° east. Wind pushes south, so the nose must point north of west. δ=+arcsin(32/160)=+11.54°; true heading 281.54°, magnetic heading 276.54°. GS=√(160²−32²)=156.77 kt; time=60×84/156.77=32.15 min. Vector check: the 32 kt northward air component cancels wind; the remaining component points west. Compass deviation is not variation: a compass heading would need a further correction.
+
+Use a row per leg: coordinates → path → distance → true track → wind/true heading/GS → magnetic heading → time. Add times in minutes, then add to UTC with its date. In flight, replace planned times for completed legs with actual times; recalculate only remaining legs with their new winds. A civil opening time needs the UTC offset applicable on the date; longitude does not provide it.
 
 **Practice format:** 15 chapter MCQs, four choices and one correct answer. Subject 061 has 55 questions in 135 minutes in the cited EASA table. This chapter covers only part of the subject and is not a full paper. EASA framework, including with English or US/British units.
 
 ## References
 
-- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=8)
+- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no)
 - [Reference 2](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67)
 - [Reference 3](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation)
+- [Reference 4](https://www.nauticalcharts.noaa.gov/learn/nautical-cartography.html)
+- [Reference 5](https://www.faa.gov/sites/faa.gov/files/18_phak_ch16.pdf)
 
-**ATPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 3, 1, 1, 35, '["ATPL", "mcq-four-options"]', '["Résoudre et vérifier les exercices de coordonnées, routes et temps utc."]')
+**ATPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 3, 1, 1, 35, '["ATPL", "mcq-four-options"]', '["L’élève peut transformer un dossier de coordonnées en distances, calculer caps et vitesses sol avec le vent, réviser une arrivée UTC et préciser les limites du modèle."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2bc663d9-0000-4000-8000-00002bc663d9', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Lire les coordonnées', 3, 3, 'Sur un même méridien, écart de latitude 2°30′. Distance sphérique approximative ?
+('2bc663d9-0000-4000-8000-00002bc663d9', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Lire les coordonnées', 3, 3, 'Annexe : lire A et B. Quelle distance et quelle direction vraie décrit la branche méridienne AB dans le modèle sphérique ?
 
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'On one meridian, latitude difference 2°30′. Approximate spherical distance?
+![Dossier](/illustrations/atpl-061-001-route-log.svg)', 'Annex: read A and B. What distance and true direction describe meridian leg AB in the spherical model?
 
-![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["150 NM", "230 NM", "120 NM", "30 NM"]', '["150 NM", "230 NM", "120 NM", "30 NM"]', '150 NM', '2,5 × 60 = 150 NM.
+![Dossier](/illustrations/en/atpl-061-001-route-log.svg)', '["50 NM vers le nord", "90 NM vers le nord", "54 NM vers le nord", "60 NM vers le nord"]', '["50 NM northbound", "90 NM northbound", "54 NM northbound", "60 NM northbound"]', '50 NM vers le nord', '52°00′−51°10′=0°50′, donc 50 NM. La longitude est identique et la latitude nord augmente. 90 soustrait 5200−5110 comme des minutes ; 54 lit 51°10′ comme 51,10° ; 60 ignore les dix minutes initiales. Le temps exige ensuite la vitesse sol.
 
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', '2.5 × 60 = 150 NM.
-
-![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
-ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
-
-INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2bc663da-0000-4000-8000-00002bc663da', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Lire les coordonnées', 3, 3, 'Une minute de latitude correspond approximativement à…', 'One minute of latitude corresponds approximately to…', '["60 NM", "1 degré", "1 km exactement", "1 NM"]', '["60 NM", "1 degree", "Exactly 1 km", "1 NM"]', '1 NM', 'Approximation du modèle sphérique de navigation.
-
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Approximation of the spherical navigation model.
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', '52°00′−51°10′=0°50′, hence 50 NM. Longitude is unchanged and north latitude increases. 90 subtracts 5200−5110 as minutes; 54 reads 51°10′ as 51.10°; 60 ignores the initial ten minutes. Time then needs groundspeed.
 
 ![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2bc6679c-0000-4000-8000-00002bc6679c', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Distance sur un parallèle', 3, 3, 'Latitude 60°, écart de longitude 4°, cos 60° = 0,5. Distance le long du parallèle ?', 'Latitude 60°, longitude difference 4°, cos 60° = 0.5. Distance along the parallel?', '["480 NM", "60 NM", "120 NM", "240 NM"]', '["480 NM", "60 NM", "120 NM", "240 NM"]', '120 NM', '60 × 4 × 0,5 = 120 NM.
+('2bc663da-0000-4000-8000-00002bc663da', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Lire les coordonnées', 3, 3, 'Dans le modèle sphérique du cours, une minute d’arc de latitude représente approximativement quelle distance ?', 'In the course’s spherical model, approximately what distance does one arcminute of latitude represent?', '["60 NM", "1/60 NM", "1 km", "1 NM"]', '["60 NM", "1/60 NM", "1 km", "1 NM"]', '1 NM', 'Une minute de latitude représente environ 1 NM dans ce modèle. 60 NM correspond à un degré ; 1/60 NM divise une seconde fois par 60 et correspond à une seconde d’arc du modèle ; 1 km confond mille nautique et kilomètre. Cette règle ne s’étend pas directement aux minutes de longitude hors équateur.
 
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', '60 × 4 × 0.5 = 120 NM.
-
-![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
-ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
-
-INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2bc6679d-0000-4000-8000-00002bc6679d', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Distance sur un parallèle', 3, 3, 'À l’équateur, 4° de longitude représentent approximativement…', 'At the equator, 4° longitude represents approximately…', '["960 NM", "240 NM", "120 NM", "4 NM"]', '["960 NM", "240 NM", "120 NM", "4 NM"]', '240 NM', 'cos 0° = 1 : 60 × 4 = 240 NM.
-
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'cos 0° = 1: 60 × 4 = 240 NM.
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'One latitude minute represents about 1 NM in this model. 60 NM is a degree; 1/60 NM divides by 60 again and corresponds to one arcsecond in the model; 1 km confuses nautical miles and kilometres. This rule does not directly apply to longitude minutes away from the equator.
 
 ![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2bc6679e-0000-4000-8000-00002bc6679e', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Distance sur un parallèle', 3, 3, 'Entre 179°E et 179°W, le plus petit écart de longitude est…', 'Between 179°E and 179°W, the smaller longitude difference is…', '["2°", "358°", "180°", "0°"]', '["2°", "358°", "180°", "0°"]', '2°', 'On traverse le méridien 180° sur 2°.
+('2bc6679c-0000-4000-8000-00002bc6679c', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Distance sur un parallèle', 3, 3, 'Annexe : BC suit le parallèle indiqué. Utiliser le cosinus fourni. Quelle distance à 0,1 NM près ?
 
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'The short crossing of the 180° meridian spans 2°.
+![Dossier](/illustrations/atpl-061-001-route-log.svg)', 'Annex: BC follows the stated parallel. Use the supplied cosine. What distance to 0.1 NM?
 
-![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
-ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+![Dossier](/illustrations/en/atpl-061-001-route-log.svg)', '["341,1 NM", "136,7 NM", "129,3 NM", "210,0 NM"]', '["341.1 NM", "136.7 NM", "129.3 NM", "210.0 NM"]', '129,3 NM', 'À l’ouest, 008°20′ à 004°50′ donne 3°30′=3,5°. d=60×3,5×0,6157=129,297 NM. 210 omet cos φ ; 341,1 divise par cos φ ; 136,7 traite les minutes comme centièmes (8,20−4,50=3,70). Ce résultat concerne le parallèle imposé, pas une orthodromie libre.
 
-INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2bc6679f-0000-4000-8000-00002bc6679f', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Distance sur un parallèle', 3, 3, 'La formule 60 × Δlongitude × cos latitude donne ici…', 'Here, 60 × Δlongitude × cos latitude gives…', '["Toujours la plus courte distance", "La vitesse sol", "Une distance verticale", "La distance le long du parallèle"]', '["Always the shortest distance", "Groundspeed", "Vertical distance", "Distance along the parallel"]', 'La distance le long du parallèle', 'Ne pas confondre parallèle et grand cercle.
-
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Do not confuse a parallel with a great circle.
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'West longitudes 008°20′ to 004°50′ differ by 3°30′=3.5°. d=60×3.5×0.6157=129.297 NM. 210 omits cos φ; 341.1 divides by cos φ; 136.7 treats minutes as hundredths (8.20−4.50=3.70). This is for the specified parallel, not an unrestricted great circle.
 
 ![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2bc66b61-0000-4000-8000-00002bc66b61', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Orthodromie et loxodromie', 3, 3, 'La plus courte route sur une sphère entre deux points non antipodaux suit…', 'The shortest spherical route between two non-antipodal points follows…', '["Toute loxodromie", "Une route magnétique toujours constante", "L’arc mineur de grand cercle", "Tout parallèle"]', '["Any rhumb line", "An always-constant magnetic course", "The minor great-circle arc", "Any parallel"]', 'L’arc mineur de grand cercle', 'C’est la propriété géométrique de l’orthodromie.
+('2bc6679d-0000-4000-8000-00002bc6679d', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Distance sur un parallèle', 3, 3, 'Annexe, vent initial : après calcul de la distance BC, quelle durée sur BC à 0,1 min près ?
 
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'This is the geometric property of a great circle.
+![Dossier](/illustrations/atpl-061-001-route-log.svg)', 'Annex, initial wind: after calculating BC distance, what BC duration to 0.1 min?
 
-![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
-ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+![Dossier](/illustrations/en/atpl-061-001-route-log.svg)', '["66,3 min", "40,8 min", "45,6 min", "51,7 min"]', '["66.3 min", "40.8 min", "45.6 min", "51.7 min"]', '40,8 min', 'BC va vers l’est ; le vent du 270° est arrière : GS=170+20=190 kt. Distance 129,297 NM, donc 60×129,297/190=40,831 min. 45,6 utilise TAS ; 51,7 inverse le vent (150 kt) ; 66,3 utilise 210 NM sans cosinus. Conserver les décimales pour l’horaire total.
 
-INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2bc66b62-0000-4000-8000-00002bc66b62', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Orthodromie et loxodromie', 3, 3, 'Une loxodromie conserve…', 'A rhumb line maintains…', '["Une vitesse constante", "Un angle constant avec les méridiens", "La plus courte distance dans tous les cas", "Une latitude constante dans tous les cas"]', '["Constant speed", "A constant angle to meridians", "The shortest distance in every case", "Constant latitude in every case"]', 'Un angle constant avec les méridiens', 'Sa route vraie est constante.
-
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Its true course is constant.
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'BC goes east; wind from 270° is a tailwind: GS=170+20=190 kt. Distance 129.297 NM, so 60×129.297/190=40.831 min. 45.6 uses TAS; 51.7 reverses wind (150 kt); 66.3 uses 210 NM without the cosine. Retain decimals for total timing.
 
 ![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2bc66b63-0000-4000-8000-00002bc66b63', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Orthodromie et loxodromie', 3, 3, 'Sur une carte Mercator, une loxodromie apparaît…', 'On a Mercator chart, a rhumb line appears…', '["Droite", "Toujours circulaire", "Toujours sinusoïdale", "Invisible"]', '["Straight", "Always circular", "Always sinusoidal", "Invisible"]', 'Droite', 'C’est une propriété de cette projection.
+('2bc6679e-0000-4000-8000-00002bc6679e', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Distance sur un parallèle', 3, 3, 'Autre dossier : deux points à 48°N, longitudes 175°40′E et 177°50′W. Parcours court le long du parallèle par le méridien 180° ; cos48°=0,6691. Distance au NM près ?', 'Separate dossier: two points at 48°N, longitudes 175°40′E and 177°50′W. Short path along the parallel across 180°; cos48°=0.6691. Distance to the nearest NM?', '["261 NM", "87 NM", "390 NM", "285 NM"]', '["261 NM", "87 NM", "390 NM", "285 NM"]', '261 NM', 'Écart court : 4°20′ jusqu’à 180°, puis 2°10′, soit 6°30′=6,5°. Distance=60×6,5×0,6691=260,949 NM. 87 soustrait les magnitudes et obtient 2°10′ ; 390 omet cos φ ; 285 obtient à tort 7,10° après calcul décimal 180−175,40+180−177,50. Franchir 180° ne change pas automatiquement la date UTC.
 
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'This is a property of the projection.
-
-![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
-ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
-
-INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2bc66b64-0000-4000-8000-00002bc66b64', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Orthodromie et loxodromie', 3, 3, 'En suivant une orthodromie générale, la route vraie…', 'Along a general great-circle route, true course…', '["Est toujours constante", "Est toujours 090°", "Est identique au vent", "Change généralement"]', '["Is always constant", "Is always 090°", "Equals the wind direction", "Generally changes"]', 'Change généralement', 'La convergence des méridiens intervient.
-
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Meridian convergence matters.
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Short difference: 4°20′ to 180°, then 2°10′, totalling 6°30′=6.5°. Distance=60×6.5×0.6691=260.949 NM. 87 subtracts magnitudes to get 2°10′; 390 omits cos φ; 285 wrongly obtains 7.10° by decimal arithmetic 180−175.40+180−177.50. Crossing 180° does not automatically change the UTC date.
 
 ![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('4d0774b3-0000-4000-8000-00004d0774b3', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Conventions de cap et temps', 3, 3, 'Route vraie 100°, déclinaison 8° Est. Route magnétique selon la convention donnée ?', 'True course 100°, variation 8° east. Magnetic course using the stated convention?', '["082°", "100°", "092°", "108°"]', '["082°", "100°", "092°", "108°"]', '092°', 'Est : soustraire 8°.
+('2bc6679f-0000-4000-8000-00002bc6679f', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Distance sur un parallèle', 3, 3, 'Pour la liaison directe A–C, on propose la formule de distance sur un parallèle. Quelle analyse est correcte ?
 
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'East: subtract 8°.
+![Dossier](/illustrations/atpl-061-001-route-log.svg)', 'For direct A–C, the parallel-distance formula is proposed. Which analysis is correct?
 
-![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
-ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+![Dossier](/illustrations/en/atpl-061-001-route-log.svg)', '["Deux longitudes Ouest nécessitent leur somme dans la formule", "Le cosinus de latitude n’est utilisable qu’à l’équateur", "Prendre la latitude moyenne suffit pour une distance A–C exacte", "Les latitudes diffèrent : la formule seule ne décrit pas A–C"]', '["Two west longitudes require adding them in the formula", "The latitude cosine can only be used at the equator", "Using mean latitude is enough for an exact A–C distance", "Latitudes differ: this formula alone does not describe A–C"]', 'Les latitudes diffèrent : la formule seule ne décrit pas A–C', 'La formule décrit un arc de latitude constante, alors que A et C n’ont pas la même latitude. Deux longitudes Ouest se soustraient ici ; le cosinus réduit justement la longueur hors équateur ; la latitude moyenne ne rétablit pas la composante nord–sud manquante. Définir et calculer le trajet A–C approprié.
 
-INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('4d0774b4-0000-4000-8000-00004d0774b4', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Conventions de cap et temps', 3, 3, 'Route vraie 005°, déclinaison 10° Est. Route magnétique normalisée ?', 'True course 005°, variation 10° east. Normalised magnetic course?', '["350°", "355°", "015°", "005°"]', '["350°", "355°", "015°", "005°"]', '355°', '5 − 10 = −5°, soit 355°.
-
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', '5 − 10 = −5°, equivalent to 355°.
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'The formula describes a constant-latitude arc, but A and C have different latitudes. Two west longitudes are subtracted here; the cosine specifically reduces length away from the equator; mean latitude does not restore the missing north–south component. Define and calculate the appropriate A–C path.
 
 ![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('4d0774b5-0000-4000-8000-00004d0774b5', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Conventions de cap et temps', 3, 3, 'Départ 23:40 UTC, durée 1 h 35. Arrivée UTC ?', 'Departure 23:40 UTC, duration 1 h 35. Arrival UTC?', '["01:15 le lendemain", "01:15 le même jour", "00:75 le lendemain", "22:05 le même jour"]', '["01:15 next day", "01:15 same day", "00:75 next day", "22:05 same day"]', '01:15 le lendemain', 'Additionner la durée et conserver le changement de date.
+('2bc66b61-0000-4000-8000-00002bc66b61', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Orthodromie et loxodromie', 3, 3, 'Le dossier impose un passage par B. Un logiciel propose l’arc mineur A–C, plus court que A–B–C sur la sphère. Quel usage de cette information est justifié ?', 'The dossier requires passage through B. Software proposes the minor A–C arc, shorter than A–B–C on the sphere. What use of this information is justified?', '["Déduire une arrivée plus tôt sans recalculer le vent", "Conserver les temps AB–BC pour le nouveau trajet direct", "Comparer la géométrie, puis vérifier toute modification de route", "Remplacer AB–BC puisque la distance calculée est moindre"]', '["Infer earlier arrival without recalculating wind", "Keep AB–BC times for the new direct path", "Compare geometry, then verify any route amendment", "Replace AB–BC because calculated distance is shorter"]', 'Comparer la géométrie, puis vérifier toute modification de route', 'La distance minimale est une propriété géométrique, pas une autorisation de supprimer B. Le changement exige vérification des contraintes et, s’il est retenu, de nouveaux vents et temps. Distance moindre ne suffit pas à prouver temps moindre ; les temps de l’ancienne route ne s’appliquent pas à la nouvelle.
 
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Add duration and retain the date change.
-
-![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
-ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
-
-INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('4d0774b6-0000-4000-8000-00004d0774b6', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Conventions de cap et temps', 3, 3, '30° de longitude correspondent à quelle différence de temps solaire ?', '30° longitude corresponds to which solar-time difference?', '["30 min", "4 h", "15 h", "2 h"]', '["30 min", "4 h", "15 h", "2 h"]', '2 h', '30/15 = 2 h.
-
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', '30/15 = 2 h.
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Minimum distance is a geometric property, not permission to omit B. A change needs constraint checks and, if adopted, new wind and time calculations. Shorter distance alone does not prove shorter time; old-route times do not apply to the new route.
 
 ![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('4d0774b7-0000-4000-8000-00004d0774b7', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Conventions de cap et temps', 3, 3, 'Peut-on déduire automatiquement l’heure civile d’un lieu de sa longitude seule ?', 'Can civil time automatically be determined from longitude alone?', '["Oui, en été uniquement", "Oui, si la latitude est connue", "Non", "Oui, sans exception"]', '["Yes, only in summer", "Yes, if latitude is known", "No", "Yes, without exception"]', 'Non', 'Fuseaux et heure saisonnière suivent des règles administratives.
+('2bc66b62-0000-4000-8000-00002bc66b62', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Orthodromie et loxodromie', 3, 3, 'Quelle grandeur une loxodromie conserve-t-elle par définition ?', 'Which quantity does a rhumb line maintain by definition?', '["Le rapport constant entre TAS et vitesse sol", "L’angle de la route vraie avec les méridiens", "Le cap vrai de l’avion malgré un vent changeant", "L’angle de la route avec les méridiens magnétiques"]', '["A constant ratio of TAS to groundspeed", "True-track angle to the meridians", "Aircraft true heading despite changing wind", "Track angle to magnetic meridians"]', 'L’angle de la route vraie avec les méridiens', 'La définition porte sur la direction du trajet par rapport au nord vrai local. Le cap dépend du vent ; la référence magnétique dépend de la déclinaison ; TAS/GS dépend du triangle des vitesses. Aucun de ces trois éléments n’est fixé par la géométrie loxodromique.
 
-![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Time zones and seasonal time follow administrative rules.
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'The definition concerns path direction relative to local true north. Heading depends on wind; magnetic reference depends on variation; TAS/GS depends on the wind triangle. Rhumb-line geometry fixes none of those three quantities.
+
+![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('2bc66b63-0000-4000-8000-00002bc66b63', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Orthodromie et loxodromie', 3, 3, 'BC est dessiné comme un segment horizontal sur une carte Mercator, à la latitude de l’annexe. Quelle interprétation convient au trajet vers C ?
+
+![Dossier](/illustrations/atpl-061-001-route-log.svg)', 'BC is drawn as a horizontal segment on a Mercator chart at the annex latitude. Which interpretation fits travel towards C?
+
+![Dossier](/illustrations/en/atpl-061-001-route-log.svg)', '["Parallèle, route vraie 090°, loxodromie", "Grand cercle, route vraie 090°, orthodromie", "Parallèle, route magnétique 090°, loxodromie", "Parallèle, route vraie 270°, loxodromie"]', '["Parallel, true track 090°, rhumb line", "Great circle, true track 090°, great-circle route", "Parallel, magnetic track 090°, rhumb line", "Parallel, true track 270°, rhumb line"]', 'Parallèle, route vraie 090°, loxodromie', 'Le parallèle non équatorial est une loxodromie, pas un grand cercle. Les longitudes Ouest diminuent vers C : on va vers l’est, route vraie 090° et non 270°. La route magnétique serait 096° avec la déclinaison donnée ; ce n’est pas le cap si le vent comporte du travers.
+
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'The non-equatorial parallel is a rhumb line, not a great circle. West longitudes decrease towards C: travel is eastbound, true track 090° rather than 270°. Magnetic track would be 096° with the supplied variation; this is not heading when wind has a cross-track component.
+
+![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('2bc66b64-0000-4000-8000-00002bc66b64', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Orthodromie et loxodromie', 3, 3, 'Variante géométrique BC : le logiciel fournit pour l’orthodromie une route vraie initiale 088,6° et finale 091,4°. Même vent vrai du 270°/20 kt. Comment établir caps et temps ?', 'BC geometric variant: software gives initial true track 088.6° and final track 091.4° for the great circle. Same true wind from 270°/20 kt. How should headings and times be established?', '["Garder le cap 090° et la vitesse sol de la branche parallèle", "Moyenner les deux routes puis garder ce cap tout le trajet", "Convertir les routes en magnétique et les utiliser comme caps", "Recomposer le vent sur les routes locales puis sommer les temps"]', '["Keep heading 090° and the parallel leg’s groundspeed", "Average both tracks and hold that heading throughout", "Convert tracks to magnetic and use them as headings", "Resolve wind against local tracks, then sum times"]', 'Recomposer le vent sur les routes locales puis sommer les temps', 'La convergence des méridiens fait varier la route de l’orthodromie ; la composante de vent varie donc relativement à cette route. Garder 090° ou sa moyenne ne suit pas exactement la courbe ; la conversion magnétique n’annule pas la dérive. Les deux angles seuls ne donnent pas un journal complet : utiliser les distances et conditions des tronçons.
+
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Meridian convergence changes great-circle track, so wind components relative to track change too. Holding 090° or the mean does not follow the curve exactly; magnetic conversion does not cancel drift. Two angles alone do not give a complete log: use segment distances and conditions.
+
+![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('4d0774b3-0000-4000-8000-00004d0774b3', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Conventions de cap et temps', 3, 3, 'Annexe, AB et vent initial : quel triplet cap vrai / cap magnétique / GS, à 0,1 près ? Annuler la dérive sur la route imposée.
+
+![Dossier](/illustrations/atpl-061-001-route-log.svg)', 'Annex, AB with initial wind: which true heading / magnetic heading / GS triplet, to 0.1? Cancel drift on the specified track.
+
+![Dossier](/illustrations/en/atpl-061-001-route-log.svg)', '["353,2° / 347,2° / 168,8 kt", "000,0° / 006,0° / 170,0 kt", "353,2° / 359,2° / 168,8 kt", "006,8° / 012,8° / 168,8 kt"]', '["353.2° / 347.2° / 168.8 kt", "000.0° / 006.0° / 170.0 kt", "353.2° / 359.2° / 168.8 kt", "006.8° / 012.8° / 168.8 kt"]', '353,2° / 359,2° / 168,8 kt', 'AB est au nord. Le vent de l’ouest pousse à droite : viser à gauche, δ=−arcsin(20/170)=−6,756°. Cap vrai 353,244°, puis +6° Ouest donne 359,244° magnétique ; GS=√(170²−20²)=168,819 kt. 006,8° inverse la correction de dérive ; 347,2° inverse le signe de déclinaison ; 000°/170 ignore le travers. Aucun cap compas n’est demandé.
+
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'AB is northbound. West wind pushes right: aim left, δ=−arcsin(20/170)=−6.756°. True heading 353.244°, then +6° west gives magnetic 359.244°; GS=√(170²−20²)=168.819 kt. 006.8° reverses drift correction; 347.2° reverses variation; 000°/170 ignores crosswind. No compass heading is requested.
+
+![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('4d0774b4-0000-4000-8000-00004d0774b4', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Conventions de cap et temps', 3, 3, 'Annexe : sur BC seulement, le vent devient 360° vrai/30 kt, TAS inchangée. Quel cap magnétique et quelle durée sur BC, à 0,1 près ?
+
+![Dossier](/illustrations/atpl-061-001-route-log.svg)', 'Annex: on BC only, wind becomes 360° true/30 kt, TAS unchanged. What magnetic heading and BC duration, to 0.1?
+
+![Dossier](/illustrations/en/atpl-061-001-route-log.svg)', '["096,0° et 45,6 min", "085,8° et 46,4 min", "106,2° et 46,4 min", "073,8° et 46,4 min"]', '["096.0° and 45.6 min", "085.8° and 46.4 min", "106.2° and 46.4 min", "073.8° and 46.4 min"]', '085,8° et 46,4 min', 'Route est 090°. Le vent du nord pousse au sud : cap vrai=90−arcsin(30/170)=79,836° ; cap magnétique=85,836°. GS=√(170²−30²)=167,332 kt ; durée=60×129,297/167,332=46,362 min. 106,2° vise du mauvais côté ; 073,8° soustrait la déclinaison Ouest ; 096°/45,6 ignore le travers et utilise TAS comme GS.
+
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Track is east, 090°. North wind pushes south: true heading=90−arcsin(30/170)=79.836°; magnetic heading=85.836°. GS=√(170²−30²)=167.332 kt; time=60×129.297/167.332=46.362 min. 106.2° aims to the wrong side; 073.8° subtracts west variation; 096°/45.6 ignores crosswind and uses TAS as GS.
+
+![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('4d0774b5-0000-4000-8000-00004d0774b5', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Conventions de cap et temps', 3, 3, 'Annexe, vent initial sur les deux branches, passage par B sans délai. Quelle arrivée à C, arrondie à la minute la plus proche après le calcul complet ?
+
+![Dossier](/illustrations/atpl-061-001-route-log.svg)', 'Annex, initial wind on both legs, no delay at B. What arrival at C, rounded to the nearest minute after the complete calculation?
+
+![Dossier](/illustrations/en/atpl-061-001-route-log.svg)', '["00:21 UTC le 13 novembre", "00:21 UTC le 12 novembre", "00:25 UTC le 13 novembre", "00:19 UTC le 13 novembre"]', '["00:21 UTC on 13 November", "00:21 UTC on 12 November", "00:25 UTC on 13 November", "00:19 UTC on 13 November"]', '00:21 UTC le 13 novembre', 'AB : 60×50/√(170²−20²)=17,770 min. BC : 60×129,297/190=40,831 min. Total 58,601 min ; 23:22 le 12 +58 min 36 s≈00:20:36 le 13, arrondi 00:21. Le 12 oublie le changement de date ; 00:25 utilise TAS sur les deux branches ; 00:19 ajoute le vent comme arrière sur AB aussi. N’arrondir qu’à la fin.
+
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'AB: 60×50/√(170²−20²)=17.770 min. BC: 60×129.297/190=40.831 min. Total 58.601 min; 23:22 on the 12th +58 min 36 s≈00:20:36 on the 13th, rounded 00:21. The 12th omits date rollover; 00:25 uses TAS on both legs; 00:19 adds tailwind on AB too. Round only at the end.
+
+![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('4d0774b6-0000-4000-8000-00004d0774b6', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Conventions de cap et temps', 3, 3, 'Révision du dossier : AB a réellement pris 24 min ; sur BC, vent maintenant 360° vrai/30 kt, TAS 170 kt. Aucun délai à B. Nouvelle arrivée à C, à la minute la plus proche ?
+
+![Dossier](/illustrations/atpl-061-001-route-log.svg)', 'Dossier revision: AB actually took 24 min; on BC, wind is now 360° true/30 kt, TAS 170 kt. No delay at B. Revised arrival at C, to the nearest minute?
+
+![Dossier](/illustrations/en/atpl-061-001-route-log.svg)', '["00:27 UTC le 13 novembre", "00:26 UTC le 13 novembre", "00:32 UTC le 12 novembre", "00:32 UTC le 13 novembre"]', '["00:27 UTC on 13 November", "00:26 UTC on 13 November", "00:32 UTC on 12 November", "00:32 UTC on 13 November"]', '00:32 UTC le 13 novembre', 'BC : 129,297 NM à √(170²−30²)=167,332 kt, soit 46,362 min. Depuis départ : 24+46,362=70,362 min ; 23:22 le 12 donne 00:32:22 le 13, arrondi 00:32. 00:27 conserve l’ancien vent BC ; 00:26 conserve le temps prévu AB au lieu du réel ; le 12 oublie minuit. Le nouveau vent ne réécrit pas le temps déjà observé.
+
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'BC: 129.297 NM at √(170²−30²)=167.332 kt, taking 46.362 min. Since departure: 24+46.362=70.362 min; 23:22 on the 12th gives 00:32:22 on the 13th, rounded 00:32. 00:27 retains old BC wind; 00:26 uses planned AB time instead of actual; the 12th omits midnight. New wind does not rewrite observed elapsed time.
+
+![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
+ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
+
+INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
+('4d0774b7-0000-4000-8000-00004d0774b7', '18a1be56-0000-4000-8000-000018a1be56', 'ATPL', 'navigation', 'navigation', 'Conventions de cap et temps', 3, 3, 'Arrivée à C : 00:32 UTC le 13 novembre. Ouverture : 01:00 heure civile locale, sans décalage UTC ni date locale d’ouverture. Quelle méthode permet de comparer ces horaires ?', 'Arrival at C: 00:32 UTC on 13 November. Opening: 01:00 local civil time, without UTC offset or local opening date. Which method allows these times to be compared?', '["Comparer directement 00:32 et 01:00 sur le même cadran", "Reprendre le décalage d’un vol estival sans vérifier la date", "Obtenir le décalage applicable et la date locale d’ouverture", "Appliquer les 19 min 20 s Ouest issus de la longitude"]', '["Compare 00:32 and 01:00 directly on the same clock", "Reuse a summer flight’s offset without checking the date", "Obtain the applicable offset and local opening date", "Apply 19 min 20 s west derived from longitude"]', 'Obtenir le décalage applicable et la date locale d’ouverture', 'Il faut exprimer arrivée et ouverture sur la même référence datée. Les 4°50′ Ouest donnent 19 min 20 s de temps solaire moyen, pas le fuseau civil. Comparer les cadrans ignore le décalage ; réutiliser l’été suppose une règle saisonnière non fournie. Sans le décalage applicable et la date, aucune conclusion avant/après ouverture n’est établie.
+
+![ATPL_061_001](/illustrations/atpl-061-001.svg)', 'Arrival and opening need the same dated time reference. 4°50′ west gives 19 min 20 s of mean solar time, not a civil time zone. Comparing clock readings ignores the offset; reusing summer assumes an unsupplied seasonal rule. Without the applicable offset and date, arrival before or after opening is not established.
 
 ![ATPL_061_001](/illustrations/en/atpl-061-001.svg)', '["ATPL", "exam-mcq", "exam-subject:061"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
