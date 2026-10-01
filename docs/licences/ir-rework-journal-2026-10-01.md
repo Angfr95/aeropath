@@ -13,3 +13,11 @@
 - Pourquoi : relier les mécanismes aux indices, choisir une barrière et reconnaître ce que les informations ne prouvent pas.
 - SVG : chronologie et sources séparées du schéma de cours ; quatre nouveaux rendus FR/EN inspectés, sans cause ni capteur correct désigné.
 - Relecture/sources : aucun diagnostic médical déduit ; IR040, 35 questions/60 min — [AMC1 ARA.FCL.300(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67) ; seuil 75 % — [FCL.025(b)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=4), consultés le 01/10/2026 ; aucune valeur médicale réglementaire ajoutée.
+
+## IR_062_001 — terminé
+
+- Conservé : distinctions radial/route/cap, TO/FROM, oblique/horizontale, structure et identifiants.
+- Modifié : méthode inverse, 15 QCM FR/EN et justification des distracteurs ; exemple guidé sans triangle 3/4/5, calcul avec arrondi maîtrisé ; lecture position/OBS/TO-FROM et hauteur relative conservées.
+- Pourquoi : reconstruire la géométrie, traiter le vent et reconnaître données incompatibles ou informations manquantes.
+- SVG : méthode et exercice distincts ; quatre rendus FR/EN inspectés, angle droit vérifié, hauteur intermédiaire et distance laissées inconnues.
+- Relecture/sources : calculs directs/inverses et réciproques vérifiés ; IR062, 44 questions/60 min — [AMC1 ARA.FCL.300(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67) ; seuil 75 % — [FCL.025(b)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=4), consultés le 01/10/2026 ; distances et altitudes d'exercice fictives.
