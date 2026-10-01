@@ -1,0 +1,7 @@
+## IR_033_001 — terminé
+
+- Conservé : quatre concepts, identifiants, GS/TAS, utilisable/total et révision en vol fondée sur le restant, sans soustraire deux fois le passé.
+- Modifié : cinq allocations définies, 15 QCM FR/EN, journal indépendant des anciens 109/117/6 L, options exclues pour réserve finale entamée ou fermeture distinguées d'une option admissible.
+- Pourquoi : reconstruire le besoin depuis les données, justifier chaque distracteur et replanifier sans transformer la réserve finale en aléa disponible ; volumes fictifs, aucun minimum universel en litres.
+- SVG/relecture : méthode, journal et décision distincts, totaux inconnus ; quatre nouveaux rendus FR/EN inspectés, variantes générées, calculs directs/inverses et sens technique relus.
+- Sources consultées le 01/10/2026 : IR033, 27 questions/75 min — [AMC1 ARA.FCL.300(b), tableau IR](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67) ; seuil 75 % — [FCL.025(b)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=4) ; protection de la réserve — [NCO.OP.125(b), AMC3, révision mars 2026](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596). Ces références ne constituent pas une calibration des QCM.
