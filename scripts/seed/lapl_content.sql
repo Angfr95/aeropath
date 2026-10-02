@@ -9,11 +9,13 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 
 ![Du cadre international aux règles applicables](/illustrations/lapl-airlaw-001.svg)
 
-La Convention de Chicago a été signée le 7 décembre 1944 ; son entrée en vigueur le 4 avril 1947 marque l’établissement de l’OACI permanente, après l’organisation provisoire. L’OACI, dont le siège est à Montréal, est une institution spécialisée des Nations unies. Elle organise la coopération internationale et l’élaboration de normes et pratiques recommandées. Elle ne délivre pas directement la licence du pilote.
+La Convention de Chicago a été signée le 7 décembre 1944 ; son entrée en vigueur le 4 avril 1947 marque l’établissement de l’OACI permanente, après l’organisation provisoire. L’OACI, dont le siège est à Montréal, est une institution spécialisée des Nations unies. Elle organise la coopération internationale et l’élaboration de normes et pratiques recommandées. Pour identifier l’autorité qui délivre une licence Part-FCL, consulter FCL.001 : l’autorité compétente est désignée par l’État membre.
 
 **Pourquoi plusieurs niveaux de documents ?** Un cadre commun facilite les vols entre États, mais il faut encore identifier les règles effectivement applicables à l’opération. L’article 12 de la Convention traite du respect des règles de l’air en vigueur au lieu du vol ; l’article 37 organise la recherche d’uniformité. Une ressemblance entre deux programmes de formation n’établit donc ni une identité de licences ni une autorisation de franchir une frontière. Ce chapitre commun enseigne une méthode documentaire ; les privilèges PPL et LAPL doivent être vérifiés séparément.
 
 **Méthode :** préciser la question (licence, aéronef, circulation ou information), identifier l’auteur et la portée du document, puis contrôler sa version et sa date d’effet. Une fiche de club aide à apprendre ; elle ne prouve pas à elle seule la règle applicable. La date d’une publication et sa date d’entrée en vigueur peuvent différer.
+
+**Méthode pédagogique :** les conclusions tirées des dossiers ci-dessous servent à vérifier les pièces disponibles ; elles ne constituent pas des règles supplémentaires. AMC1 FCL.115; FCL.120(b) propose le programme théorique PPL correspondant pour le LAPL comme moyen acceptable de conformité. Cela ne démontre pas une identité de privilèges.
 
 ## Rôle des annexes
 
@@ -22,6 +24,8 @@ Les 19 annexes répartissent les normes et pratiques recommandées par domaine. 
 **Raisonner par objet, pas par mot isolé.** Une liaison radio utilise des moyens de télécommunication ; le service rendu par le contrôle relève d’un autre domaine. Identifier un avion par son immatriculation n’établit pas sa navigabilité. La gestion des risques d’accident et la protection contre une intervention illicite ne désignent pas non plus le même objet. Un numéro d’annexe oriente une recherche, sans délivrer de certificat ni prouver qu’un vol particulier est autorisé.
 
 **Exemple guidé :** une fiche affirme « avion identifié, donc avion apte au vol ». Séparer l’identité (annexe 7) de la navigabilité (annexe 8) met au jour le saut logique. Il faut rechercher les éléments propres à la navigabilité de l’avion ; changer simplement le numéro d’annexe sur la fiche ne résout pas le dossier. Cet exemple ne fixe aucune durée de validité d’un document.
+
+Ces repères sont les domaines des annexes ; ils ne valident pas le contenu ou l’édition complète de chaque annexe.
 
 ## Normes, pratiques recommandées et différences
 
@@ -45,6 +49,9 @@ Les QCM emploient un autre dossier, avec plusieurs auteurs, territoires et une m
 - [OACI — définition des normes et pratiques recommandées](https://www.icao.int/sites/default/files/postalhistory/standards_and_recommended_practices.htm)
 - [Règlement (UE) 2017/373 — AIS.TR.305(b), (h) à (j)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-3073)
 - [Règlement (UE) 2017/373 — annexe VI, appendice 1, GEN 1.7](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17757)
+- [OACI — Contact Us, rubrique ICAO Headquarters (consultée le 02/10/2026)](https://www.icao.int/Contact_us#:~:text=ICAO%20Headquarters%2C%20Montreal%2C%20Canada)
+- [EASA — AMC1 FCL.115; FCL.120(b), moyen acceptable de conformité, ED Decision 2025/002/R (Aircrew novembre 2025)](https://www.easa.europa.eu/en/downloads/115485/en#page=132)
+- [EASA — FCL.001, autorité compétente (Aircrew novembre 2025)](https://www.easa.europa.eu/en/downloads/115485/en#page=65)
 - [EASA — programme théorique commun LAPL/PPL](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
 
 **Support de révision LAPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Given a document pack, distinguish ICAO’s role from that of authorities, identify an Annex subject, and justify which information applies at the flight location and date without inferring licence privileges.
@@ -53,11 +60,13 @@ Les QCM emploient un autre dossier, avec plusieurs auteurs, territoires et une m
 
 ![From the international framework to applicable rules](/illustrations/en/lapl-airlaw-001.svg)
 
-The Chicago Convention was signed on 7 December 1944; its entry into force on 4 April 1947 established permanent ICAO, following the provisional organisation. ICAO, headquartered in Montreal, is a specialised UN agency. It supports international cooperation and develops Standards and Recommended Practices. It does not directly issue a pilot’s licence.
+The Chicago Convention was signed on 7 December 1944; its entry into force on 4 April 1947 established permanent ICAO, following the provisional organisation. ICAO, headquartered in Montreal, is a specialised UN agency. It supports international cooperation and develops Standards and Recommended Practices. To identify the authority issuing a Part-FCL licence, consult FCL.001: the competent authority is designated by the Member State.
 
 **Why several document levels?** A shared framework facilitates flights between States, but the rules applicable to the operation still need to be identified. Article 12 of the Convention addresses compliance with the rules of the air in force at the flight location; Article 37 addresses uniformity. Similar training syllabuses therefore establish neither identical licences nor permission to cross a border. This shared chapter teaches a document-selection method; PPL and LAPL privileges require separate checks.
 
 **Method:** identify the issue (licensing, aircraft, traffic or information), establish the document’s author and scope, then check its version and effective date. A club study sheet helps learning; by itself it does not establish the applicable rule. Publication and effective dates can differ.
+
+**Training method:** conclusions drawn from the files below help assess the available evidence; they do not create additional rules. AMC1 FCL.115; FCL.120(b) proposes the corresponding PPL theoretical syllabus for LAPL as an acceptable means of compliance. This does not establish identical privileges.
 
 ## Purpose of the Annexes
 
@@ -66,6 +75,8 @@ The 19 Annexes organise Standards and Recommended Practices by subject. Useful r
 **Reason from the subject, not an isolated word.** A radio link uses telecommunications equipment; the service provided by air traffic control belongs to a different subject. Identifying an aircraft by registration does not establish its airworthiness. Managing accident risks and protecting against unlawful interference are also distinct subjects. An Annex number guides a search; it neither issues a certificate nor establishes permission for a particular flight.
 
 **Worked example:** a sheet states “aircraft identified, therefore fit to fly”. Separating identity (Annex 7) from airworthiness (Annex 8) exposes the unsupported inference. Evidence relevant to this aircraft’s airworthiness must be obtained; merely changing the Annex number on the sheet does not resolve the case. This example sets no document validity period.
+
+These pointers identify Annex subjects; they do not validate the full content or edition of each Annex.
 
 ## Standards, recommended practices and differences
 
@@ -89,7 +100,10 @@ The MCQs use a different pack with several authors, territories and a temporary 
 - [Reference 4](https://www.icao.int/sites/default/files/postalhistory/standards_and_recommended_practices.htm)
 - [Reference 5](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-3073)
 - [Reference 6](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17757)
-- [Reference 7](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
+- [Reference 7](https://www.icao.int/Contact_us#:~:text=ICAO%20Headquarters%2C%20Montreal%2C%20Canada)
+- [Reference 8](https://www.easa.europa.eu/en/downloads/115485/en#page=132)
+- [Reference 9](https://www.easa.europa.eu/en/downloads/115485/en#page=65)
+- [Reference 10](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
 
 **LAPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 1, 1, 1, 35, '["LAPL", "air_law"]', '["À partir d’un dossier documentaire, distinguer le rôle de l’OACI et celui des autorités, retrouver le domaine d’une annexe, puis justifier les informations applicables au lieu et à la date du vol sans en déduire des privilèges de licence."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;
