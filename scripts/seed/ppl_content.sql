@@ -1109,211 +1109,315 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
-('621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'SERA — Règles de l''air standardisées', 'SERA — Standardised European Rules of the Air', '**Objectif :** À la fin de cette leçon, savoir expliquer et appliquer : le rôle de sera; responsabilité et prévention; application à une situation.
+('621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Rencontres et priorités — cadre SERA', 'Encounters and right of way — SERA framework', '**Objectif :** À partir d’une rencontre décrite ou dessinée, identifier le cas SERA, déterminer qui doit céder et justifier l’action sans confondre priorité, prévention de collision et clairance.
 
-## Le rôle de SERA
+## SERA : identifier le cadre et le cas
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+![Cadre SERA et prévention des collisions](/illustrations/ppl-airlaw-006.svg)
 
-SERA rassemble les règles de l''air communes dans le cadre européen. Ces dispositions se lisent avec les autres règlements applicables et les publications nationales. L''AIP renseigne notamment sur l''organisation locale, les procédures et différences publiées. Une règle apprise à l''étranger ou dans un ancien manuel doit être vérifiée avant application.
+SERA se lit avec les autres textes et publications applicables. SERA.2005 demande le respect des règles générales et des dispositions locales applicables, puis des règles VFR ou IFR en vol. Le GM1 SERA.2005 explique notamment que les dispositions locales d’aérodrome sont publiées dans l’AIP concerné. **Statut :** les AMC proposent des moyens acceptables de conformité ; les GM donnent des indications d’application. Ces supports ne sont pas des règles supplémentaires. Le GM cité explique où chercher ; il ne prouve pas quelle procédure locale est applicable à un vol précis.
 
-## Responsabilité et prévention
+**Référentiel de cette leçon :** SERA, édition EASA consultée d’août 2025 ; SERA.3210 dans la version 2020/469 et SERA.2010/.8015 dans la version 2024/1111. Aucune règle française particulière n’est ajoutée. Le fait de consulter une édition ne certifie pas, à lui seul, l’ensemble des publications applicables au jour du vol.
 
-Le commandant de bord est responsable de la conduite du vol dans le cadre applicable. Les règles de priorité et de prévention des collisions n''autorisent jamais à maintenir volontairement une situation dangereuse. La surveillance et l''anticipation restent nécessaires même en présence d''un service de contrôle. Une instruction incompatible avec la sécurité doit être signalée et clarifiée.
+**Méthode pédagogique :** identifier d’abord le type de rencontre, le niveau relatif et les catégories d’aéronefs. Vérifier une éventuelle situation particulière : remorquage visible, manœuvrabilité dégradée connue ou atterrissage forcé connu. Appliquer ensuite le sous-paragraphe correspondant. Une règle apprise à l’étranger ou dans un ancien manuel doit être vérifiée avant application ; cette méthode de vérification ne crée pas une nouvelle règle de priorité.
 
-## Application à une situation
+## Responsabilité, vigilance et clairance
 
-Deux aéronefs semblent converger. Savoir lequel doit céder le passage est utile, mais observer tôt et maintenir une séparation sûre reste essentiel. Les règles exactes varient selon les situations : convergence, face-à-face, dépassement ou approche. Étudier séparément ces cas dans SERA.3210 plutôt que mémoriser une formule générale qui serait fausse dans certains contextes.
+Le commandant de bord est responsable de la conduite du vol dans le cadre applicable, qu’il manipule ou non les commandes (SERA.2010(a)). SERA.3201 maintient la responsabilité de prendre les mesures permettant au mieux d’éviter une collision. Les règles de priorité et de prévention des collisions n’autorisent donc pas à maintenir volontairement une situation dangereuse.
+
+**Priorité et action :** SERA.3210(a) prévoit que l’aéronef prioritaire maintient son cap et sa vitesse ; cela se lit avec SERA.3201. L’aéronef qui doit céder évite de passer au-dessus, au-dessous ou devant l’autre, sauf en restant largement à l’écart et en tenant compte du sillage (SERA.3210(c)). Céder aussi à un aéronef dont la manœuvrabilité est connue dégradée (SERA.3210(b)). Ce chapitre ne fixe aucune distance numérique de séparation.
+
+**Surveiller avec ou sans contrôle :** le GM1 SERA.3201 recommande la vigilance quel que soit le type de vol ou la classe d’espace. C’est une indication d’application, pas une règle ajoutée ni un service de séparation promis. La surveillance et l’anticipation restent nécessaires même en présence d’un service de contrôle.
+
+**Clairance insatisfaisante :** SERA.8015(b)(4) demande au commandant de bord d’en informer l’organisme ATC, qui émet une clairance modifiée si possible. La numérotation lue est (b)(4). Méthode pédagogique : exposer la difficulté concrète et demander la modification nécessaire, sans laisser croire que l’instruction sera exécutée comme reçue. Cette démarche ne garantit ni un nouveau cap ni une altitude de remplacement.
+
+## Rencontres : distinguer les mécanismes
+
+**Face-à-face :** si deux aéronefs se rapprochent de face, ou à peu près de face, avec danger de collision, chacun modifie son cap à sa droite (SERA.3210(c)(1)). Le face-à-face n’est pas un dépassement : dans le premier cas les trajectoires s’opposent ; dans le second l’un arrive derrière l’autre.
+
+**Convergence :** à peu près au même niveau, celui qui voit l’autre à sa droite cède (SERA.3210(c)(2)). Les exceptions de (i) à (iv) doivent être lues avant d’utiliser cette formule : le motorisé plus lourd que l’air cède aux dirigeables, planeurs et ballons ; le dirigeable cède aux planeurs et ballons ; le planeur cède au ballon ; le motorisé cède à l’aéronef vu remorquant un aéronef ou un objet. Droite et gauche se déterminent depuis la position du pilote, pas depuis le bord de la page.
+
+**Exemple guidé, données pédagogiques :** vous volez vers l’ouest ; un autre avion motorisé ordinaire arrive du sud au même niveau, sans exception. Il est à votre gauche. C’est l’autre pilote qui vous voit à sa droite et doit céder. Votre priorité ne supprime pas la surveillance ni l’action nécessaire si le rapprochement devient dangereux. Les QCM utilisent d’autres positions.
+
+**Dépassement :** SERA.3210(c)(3) vise une approche par l’arrière sur une ligne formant un angle inférieur à 70° avec le plan de symétrie de l’aéronef rattrapé. L’aéronef rattrapé est prioritaire. L’avion qui dépasse s’écarte en modifiant son cap à droite et reste responsable jusqu’à être entièrement passé et dégagé, même si les positions relatives changent. L’exception permettant de passer à droite ou à gauche vise un planeur dépassant un autre planeur : ne pas la transposer aux avions.
+
+**Approche et atterrissage :** céder à l’aéronef qui atterrit ou est en phase finale d’approche (SERA.3210(c)(4)). Entre aéronefs plus lourds que l’air en approche pour atterrir, le plus haut cède au plus bas, mais le plus bas ne peut en profiter pour couper devant une finale ou la dépasser. Le motorisé plus lourd que l’air cède au planeur. Céder également à un aéronef connu contraint d’atterrir ((c)(4)(i)–(ii)).
+
+**Méthode pédagogique de décision :** nommer la rencontre et son éventuelle exception, justifier qui cède, puis conserver la prévention de collision. Une observation précoce aide à prévenir le rapprochement dangereux. L’incertitude sur la priorité ne justifie pas de cesser la surveillance. Ces conseils ne définissent ni minimum de distance ni manœuvre universelle pour une situation réelle.
 
 ## Références
 
-- [EASA — SERA, règles de l’air](https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air)
-- [EASA — Aircrew, Part-FCL](https://www.easa.europa.eu/en/downloads/115485/en)
-- [SIA — informations aéronautiques françaises](https://www.sia.aviation-civile.gouv.fr/)
+- [SERA.2005 Compliance with the rules of the air — Regulation (EU) No 923/2012 ; EASA SERA août 2025](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9789#ERULES-1963177438-9789)
+- [GM1 SERA.2005 Compliance with the rules of the air — ED Decision 2020/007/R ; EASA SERA août 2025](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-17895#ERULES-1963177438-17895)
+- [SERA.2010 Responsibilities — Regulation (EU) 2024/1111 ; EASA SERA août 2025](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)
+- [SERA.3201 General — Regulation (EU) No 923/2012 ; EASA SERA août 2025](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846)
+- [GM1 SERA.3201 General — ED Decision 2013/013/R ; EASA SERA août 2025](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9861#ERULES-1963177438-9861)
+- [SERA.3210 Right-of-way — Regulation (EU) 2020/469 ; EASA SERA août 2025](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+- [SERA.8015 Air traffic control clearances — Regulation (EU) 2024/1111 ; EASA SERA août 2025](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942&page=2#ERULES-1963177438-9942)
+- [AIS.TR.305(b)(3) Aeronautical information publication — Commission Implementing Regulation (EU) 2020/469 ; EASA SERA août 2025](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17740#ERULES-1963177438-17740)
+- [AMC1 FCL.115; FCL.120(b) — ED Decision 2025/002/R ; EASA SERA août 2025](https://www.easa.europa.eu/en/downloads/115485/en#page=133)
 
-**Support de révision PPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** By the end of this lesson, be able to explain and apply: the role of sera; responsibility and prevention; applying the rules to a situation.
+**Support de révision PPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Given a described or drawn encounter, identify the SERA case, determine who must give way and justify action without confusing priority, collision prevention and clearance.
 
-## The role of SERA
+## SERA: identify the framework and encounter
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+![SERA framework and collision prevention](/illustrations/en/ppl-airlaw-006.svg)
 
-SERA brings together common European rules of the air. Read these provisions alongside other applicable regulations and national publications. The AIP provides local organisation, procedures and published differences. Check a rule learned abroad or from an old manual before applying it.
+SERA is read alongside other applicable rules and publications. SERA.2005 requires compliance with general rules and applicable local provisions, then VFR or IFR rules in flight. GM1 SERA.2005 explains, among other things, that local aerodrome provisions are published in the relevant AIP. **Status:** AMC proposes acceptable means of compliance; GM provides guidance on application. These documents are not additional rules. The cited GM explains where to look; it does not establish which local procedure applies to a particular flight.
 
-## Responsibility and prevention
+**Lesson framework:** SERA, EASA August 2025 edition consulted; SERA.3210 in version 2020/469 and SERA.2010/.8015 in version 2024/1111. No specific French national rule is added. Consulting an edition does not by itself certify every publication applicable on the flight date.
 
-The pilot-in-command is responsible for conducting the flight within the applicable framework. Right-of-way and collision avoidance rules never authorise deliberately maintaining a dangerous situation. Lookout and anticipation remain necessary even when an air traffic control service is provided. Report and clarify an instruction incompatible with safety.
+**Training method:** first identify the encounter, relative level and aircraft categories. Check for a special situation: visible towing, known impaired manoeuvrability or a known forced landing. Then apply the corresponding subparagraph. A rule learned abroad or in an old manual must be checked before use; this checking method does not create a new right-of-way rule.
 
-## Applying the rules to a situation
+## Responsibility, vigilance and clearance
 
-Two aircraft appear to be converging. Knowing which must give way is useful, but early observation and safe separation remain essential. The exact rules differ for convergence, head-on encounters, overtaking and approach. Study these cases separately in SERA.3210 rather than memorising a general formula that would be wrong in some circumstances.
+The pilot-in-command remains responsible for operating the flight under the applicable framework, whether manipulating the controls or not (SERA.2010(a)). SERA.3201 retains responsibility for taking the action that will best avert collision. Right-of-way and collision-prevention rules therefore do not authorise deliberately maintaining a dangerous situation.
+
+**Priority and action:** SERA.3210(a) provides for the aircraft with right of way to maintain heading and speed; read it alongside SERA.3201. The aircraft required to give way avoids passing above, below or ahead unless well clear and taking wake turbulence into account (SERA.3210(c)). Also give way to an aircraft known to have impaired manoeuvrability (SERA.3210(b)). This lesson specifies no numerical separation distance.
+
+**Lookout with or without control:** GM1 SERA.3201 recommends vigilance regardless of flight type or airspace class. This is guidance on application, not an additional rule or a promised separation service. Lookout and anticipation remain necessary even with air traffic control.
+
+**Unsatisfactory clearance:** SERA.8015(b)(4) requires the pilot-in-command to inform ATC, which issues an amended clearance if practicable. The numbering read is (b)(4). Training method: state the actual difficulty and request the needed amendment, without implying that the clearance will be executed as received. This does not guarantee a replacement heading or altitude.
+
+## Encounters: distinguish the mechanisms
+
+**Head-on:** if two aircraft approach head-on or approximately so with collision danger, both alter heading to their own right (SERA.3210(c)(1)). A head-on encounter is distinct from overtaking: tracks oppose each other in the first case; one aircraft approaches from behind in the second.
+
+**Converging:** at approximately the same level, the aircraft with the other on its right gives way (SERA.3210(c)(2)). Read exceptions (i) to (iv) before applying that formula: powered heavier-than-air aircraft give way to airships, sailplanes and balloons; airships give way to sailplanes and balloons; sailplanes give way to balloons; powered aircraft give way to an aircraft seen towing an aircraft or object. Determine right and left from the pilot’s position, not the edge of the page.
+
+**Worked example, training data:** you fly west; another ordinary powered aeroplane approaches from the south at the same level, with no exception. It is on your left. Its pilot sees you on the right and must give way. Your priority does not remove lookout or necessary action if the encounter becomes dangerous. The MCQs use different positions.
+
+**Overtaking:** SERA.3210(c)(3) covers an approach from behind along a line less than 70° from the overtaken aircraft’s plane of symmetry. The overtaken aircraft has right of way. The overtaking aeroplane keeps clear by altering heading to the right and remains responsible until entirely past and clear, even if relative positions change. The right-or-left exception concerns a sailplane overtaking another sailplane: do not transfer it to aeroplanes.
+
+**Approach and landing:** give way to aircraft landing or in the final stages of an approach (SERA.3210(c)(4)). Among heavier-than-air aircraft approaching to land, the higher gives way to the lower, but the lower must not use that rule to cut ahead of or overtake an aircraft on final. Powered heavier-than-air aircraft give way to sailplanes. Also give way to an aircraft known to be compelled to land ((c)(4)(i)–(ii)).
+
+**Training decision method:** identify the encounter and any exception, justify who gives way, then retain collision prevention. Early observation helps prevent a dangerous approach. Uncertain priority does not justify ending lookout. These recommendations establish neither a minimum distance nor a universal manoeuvre for a real encounter.
 
 ## References
 
-- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air)
-- [Reference 2](https://www.easa.europa.eu/en/downloads/115485/en)
-- [Reference 3](https://www.sia.aviation-civile.gouv.fr/)
+- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9789#ERULES-1963177438-9789)
+- [Reference 2](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-17895#ERULES-1963177438-17895)
+- [Reference 3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)
+- [Reference 4](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846)
+- [Reference 5](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9861#ERULES-1963177438-9861)
+- [Reference 6](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+- [Reference 7](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942&page=2#ERULES-1963177438-9942)
+- [Reference 8](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17740#ERULES-1963177438-17740)
+- [Reference 9](https://www.easa.europa.eu/en/downloads/115485/en#page=133)
 
-**PPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 6, 1, 10, '["SERA", "rules", "Europe", "EASA"]', '["À la fin de cette leçon, savoir expliquer et appliquer : le rôle de sera; responsabilité et prévention; application à une situation."]')
+**PPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 6, 1, 35, '["SERA", "rules", "Europe", "EASA"]', '["À partir d’une rencontre décrite ou dessinée, identifier le cas SERA, déterminer qui doit céder et justifier l’action sans confondre priorité, prévention de collision et clairance."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('41230539-0000-4000-8000-000041230539', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Le rôle de SERA', 1, 1, 'Une priorité autorise-t-elle à provoquer un rapprochement dangereux ?', 'Does having right of way permit creating a dangerous close encounter?', '["Non", "Oui", "Oui si l''autre avion est à gauche", "Oui avec une clairance"]', '["No", "Yes", "Yes, if the other aircraft is on the left", "Yes, with a clearance"]', 'Non', 'La prévention des collisions demeure une responsabilité essentielle.
+('41230539-0000-4000-8000-000041230539', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'SERA : identifier le cadre et le cas', 2, 2, 'SERA.3210(c)(2), dossier A du SVG : deux avions motorisés ordinaires convergent au même niveau. Ni remorquage, ni manœuvrabilité dégradée connue, ni situation d’atterrissage. Depuis l’avion A, qui doit céder ?
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'Collision avoidance remains an essential responsibility.
+![Dossiers fictifs de rencontres, positions initiales](/illustrations/ppl-airlaw-006-exercise.svg)', 'SERA.3210(c)(2), SVG case A: two ordinary powered aeroplanes converge at the same level. No towing, known impaired manoeuvrability or landing situation. From aeroplane A, who must give way?
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["SERA", "rules", "Europe", "EASA", "exam-mcq", "exam-subject:airlaw"]')
+![Fictional encounters, initial positions](/illustrations/en/ppl-airlaw-006-exercise.svg)', '["A, car B est à sa droite", "B, car A est à sa gauche", "A et B virent chacun à droite comme en face-à-face", "B, parce qu’il arrive à gauche sur la page"]', '["A, because B is on its right", "B, because A is on its left", "A and B both turn right as in a head-on encounter", "B, because it approaches towards the left of the page"]', 'A, car B est à sa droite', 'A vole vers le nord ; B arrive de l’est : depuis A, B est à droite. SERA.3210(c)(2) impose à A de céder sous les hypothèses données. La deuxième réponse inverse celui qui voit l’autre à droite ; la troisième transpose le face-à-face ; la quatrième confond orientation du dessin et position dans le cockpit. Le prioritaire garde normalement cap et vitesse, mais SERA.3201 maintient la prévention de collision. SERA.3210(c) exige de rester largement à l’écart et de tenir compte du sillage ; aucune distance chiffrée n’est inventée.
+
+![Cadre SERA et prévention des collisions](/illustrations/ppl-airlaw-006.svg)', 'A flies north; B approaches from the east, on A’s right. SERA.3210(c)(2) requires A to give way under the stated assumptions. The second answer reverses who sees the other on the right; the third imports the head-on rule; the fourth confuses page orientation with the cockpit viewpoint. The aircraft with priority normally maintains heading and speed, while SERA.3201 retains collision prevention. SERA.3210(c) requires keeping well clear and considering wake; no numerical distance is invented.
+
+![SERA framework and collision prevention](/illustrations/en/ppl-airlaw-006.svg)', '["SERA", "PPL", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('412308fb-0000-4000-8000-0000412308fb', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Responsabilité et prévention', 1, 1, 'L''AIP complète-t-il la lecture des règles communes ?', 'Does the AIP complement the common rules?', '["Non", "Seulement pour le carburant", "Seulement pour les compagnies", "Oui"]', '["No", "Only for fuel", "Only for airlines", "Yes"]', 'Oui', 'Il fournit les informations et procédures propres au territoire.
+('412308fb-0000-4000-8000-0000412308fb', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Responsabilité, vigilance et clairance', 2, 2, 'SERA, dossier B du SVG : deux avions se rapprochent à peu près de face, avec risque de collision, sans situation d’atterrissage. Quelle modification de cap prévoit SERA.3210(c)(1) ?
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'It provides information and procedures specific to the territory.
+![Dossiers fictifs de rencontres, positions initiales](/illustrations/ppl-airlaw-006-exercise.svg)', 'SERA, SVG case B: two aeroplanes approach approximately head-on with collision danger and no landing situation. Which heading change is prescribed by SERA.3210(c)(1)?
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["SERA", "rules", "Europe", "EASA", "exam-mcq", "exam-subject:airlaw"]')
+![Fictional encounters, initial positions](/illustrations/en/ppl-airlaw-006-exercise.svg)', '["Chacun modifie son cap à sa gauche", "Seul l’avion qui voit l’autre à droite modifie son cap", "Seul l’avion rattrapant modifie son cap à droite", "Chacun modifie son cap à sa droite"]', '["Each alters heading to its own left", "Only the aeroplane seeing the other on its right alters heading", "Only the overtaking aeroplane alters heading to the right", "Each alters heading to its own right"]', 'Chacun modifie son cap à sa droite', 'Le dossier décrit un face-à-face avec danger de collision : chacun modifie son cap à droite. À gauche inverse le sens réglementaire ; désigner un seul pilote à partir de la droite applique la convergence au mauvais cas ; parler de rattrapage applique le dépassement alors que les trajectoires s’opposent. La règle ne fournit pas un angle chiffré de virage ni une trajectoire réelle sans examen des autres contraintes.
+
+![Cadre SERA et prévention des collisions](/illustrations/ppl-airlaw-006.svg)', 'This is a head-on encounter with collision danger: both alter heading to the right. Left reverses the prescribed direction; selecting one pilot by right-hand traffic uses convergence for the wrong encounter; referring to overtaking ignores the opposing tracks. The rule supplies neither a numerical turn angle nor a real trajectory without assessing other constraints.
+
+![SERA framework and collision prevention](/illustrations/en/ppl-airlaw-006.svg)', '["SERA", "PPL", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('41230cbd-0000-4000-8000-000041230cbd', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Application à une situation', 1, 1, 'Pourquoi distinguer convergence et dépassement ?', 'Why distinguish converging from overtaking?', '["Pour éviter de regarder dehors", "Pour changer de licence", "Les règles applicables ne sont pas identiques", "Pour utiliser une autre unité de masse"]', '["To avoid looking outside", "To change licence", "The applicable rules differ", "To use a different unit of mass"]', 'Les règles applicables ne sont pas identiques', 'Chaque situation possède ses dispositions spécifiques.
+('41230cbd-0000-4000-8000-000041230cbd', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Rencontres : distinguer les mécanismes', 2, 2, 'SERA.3210(c)(3), dossier C du SVG : E rattrape H par l’arrière, angle fourni 45° avec le plan de symétrie de H. Après une évolution relative, E n’est pas encore entièrement passé et dégagé. Les deux sont des avions. Quelle obligation demeure ?
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'Each situation has its own specific provisions.
+![Dossiers fictifs de rencontres, positions initiales](/illustrations/ppl-airlaw-006-exercise.svg)', 'SERA.3210(c)(3), SVG case C: E approaches H from behind at a supplied angle of 45° to H’s plane of symmetry. After relative positions change, E is not yet entirely past and clear. Both are aeroplanes. Which obligation remains?
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["SERA", "rules", "Europe", "EASA", "exam-mcq", "exam-subject:airlaw"]')
+![Fictional encounters, initial positions](/illustrations/en/ppl-airlaw-006-exercise.svg)', '["E peut choisir droite ou gauche comme un planeur dépassant un planeur", "H doit céder dès que E apparaît sur son côté droit", "E reste responsable de l’écartement jusqu’à être entièrement passé et dégagé", "La convergence remplace immédiatement le dépassement dès que les positions changent"]', '["E may choose right or left as for a sailplane overtaking a sailplane", "H must give way as soon as E appears on its right", "E remains responsible for keeping clear until entirely past and clear", "Convergence immediately replaces overtaking when positions change"]', 'E reste responsable de l’écartement jusqu’à être entièrement passé et dégagé', '45° est inférieur à 70° et l’approche est arrière : c’est le dépassement. H est prioritaire ; E s’écarte en modifiant son cap à droite. L’obligation subsiste jusqu’à être entièrement passé et dégagé. La deuxième réponse oublie cette durée ; la troisième étend l’exception propre aux planeurs ; la quatrième réattribue à tort la priorité par une lecture instantanée de la convergence. La figure représente les données initiales, pas la manœuvre à effectuer.
+
+![Cadre SERA et prévention des collisions](/illustrations/ppl-airlaw-006.svg)', '45° is below 70° and the approach is from behind: this is overtaking. H has priority; E keeps clear by altering heading to the right. The obligation lasts until entirely past and clear. The second answer forgets its duration; the third extends the sailplane exception; the fourth wrongly reassigns priority from an instantaneous convergence reading. The figure depicts initial data, not the required manoeuvre.
+
+![SERA framework and collision prevention](/illustrations/en/ppl-airlaw-006.svg)', '["SERA", "PPL", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('412308fd-0000-4000-8000-0000412308fd', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Responsabilité et prévention', 2, 2, 'Une instruction reçue paraît incompatible avec la sécurité du vol. Quelle réaction est adaptée ?', 'An instruction appears incompatible with flight safety. What is an appropriate response?', '["Supposer qu''elle transfère la responsabilité du pilote", "Signaler la difficulté et demander clarification", "L''exécuter sans examiner la situation", "L''ignorer sans en informer l''organisme"]', '["Assume it transfers the pilot''s responsibility", "Report the difficulty and request clarification", "Follow it without assessing the situation", "Ignore it without telling the unit"]', 'Signaler la difficulté et demander clarification', 'Le pilote conserve ses responsabilités. Il doit faire connaître une difficulté de sécurité et clarifier l''instruction plutôt que l''appliquer aveuglément ou laisser croire qu''elle sera exécutée.
+('412308fd-0000-4000-8000-0000412308fd', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Responsabilité, vigilance et clairance', 2, 2, 'SERA.3210(c)(4)(i) : avion J déjà en phase finale, avion K plus bas en approche pour atterrir. K devrait couper devant J pour rejoindre la même finale. Aucun atterrissage forcé ni planeur. Que permet réellement la règle du plus bas ?', 'SERA.3210(c)(4)(i): aeroplane J is already on final; K is lower while approaching to land. K would have to cut ahead of J to join the same final. No forced landing or sailplane. What does the lower-aircraft rule actually permit?', '["Elle autorise K à dépasser J comme au sol", "Elle ne permet pas à K de couper devant J déjà en finale", "Elle autorise K à couper devant J du seul fait de sa hauteur", "Elle transfère la priorité à K si sa vitesse est plus faible"]', '["It permits K to overtake J as in surface movement", "It does not permit K to cut ahead of J already on final", "It permits K to cut ahead of J solely because K is lower", "It transfers priority to K if K has a lower speed"]', 'Elle ne permet pas à K de couper devant J déjà en finale', 'SERA.3210(c)(4)(i) interdit au plus bas d’utiliser cette règle pour couper devant un aéronef en phase finale ou le dépasser. Le deuxième choix transforme une priorité conditionnelle en permission sans limite ; le troisième invente un critère de vitesse ; le quatrième transpose les mouvements au sol et oublie la protection de la finale. Le dossier ne fournit pas de clairance ni de trajectoire de remplacement : on ne les invente pas.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'The pilot retains responsibility. Explain the safety concern and clarify the instruction instead of blindly following it or leaving the unit believing it will be followed.
+![Cadre SERA et prévention des collisions](/illustrations/ppl-airlaw-006.svg)', 'SERA.3210(c)(4)(i) prohibits the lower aircraft from using that rule to cut ahead of or overtake an aircraft on final. The second answer turns a conditional priority into unrestricted permission; the third invents a speed criterion; the fourth imports surface movement and ignores final-approach protection. This file supplies neither a clearance nor an alternative trajectory: neither is invented.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["SERA", "rules", "Europe", "EASA", "exam-mcq", "exam-subject:airlaw"]')
+![SERA framework and collision prevention](/illustrations/en/ppl-airlaw-006.svg)', '["SERA", "PPL", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('41230cbf-0000-4000-8000-000041230cbf', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Application à une situation', 2, 2, 'Deux trafics convergent, mais vous n''êtes pas certain de la règle de priorité applicable. Quelle action reste nécessaire ?', 'Two aircraft are converging, but you are unsure which right-of-way rule applies. What action remains necessary?', '["Surveiller et agir pour prévenir un rapprochement dangereux", "Maintenir la trajectoire sans observer l''autre trafic", "Attendre une alerte électronique avant toute action", "Considérer que l''aéronef le plus rapide a toujours priorité"]', '["Maintain lookout and act to prevent a dangerous close encounter", "Maintain course without observing the other aircraft", "Wait for an electronic alert before taking any action", "Assume the faster aircraft always has priority"]', 'Surveiller et agir pour prévenir un rapprochement dangereux', 'La prévention des collisions reste nécessaire quelle que soit la priorité. Identifier la situation aide à appliquer la règle correcte, mais ne justifie jamais de laisser se développer un danger.
+('41230cbf-0000-4000-8000-000041230cbf', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Rencontres : distinguer les mécanismes', 2, 2, 'SERA.8015(b)(4) : ATC délivre à l’avion M un cap que le commandant de bord juge insatisfaisant pour la sécurité. Il n’est pas en situation exigeant ici une dérogation immédiate. Quelle démarche découle du texte ?', 'SERA.8015(b)(4): ATC issues aeroplane M a heading that the pilot-in-command considers unsatisfactory for safety. This case does not require an immediate safety departure from the rules. Which action follows from the provision?', '["Informer ATC de la difficulté ; une clairance modifiée sera émise si possible", "Choisir un autre cap et attendre le prochain compte rendu pour l’annoncer", "Répondre au trafic voisin pour qu’il règle la difficulté avec ATC", "Considérer la nouvelle clairance comme automatiquement accordée après la demande"]', '["Inform ATC of the difficulty; an amended clearance is issued if practicable", "Choose another heading and wait for the next position report to announce it", "Ask nearby traffic to resolve the difficulty with ATC", "Treat the requested amendment as automatically granted"]', 'Informer ATC de la difficulté ; une clairance modifiée sera émise si possible', 'Le texte demande d’informer ATC ; l’organisme émet une modification si possible. Le deuxième choix remplace la coordination par une décision non annoncée ; le troisième confond les interlocuteurs ; le quatrième confond demande et délivrance. La responsabilité du commandant de bord demeure selon SERA.2010(a). Exposer la difficulté et demander une clarification est la méthode pédagogique retenue ; elle ne garantit aucune nouvelle instruction.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'Collision prevention remains necessary regardless of priority. Identifying the situation helps apply the correct rule but never justifies allowing a hazard to develop.
+![Cadre SERA et prévention des collisions](/illustrations/ppl-airlaw-006.svg)', 'The provision requires informing ATC; the unit issues an amendment if practicable. The second answer replaces coordination with an unannounced decision; the third confuses the interlocutors; the fourth confuses request with issue. Pilot-in-command responsibility remains under SERA.2010(a). Stating the difficulty and seeking clarification is the training method used; it guarantees no new instruction.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["SERA", "rules", "Europe", "EASA", "exam-mcq", "exam-subject:airlaw"]')
+![SERA framework and collision prevention](/illustrations/en/ppl-airlaw-006.svg)', '["SERA", "PPL", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('4123053e-0000-4000-8000-00004123053e', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Le rôle de SERA', 2, 2, 'Vrai ou faux ? SERA se lit avec les autres textes et publications applicables.', 'True or false? SERA is read alongside other applicable rules and publications.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
+('4123053e-0000-4000-8000-00004123053e', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'SERA : identifier le cadre et le cas', 2, 2, 'Vrai ou faux ? SERA se lit avec les autres textes et publications applicables.', 'True or false? SERA is read alongside other applicable rules and publications.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
 
 SERA rassemble les règles de l''air communes dans le cadre européen. Ces dispositions se lisent avec les autres règlements applicables et les publications nationales. L''AIP renseigne notamment sur l''organisation locale, les procédures et différences publiées. Une règle apprise à l''étranger ou dans un ancien manuel doit être vérifiée avant application.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'This statement is true.
+![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+
+SERA.2005 vise règles générales et dispositions locales. Le GM1 SERA.2005 indique l’AIP comme source de dispositions locales : indication d’application, pas règle supplémentaire.', 'This statement is true.
 
 SERA brings together common European rules of the air. Read these provisions alongside other applicable regulations and national publications. The AIP provides local organisation, procedures and published differences. Check a rule learned abroad or from an old manual before applying it.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+
+SERA.2005 addresses general rules and local provisions. GM1 SERA.2005 points to the AIP for local provisions: guidance on application, not an additional rule.', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('4123053f-0000-4000-8000-00004123053f', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Le rôle de SERA', 2, 2, 'Vrai ou faux ? Une règle mémorisée à l''étranger est automatiquement applicable partout.', 'True or false? A rule memorised abroad automatically applies everywhere.', '["Vrai", "Faux"]', '["True", "False"]', 'Faux', 'Cette affirmation est fausse.
+('4123053f-0000-4000-8000-00004123053f', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'SERA : identifier le cadre et le cas', 2, 2, 'Vrai ou faux ? Une règle mémorisée à l''étranger est automatiquement applicable partout.', 'True or false? A rule memorised abroad automatically applies everywhere.', '["Vrai", "Faux"]', '["True", "False"]', 'Faux', 'Cette affirmation est fausse.
 
 SERA rassemble les règles de l''air communes dans le cadre européen. Ces dispositions se lisent avec les autres règlements applicables et les publications nationales. L''AIP renseigne notamment sur l''organisation locale, les procédures et différences publiées. Une règle apprise à l''étranger ou dans un ancien manuel doit être vérifiée avant application.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'This statement is false.
+![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+
+La vérification du territoire et de la version est une méthode pédagogique ; on ne déduit pas une règle locale d’un souvenir.', 'This statement is false.
 
 SERA brings together common European rules of the air. Read these provisions alongside other applicable regulations and national publications. The AIP provides local organisation, procedures and published differences. Check a rule learned abroad or from an old manual before applying it.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+
+Checking territory and version is a training method; a remembered rule does not establish a local provision.', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('41230540-0000-4000-8000-000041230540', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Le rôle de SERA', 2, 2, 'Vrai ou faux ? L''AIP donne des informations sur l''organisation locale.', 'True or false? The AIP provides information about local organisation.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
+('41230540-0000-4000-8000-000041230540', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'SERA : identifier le cadre et le cas', 2, 2, 'Vrai ou faux ? L''AIP donne des informations sur l''organisation locale.', 'True or false? The AIP provides information about local organisation.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
 
 SERA rassemble les règles de l''air communes dans le cadre européen. Ces dispositions se lisent avec les autres règlements applicables et les publications nationales. L''AIP renseigne notamment sur l''organisation locale, les procédures et différences publiées. Une règle apprise à l''étranger ou dans un ancien manuel doit être vérifiée avant application.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'This statement is true.
+![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+
+Le GM1 SERA.2005 renvoie aux dispositions locales publiées dans l’AIP. Le GM donne des indications de conformité ; il n’est pas une règle supplémentaire.', 'This statement is true.
 
 SERA brings together common European rules of the air. Read these provisions alongside other applicable regulations and national publications. The AIP provides local organisation, procedures and published differences. Check a rule learned abroad or from an old manual before applying it.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+
+GM1 SERA.2005 refers to local provisions published in the AIP. GM provides guidance on compliance; it is not an additional rule.', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('41230902-0000-4000-8000-000041230902', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Responsabilité et prévention', 2, 2, 'Vrai ou faux ? Un service de contrôle dispense le pilote de toute veille extérieure.', 'True or false? An air traffic control service removes all need for external lookout.', '["Vrai", "Faux"]', '["True", "False"]', 'Faux', 'Cette affirmation est fausse.
+('41230902-0000-4000-8000-000041230902', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Responsabilité, vigilance et clairance', 2, 2, 'Vrai ou faux ? Un service de contrôle dispense le pilote de toute veille extérieure.', 'True or false? An air traffic control service removes all need for external lookout.', '["Vrai", "Faux"]', '["True", "False"]', 'Faux', 'Cette affirmation est fausse.
 
 Le commandant de bord est responsable de la conduite du vol dans le cadre applicable. Les règles de priorité et de prévention des collisions n''autorisent jamais à maintenir volontairement une situation dangereuse. La surveillance et l''anticipation restent nécessaires même en présence d''un service de contrôle. Une instruction incompatible avec la sécurité doit être signalée et clarifiée.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'This statement is false.
+![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+
+SERA.3201 maintient la prévention de collision ; le GM1 SERA.3201 recommande la vigilance quel que soit le vol ou l’espace. Le GM est une indication d’application, pas une règle supplémentaire.', 'This statement is false.
 
 The pilot-in-command is responsible for conducting the flight within the applicable framework. Right-of-way and collision avoidance rules never authorise deliberately maintaining a dangerous situation. Lookout and anticipation remain necessary even when an air traffic control service is provided. Report and clarify an instruction incompatible with safety.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+
+SERA.3201 retains collision prevention; GM1 SERA.3201 recommends vigilance regardless of flight or airspace. GM is guidance on application, not an additional rule.', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('41230903-0000-4000-8000-000041230903', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Responsabilité et prévention', 2, 2, 'Vrai ou faux ? La responsabilité du commandant de bord persiste lorsqu''une instruction est reçue.', 'True or false? Pilot-in-command responsibility remains when an instruction is received.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
+('41230903-0000-4000-8000-000041230903', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Responsabilité, vigilance et clairance', 2, 2, 'Vrai ou faux ? La responsabilité du commandant de bord persiste lorsqu''une instruction est reçue.', 'True or false? Pilot-in-command responsibility remains when an instruction is received.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
 
 Le commandant de bord est responsable de la conduite du vol dans le cadre applicable. Les règles de priorité et de prévention des collisions n''autorisent jamais à maintenir volontairement une situation dangereuse. La surveillance et l''anticipation restent nécessaires même en présence d''un service de contrôle. Une instruction incompatible avec la sécurité doit être signalée et clarifiée.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'This statement is true.
+![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+
+SERA.2010(a) maintient la responsabilité du commandant de bord, qu’il manipule ou non les commandes.', 'This statement is true.
 
 The pilot-in-command is responsible for conducting the flight within the applicable framework. Right-of-way and collision avoidance rules never authorise deliberately maintaining a dangerous situation. Lookout and anticipation remain necessary even when an air traffic control service is provided. Report and clarify an instruction incompatible with safety.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+
+SERA.2010(a) retains pilot-in-command responsibility whether manipulating the controls or not.', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('633e1695-0000-4000-8000-0000633e1695', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Responsabilité et prévention', 2, 2, 'Vrai ou faux ? Avoir priorité autorise à maintenir délibérément une situation dangereuse.', 'True or false? Having right of way permits deliberately maintaining a dangerous situation.', '["Vrai", "Faux"]', '["True", "False"]', 'Faux', 'Cette affirmation est fausse.
+('633e1695-0000-4000-8000-0000633e1695', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Responsabilité, vigilance et clairance', 2, 2, 'Vrai ou faux ? Avoir priorité autorise à maintenir délibérément une situation dangereuse.', 'True or false? Having right of way permits deliberately maintaining a dangerous situation.', '["Vrai", "Faux"]', '["True", "False"]', 'Faux', 'Cette affirmation est fausse.
 
 Le commandant de bord est responsable de la conduite du vol dans le cadre applicable. Les règles de priorité et de prévention des collisions n''autorisent jamais à maintenir volontairement une situation dangereuse. La surveillance et l''anticipation restent nécessaires même en présence d''un service de contrôle. Une instruction incompatible avec la sécurité doit être signalée et clarifiée.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'This statement is false.
+![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+
+SERA.3210(a) se lit avec SERA.3201 : maintien du cap et de la vitesse du prioritaire, responsabilité de prévenir la collision.', 'This statement is false.
 
 The pilot-in-command is responsible for conducting the flight within the applicable framework. Right-of-way and collision avoidance rules never authorise deliberately maintaining a dangerous situation. Lookout and anticipation remain necessary even when an air traffic control service is provided. Report and clarify an instruction incompatible with safety.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+
+Read SERA.3210(a) alongside SERA.3201: the aircraft with priority maintains heading and speed while collision-prevention responsibility remains.', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('633e8af5-0000-4000-8000-0000633e8af5', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Application à une situation', 2, 2, 'Vrai ou faux ? Une rencontre de face et un dépassement sont des cas distincts.', 'True or false? A head-on encounter and overtaking are different cases.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
+('633e8af5-0000-4000-8000-0000633e8af5', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Rencontres : distinguer les mécanismes', 2, 2, 'Vrai ou faux ? Une rencontre de face et un dépassement sont des cas distincts.', 'True or false? A head-on encounter and overtaking are different cases.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
 
 Deux aéronefs semblent converger. Savoir lequel doit céder le passage est utile, mais observer tôt et maintenir une séparation sûre reste essentiel. Les règles exactes varient selon les situations : convergence, face-à-face, dépassement ou approche. Étudier séparément ces cas dans SERA.3210 plutôt que mémoriser une formule générale qui serait fausse dans certains contextes.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'This statement is true.
+![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+
+SERA.3210(c)(1) décrit le face-à-face ; (c)(3) définit une approche par l’arrière à moins de 70°. Le mécanisme dépend de la rencontre.', 'This statement is true.
 
 Two aircraft appear to be converging. Knowing which must give way is useful, but early observation and safe separation remain essential. The exact rules differ for convergence, head-on encounters, overtaking and approach. Study these cases separately in SERA.3210 rather than memorising a general formula that would be wrong in some circumstances.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+
+SERA.3210(c)(1) describes head-on encounters; (c)(3) defines an approach from behind at less than 70°. The mechanism depends on the encounter.', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('633e8af6-0000-4000-8000-0000633e8af6', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Application à une situation', 2, 2, 'Vrai ou faux ? La même formule simplifiée de priorité convient forcément à toutes les rencontres.', 'True or false? The same simplified priority formula necessarily fits every encounter.', '["Vrai", "Faux"]', '["True", "False"]', 'Faux', 'Cette affirmation est fausse.
+('633e8af6-0000-4000-8000-0000633e8af6', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Rencontres : distinguer les mécanismes', 2, 2, 'Vrai ou faux ? La même formule simplifiée de priorité convient forcément à toutes les rencontres.', 'True or false? The same simplified priority formula necessarily fits every encounter.', '["Vrai", "Faux"]', '["True", "False"]', 'Faux', 'Cette affirmation est fausse.
 
 Deux aéronefs semblent converger. Savoir lequel doit céder le passage est utile, mais observer tôt et maintenir une séparation sûre reste essentiel. Les règles exactes varient selon les situations : convergence, face-à-face, dépassement ou approche. Étudier séparément ces cas dans SERA.3210 plutôt que mémoriser une formule générale qui serait fausse dans certains contextes.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'This statement is false.
+![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+
+Convergence, dépassement et atterrissage ont leurs paragraphes et exceptions propres : SERA.3210(c)(2)–(4).', 'This statement is false.
 
 Two aircraft appear to be converging. Knowing which must give way is useful, but early observation and safe separation remain essential. The exact rules differ for convergence, head-on encounters, overtaking and approach. Study these cases separately in SERA.3210 rather than memorising a general formula that would be wrong in some circumstances.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+
+Convergence, overtaking and landing have their own paragraphs and exceptions: SERA.3210(c)(2)–(4).', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('633e8af7-0000-4000-8000-0000633e8af7', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Application à une situation', 2, 2, 'Vrai ou faux ? Une observation précoce aide à prévenir le rapprochement dangereux.', 'True or false? Early observation helps prevent a dangerous close encounter.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
+('633e8af7-0000-4000-8000-0000633e8af7', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Rencontres : distinguer les mécanismes', 2, 2, 'Vrai ou faux ? Une observation précoce aide à prévenir le rapprochement dangereux.', 'True or false? Early observation helps prevent a dangerous close encounter.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
 
 Deux aéronefs semblent converger. Savoir lequel doit céder le passage est utile, mais observer tôt et maintenir une séparation sûre reste essentiel. Les règles exactes varient selon les situations : convergence, face-à-face, dépassement ou approche. Étudier séparément ces cas dans SERA.3210 plutôt que mémoriser une formule générale qui serait fausse dans certains contextes.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'This statement is true.
+![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+
+Conseil pédagogique de prévention, pas minimum légal de délai ou de distance. Le GM1 SERA.3201 est une indication d’application en faveur de la vigilance, pas une règle supplémentaire.', 'This statement is true.
 
 Two aircraft appear to be converging. Knowing which must give way is useful, but early observation and safe separation remain essential. The exact rules differ for convergence, head-on encounters, overtaking and approach. Study these cases separately in SERA.3210 rather than memorising a general formula that would be wrong in some circumstances.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+
+Training advice for prevention, not a legal time or distance minimum. GM1 SERA.3201 gives guidance supporting vigilance, not an additional rule.', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('633e8af8-0000-4000-8000-0000633e8af8', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Application à une situation', 2, 2, 'Vrai ou faux ? L''incertitude sur la priorité justifie de cesser de surveiller l''autre avion.', 'True or false? Uncertainty about priority justifies stopping observation of the other aircraft.', '["Vrai", "Faux"]', '["True", "False"]', 'Faux', 'Cette affirmation est fausse.
+('633e8af8-0000-4000-8000-0000633e8af8', '621491b8-0000-4000-8000-0000621491b8', 'PPL', 'airlaw', 'airlaw', 'Rencontres : distinguer les mécanismes', 2, 2, 'Vrai ou faux ? L''incertitude sur la priorité justifie de cesser de surveiller l''autre avion.', 'True or false? Uncertainty about priority justifies stopping observation of the other aircraft.', '["Vrai", "Faux"]', '["True", "False"]', 'Faux', 'Cette affirmation est fausse.
 
 Deux aéronefs semblent converger. Savoir lequel doit céder le passage est utile, mais observer tôt et maintenir une séparation sûre reste essentiel. Les règles exactes varient selon les situations : convergence, face-à-face, dépassement ou approche. Étudier séparément ces cas dans SERA.3210 plutôt que mémoriser une formule générale qui serait fausse dans certains contextes.
 
-![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)', 'This statement is false.
+![SERA fournit les règles communes, les publications locales précisent les procédures et le pilote les applique à la situation.](/illustrations/ppl-airlaw-006.svg)
+
+Conclusion pédagogique : la priorité n’est pas encore identifiée, mais la prévention de collision reste à assurer selon SERA.3201. Aucune manœuvre universelle n’est déduite.', 'This statement is false.
 
 Two aircraft appear to be converging. Knowing which must give way is useful, but early observation and safe separation remain essential. The exact rules differ for convergence, head-on encounters, overtaking and approach. Study these cases separately in SERA.3210 rather than memorising a general formula that would be wrong in some circumstances.
 
-![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: SERA — Standardised European Rules of the Air](/illustrations/en/ppl-airlaw-006.svg)
+
+Training conclusion: priority has not been identified, but collision prevention remains required under SERA.3201. No universal manoeuvre is inferred.', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
