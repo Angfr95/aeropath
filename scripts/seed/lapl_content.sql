@@ -3655,7 +3655,7 @@ Edition consulted: EASA SERA August 2025. [SERA.3210(d)(2)–(3)](https://www.ea
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
-('07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Classes d’espace et services ATS', 'Airspace classes and ATS services', '**Objectif :** Expliquer et appliquer : identifier le volume et les conditions, comparer c et d en vfr, comprendre e, f et g, rmz et tmz.
+('07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Classes d’espace et services ATS', 'Airspace classes and ATS services', '**Objectif :** À partir d’une route et d’un dossier de trafic, distinguer accès, communications, équipement et service ATS, croiser classe/RMZ/TMZ et expliquer ce que les pièces ne prouvent pas.
 
 ## Identifier le volume et les conditions
 
@@ -3663,26 +3663,45 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 
 Objectif : séparer trois décisions : accès autorisé, équipement exigé et service effectivement fourni. Vérifier sur les publications à jour les limites latérales et verticales, les horaires, les zones et NOTAM. Une classe n’est pas une autorisation de pénétration. La classe A admet seulement les vols IFR. Les classes B à G admettent IFR et VFR, sous les conditions applicables. La classe B sépare tous les vols entre eux. Toutes les classes ne sont pas nécessairement utilisées dans chaque pays. Les minima VMC, les restrictions locales et la clairance éventuelle se vérifient séparément. Les unités d’affichage et la langue ne changent pas le cadre européen de ce cours.
 
+**Lire un dossier en volume.** Comparer position latérale, niveau, horaires publiés et contraintes supplémentaires avant d’appliquer la classe. Cette méthode est pédagogique. Exemple résolu conservé dans le cours : les services doivent ensuite être lus selon le régime de chaque paire de vols, pas selon une impression de contrôle uniforme.
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
+
 ## Comparer C et D en VFR
 
 En C et D, les vols VFR nécessitent clairance ATC et communications radio bilatérales continues. En C, l’ATC sépare les IFR des IFR et des VFR : un VFR reçoit donc une séparation vis-à-vis des IFR, mais seulement des informations de trafic sur les autres VFR, avec conseil d’évitement sur demande. En D, les IFR sont séparés des autres IFR ; le VFR reçoit des informations de trafic sur les autres vols et des conseils d’évitement sur demande, sans séparation ATC systématique en VFR normal. Exemple : deux VFR en C ne doivent pas déduire de leur clairance qu’ils sont séparés entre eux. La surveillance extérieure reste nécessaire dans les deux classes.
+
+**Références exactes.** La classe C est SERA.6001(a)(3), la classe D est (a)(4). Pour un VFR, vérifier séparément le service vis-à-vis d’un IFR et celui vis-à-vis d’un autre VFR. La clairance et la communication ne sont pas la preuve d’une séparation entre toutes les paires. La conclusion de dossier demeure limitée aux services lus, sans garantie sur une trajectoire concrète.
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
 
 ## Comprendre E, F et G
 
 En E, les IFR sont contrôlés et séparés des autres IFR. Le VFR normal ne requiert pas de clairance du seul fait de la classe E ; l’information de trafic est fournie dans la mesure du possible. Des exigences supplémentaires, notamment une RMZ, peuvent imposer la radio. La classe E ne sert pas à une zone de contrôle CTR. En F, les IFR participants reçoivent un service consultatif ; cette classification est temporaire. En F et G, un service d’information de vol est disponible sur demande et la classe seule n’impose pas de clairance ATC. Un contact avec un service d’information de vol ne signifie pas séparation assurée. En VFR, la limite générale est 250 kt IAS sous 10 000 ft AMSL en C à G, sous réserve des exceptions autorisées.
 
+**Numérotation et vitesse.** E, F et G sont SERA.6001(a)(5), (a)(6) et (a)(7) ; le caractère temporaire de F est au (a)(8). La vitesse ci-dessus est une limite IAS du texte, pas la TAS d’un calcul de navigation. Aucune exception nationale ou vitesse locale n’est établie par cette leçon. Une absence de clairance déduite de la seule classe E reste une lecture limitée au VFR normal du dossier, pas une dispense universelle d’autres exigences.
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
+
 ## RMZ et TMZ
 
 Une RMZ est une zone à utilisation obligatoire de radio. Pour le VFR en E, F ou G désigné RMZ, maintenir l’écoute et établir les communications bilatérales nécessaires, sauf dispositions alternatives publiées par le prestataire. Avant l’entrée, l’appel initial comporte la station appelée, l’indicatif, le type d’aéronef, la position, le niveau et les intentions, ainsi que les autres éléments prescrits. Une TMZ impose un transpondeur SSR fonctionnel en modes A et C, ou S, sauf dispositions alternatives prescrites ; le mode A seul ne suffit pas. RMZ et TMZ sont publiées dans l’AIP et peuvent se superposer. Ce sont des exigences distinctes, pas de nouvelles classes. Vérifier les procédures locales avant le vol.
+
+**Avant l’exercice RMZ/TMZ.** SERA.6005(a)(1) exige l’écoute continue et la communication bilatérale selon les besoins ; (a)(2) place l’appel initial avant l’entrée et énumère ses éléments. Pour la TMZ, (b) impose d’emporter et faire fonctionner le SSR prévu, pas seulement de posséder un appareil éteint. Les zones sont publiées selon (d). Les AMC proposent des moyens acceptables de conformité et les GM des indications ; ni l’un ni l’autre n’est une règle supplémentaire. La superposition des zones et la classe sont à croiser pédagogiquement ; aucune procédure française particulière n’est ajoutée.
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
 
 **Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.
 
 ## Références
 
-- [Référence du chapitre](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9807)
+- [SERA.6001(b) — EASA SERA août 2025 ; Regulation (EU) No 923/2012](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+- [SERA.6005(d) — EASA SERA août 2025 ; Regulation (EU) 2021/666](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9924#ERULES-1963177438-9924)
+- [SERA.2010(b) — EASA SERA août 2025 ; Regulation (EU) 2024/1111](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)
+- [SERA.3201 — EASA SERA août 2025 ; Regulation (EU) No 923/2012](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846)
 - [EASA — programme théorique commun LAPL/PPL](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
 
-**Support de révision LAPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Explain and apply: identify the volume and conditions, compare c and d for vfr, understand e, f and g, rmz and tmz.
+**Support de révision LAPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Given a route and traffic case, distinguish access, communications, equipment and ATS service, cross-check class/RMZ/TMZ and explain what the evidence does not prove.
 
 ## Identify the volume and conditions
 
@@ -3690,146 +3709,285 @@ Une RMZ est une zone à utilisation obligatoire de radio. Pour le VFR en E, F ou
 
 Objective: separate three decisions: permission to enter, required equipment and service actually provided. Check current publications for lateral and vertical limits, operating hours, zones and NOTAMs. A class designation is not an entry authorisation. Class A admits IFR only. Classes B through G admit IFR and VFR subject to applicable conditions. Class B separates all flights from each other. Not every class is necessarily used in every country. Check VMC minima, local restrictions and any clearance requirement separately. Display units and language do not change this course’s European regulatory framework.
 
+**Read the case as a volume.** Compare lateral position, level, published times and additional constraints before applying the class. This is a teaching method. Services must then be read according to the flight regimes in each pair, not an impression of uniform control.
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
+
 ## Compare C and D for VFR
 
 In C and D, VFR flights require ATC clearance and continuous two-way radio communication. In C, ATC separates IFR from IFR and VFR: a VFR flight therefore receives separation from IFR, but traffic information about other VFR flights, with avoidance advice on request. In D, IFR flights are separated from other IFR flights; a VFR flight receives information about other traffic and avoidance advice on request, without systematic ATC separation for normal VFR. Example: two VFR flights in C must not infer from their clearances that they are separated from each other. Outside lookout remains necessary in both classes.
+
+**Exact references.** Class C is SERA.6001(a)(3), Class D is (a)(4). For VFR, check service against IFR separately from service against another VFR. Clearance and communication are not evidence of separation between all pairs. Case conclusions remain limited to the services read, with no guarantee for a particular trajectory.
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
 
 ## Understand E, F and G
 
 In E, IFR flights are controlled and separated from other IFR flights. Normal VFR does not require clearance solely because the airspace is E; traffic information is provided as far as practicable. Additional requirements, such as an RMZ, may require radio. E is not used for a control zone (CTR). In F, participating IFR flights receive an advisory service; this classification is temporary. In F and G, flight information service is available on request and the class alone does not require ATC clearance. Contact with a flight information service does not mean separation is provided. For VFR, the general speed limit is 250 kt IAS below 10,000 ft AMSL in C through G, subject to authorised exceptions.
 
+**Numbering and speed.** E, F and G are SERA.6001(a)(5), (a)(6) and (a)(7); F’s temporary status is at (a)(8). The speed above is the text’s IAS limit, not TAS from a navigation calculation. This lesson establishes no national exception or local speed. No clearance inferred from Class E alone is a limited reading for the case’s normal VFR, not a universal exemption from other requirements.
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
+
 ## RMZ and TMZ
 
 An RMZ is a radio mandatory zone. For VFR in E, F or G designated as an RMZ, maintain a listening watch and establish the necessary two-way communication unless the provider publishes alternative provisions. Before entry, the initial call includes the called station, callsign, aircraft type, position, level and intentions, plus other prescribed information. A TMZ requires an operating SSR transponder in modes A and C, or S, unless prescribed alternatives apply; mode A alone is insufficient. RMZs and TMZs are published in the AIP and can overlap. They are separate requirements, not new classes. Check local procedures before flight.
+
+**Before the RMZ/TMZ exercise.** SERA.6005(a)(1) requires continuous watch and two-way communication as necessary; (a)(2) places the initial call before entry and lists its elements. For TMZ, (b) requires carrying and operating the specified SSR, not merely owning a switched-off device. Zones are published under (d). AMC provide acceptable means of compliance and GM guidance; neither is an additional rule. Overlapping zones and class are cross-checked as a teaching method; no particular French procedure is added.
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
 
 **LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.
 
 ## References
 
-- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9807)
-- [Reference 2](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
+- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+- [Reference 2](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9924#ERULES-1963177438-9924)
+- [Reference 3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)
+- [Reference 4](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846)
+- [Reference 5](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
 
-**LAPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 13, 1, 25, '["LAPL", "air_law"]', '["Expliquer et appliquer : identifier le volume et les conditions, comparer c et d en vfr, comprendre e, f et g, rmz et tmz."]')
+**LAPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 13, 1, 25, '["LAPL", "air_law"]', '["À partir d’une route et d’un dossier de trafic, distinguer accès, communications, équipement et service ATS, croiser classe/RMZ/TMZ et expliquer ce que les pièces ne prouvent pas."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('311de431-0000-4000-8000-0000311de431', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Identifier le volume et les conditions', 2, 2, 'Vous prévoyez un transit VFR dans une classe A. Que conclure de la classification standard ?', 'You plan a VFR transit through class A. What follows from the standard classification?', '["Seuls les vols IFR y sont admis", "Un contact radio autorise le VFR", "Le VFR est admis sans clairance", "Le VFR est admis seulement avec transpondeur"]', '["Only IFR flights are admitted", "Radio contact authorises VFR", "VFR is admitted without clearance", "VFR is admitted only with a transponder"]', 'Seuls les vols IFR y sont admis', 'SERA.6001 réserve la classe A aux vols IFR.
+('311de431-0000-4000-8000-0000311de431', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Identifier le volume et les conditions', 2, 2, 'Vous prévoyez un transit VFR dans une classe A. Que conclure de la classification standard ?', 'You plan a VFR transit through class A. What follows from the standard classification?', '["Seuls les vols IFR y sont admis", "Le VFR est admis après contact radio", "Le VFR est admis si les minima VMC sont respectés", "Le VFR est admis avec transpondeur"]', '["Only IFR flights are admitted", "VFR is admitted after radio contact", "VFR is admitted if VMC minima are met", "VFR is admitted with a transponder"]', 'Seuls les vols IFR y sont admis', 'SERA.6001 réserve la classe A aux vols IFR.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'SERA.6001 reserves class A for IFR flights.
+La classe A n’admet que l’IFR dans cette classification. Un équipement radio ou transpondeur ne change pas le régime de vol admis ; les minima VMC du tableau n’autorisent pas non plus le VFR.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'SERA.6001 reserves class A for IFR flights.
+
+Class A admits IFR only under this classification. Radio or transponder equipment does not change the permitted flight regime; the table’s VMC minima do not authorise VFR either.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('311de432-0000-4000-8000-0000311de432', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Identifier le volume et les conditions', 2, 2, 'Une carte montre un espace sur votre route. Quelle vérification permet de savoir si votre trajectoire le traverse réellement ?', 'A chart shows airspace along your route. What determines whether your flight path actually enters it?', '["La couleur seule, sans légende", "Le nom de l’aéroport voisin uniquement", "La langue choisie dans l’application", "Limites latérales et verticales, activité et informations à jour"]', '["Colour alone, without a legend", "Only the nearby airport’s name", "The language selected in the application", "Lateral and vertical limits, activity and current information"]', 'Limites latérales et verticales, activité et informations à jour', 'L’espace est un volume dont les conditions publiées et l’activité doivent être vérifiées.
+('311de432-0000-4000-8000-0000311de432', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Identifier le volume et les conditions', 2, 2, 'Dossier pédagogique : la carte montre une zone de 3 400 à 6 200 ft AMSL, active de 09:00 à 16:00 UTC. Votre trait de route traverse ses limites latérales à 10:20 UTC, avec un vol prévu à 6 800 ft AMSL. Quelle vérification permet de conclure sur la pénétration réelle et les conditions applicables ?', 'Teaching case: a chart shows a zone from 3,400 to 6,200 ft AMSL, active 09:00–16:00 UTC. Your plotted route crosses its lateral boundaries at 10:20 UTC, with a planned flight at 6,800 ft AMSL. Which check establishes actual entry and applicable conditions?', '["Limites latérales seulement", "Limites latérales et verticales sans horaires d’activité", "Horaires d’activité et contact radio sans limites verticales", "Limites latérales et verticales, activité et informations à jour"]', '["Lateral limits only", "Lateral and vertical limits without active times", "Active times and radio contact without vertical limits", "Lateral and vertical limits, activity and current information"]', 'Limites latérales et verticales, activité et informations à jour', 'L’espace est un volume dont les conditions publiées et l’activité doivent être vérifiées.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'Airspace is a volume whose published conditions and activity must be checked.
+Le dossier doit être lu en volume et dans ses horaires d’activité. À 6 800 ft au-dessus d’une limite de 6 200 ft AMSL, la seule intersection du trait sur la carte ne prouve pas une pénétration. Une restriction distincte reste à vérifier.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.2010(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'Airspace is a volume whose published conditions and activity must be checked.
+
+Read the case as a volume and with its active times. At 6,800 ft above a 6,200 ft AMSL upper limit, crossing the outline on a chart alone does not prove entry. Any separate restriction still needs checking.
+
+Edition consulted: EASA SERA August 2025. [SERA.2010(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('311de433-0000-4000-8000-0000311de433', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Identifier le volume et les conditions', 2, 2, 'Quelle classe fournit une séparation ATC entre tous les vols IFR et VFR ?', 'Which class provides ATC separation between all IFR and VFR flights?', '["E", "G", "B", "D"]', '["E", "G", "B", "D"]', 'B', 'En classe B, tous les vols sont séparés entre eux.
+('311de433-0000-4000-8000-0000311de433', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Identifier le volume et les conditions', 2, 2, 'Quelle classe fournit une séparation ATC entre tous les vols IFR et VFR ?', 'Which class provides ATC separation between all IFR and VFR flights?', '["E", "C", "B", "D"]', '["E", "C", "B", "D"]', 'B', 'En classe B, tous les vols sont séparés entre eux.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'In B, all flights are separated from each other.
+B sépare tous les vols entre eux. C sépare les IFR des VFR, mais ne fournit pas cette même séparation entre deux VFR ; D et E ne possèdent pas non plus ce service pour toutes les paires.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'In B, all flights are separated from each other.
+
+B separates all flights from each other. C separates IFR from VFR but does not provide the same separation between two VFR flights; D and E do not provide it for all pairs either.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('311de7f5-0000-4000-8000-0000311de7f5', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comparer C et D en VFR', 2, 2, 'Vous êtes VFR en classe C. De quel trafic recevez-vous une séparation ATC ?', 'You are VFR in class C. From which traffic do you receive ATC separation?', '["D’aucun trafic", "Des IFR", "De tous les VFR seulement", "De tous les vols sans distinction"]', '["No traffic", "IFR flights", "Only all VFR flights", "All flights without distinction"]', 'Des IFR', 'En C, la séparation IFR/VFR est assurée ; les autres VFR font l’objet d’informations de trafic.
+('311de7f5-0000-4000-8000-0000311de7f5', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comparer C et D en VFR', 2, 2, 'Dossier SERA : vous êtes VFR en C avec clairance. Dans le secteur figurent un IFR R et deux VFR S et T. De quel trafic recevez-vous une séparation ATC selon la classe ?', 'SERA case: you are VFR in C with clearance. The sector contains one IFR R and two VFR S and T. From which traffic does the class provide ATC separation?', '["D’aucun trafic", "Des IFR", "De tous les VFR seulement", "De tous les vols sans distinction"]', '["No traffic", "IFR flights", "Only all VFR flights", "All flights without distinction"]', 'Des IFR', 'En C, la séparation IFR/VFR est assurée ; les autres VFR font l’objet d’informations de trafic.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'In C, IFR/VFR separation is provided; other VFR flights are subject to traffic information.
+Votre vol est VFR en C : séparation vis-à-vis du trafic IFR, informations sur les deux autres VFR et conseil d’évitement sur demande. Une clairance commune ne transforme pas les informations VFR/VFR en séparation.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'In C, IFR/VFR separation is provided; other VFR flights are subject to traffic information.
+
+Your flight is VFR in C: separation from IFR traffic, information on the two other VFR flights and avoidance advice on request. A common clearance does not turn VFR/VFR information into separation.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('311de7f6-0000-4000-8000-0000311de7f6', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comparer C et D en VFR', 2, 2, 'Deux VFR disposent chacun d’une clairance en classe C. Leur séparation mutuelle est-elle systématiquement assurée par l’ATC ?', 'Two VFR flights each have clearance in class C. Does ATC systematically separate them from each other?', '["Non, ils reçoivent des informations de trafic", "Oui, comme en classe B", "Oui, uniquement sous 10 000 ft", "Oui, s’ils parlent anglais"]', '["No, they receive traffic information", "Yes, as in class B", "Yes, only below 10,000 ft", "Yes, if they speak English"]', 'Non, ils reçoivent des informations de trafic', 'Ne pas confondre séparation et information de trafic.
+('311de7f6-0000-4000-8000-0000311de7f6', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comparer C et D en VFR', 2, 2, 'Même dossier SERA : votre VFR en C, un IFR R et deux autres VFR S et T, tous avec clairance. La présence de R permet-elle de conclure que l’ATC sépare aussi votre vol de S et T ?', 'Same SERA case: your VFR in C, one IFR R and two other VFR S and T, all cleared. Does R’s presence establish that ATC also separates your flight from S and T?', '["Non, ils reçoivent des informations de trafic", "Oui, leur clairance assure leur séparation mutuelle", "Oui, car un IFR est présent dans le même secteur", "Oui, car leurs codes transpondeur sont différents"]', '["No, they receive traffic information", "Yes, their clearance ensures their mutual separation", "Yes, because an IFR is present in the same sector", "Yes, because their transponder codes differ"]', 'Non, ils reçoivent des informations de trafic', 'Ne pas confondre séparation et information de trafic.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'Do not confuse separation with traffic information.
+Le service dépend de la paire de régimes de vol. En C, les deux autres VFR donnent lieu à informations de trafic et conseil sur demande, même si un IFR reçoit lui aussi un service dans ce secteur. Ni un code ni le contact radio ne change cette distinction.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'Do not confuse separation with traffic information.
+
+Service depends on the pair of flight regimes. In C, the two other VFR flights receive traffic information and advice on request even when an IFR also receives service in the sector. A code and radio contact do not change this distinction.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('311de7f7-0000-4000-8000-0000311de7f7', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comparer C et D en VFR', 2, 2, 'En VFR normal en classe D, quel service attendre vis-à-vis d’un IFR ?', 'In normal VFR in class D, what service should you expect concerning an IFR flight?', '["Séparation ATC systématique IFR/VFR", "Aucun renseignement de trafic possible", "Une priorité absolue sur l’IFR", "Information de trafic et conseil d’évitement sur demande"]', '["Systematic ATC IFR/VFR separation", "No traffic information can be provided", "Absolute priority over IFR", "Traffic information and avoidance advice on request"]', 'Information de trafic et conseil d’évitement sur demande', 'La séparation IFR/VFR de la classe C ne doit pas être transférée à la classe D.
+('311de7f7-0000-4000-8000-0000311de7f7', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comparer C et D en VFR', 2, 2, 'En VFR normal en classe D, quel service attendre vis-à-vis d’un IFR ?', 'In normal VFR in class D, what service should you expect concerning an IFR flight?', '["Séparation ATC systématique IFR/VFR", "Information de trafic sur les IFR seulement", "Séparation ATC dès qu’un conseil est demandé", "Information de trafic et conseil d’évitement sur demande"]', '["Systematic ATC IFR/VFR separation", "Traffic information on IFR only", "ATC separation once advice is requested", "Traffic information and avoidance advice on request"]', 'Information de trafic et conseil d’évitement sur demande', 'La séparation IFR/VFR de la classe C ne doit pas être transférée à la classe D.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'Class C IFR/VFR separation must not be assumed in D.
+En D, l’information concerne tous les autres vols et le conseil d’évitement est sur demande. La séparation IFR/VFR de C n’est pas transférée à D ; demander conseil ne garantit pas une séparation.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'Class C IFR/VFR separation must not be assumed in D.
+
+In D, information concerns all other flights and avoidance advice is on request. C’s IFR/VFR separation does not transfer to D; requesting advice does not guarantee separation.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
 ('311de7f8-0000-4000-8000-0000311de7f8', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comparer C et D en VFR', 2, 2, 'La station vous répond avec votre indicatif mais ne vous autorise pas à entrer en classe D. Pouvez-vous pénétrer ?', 'The station replies with your callsign but does not clear entry into class D. May you enter?', '["Oui, en respectant seulement les minima VMC", "Oui, après avoir affiché un code transpondeur", "Non, obtenir la clairance requise", "Oui, l’accusé de réception suffit"]', '["Yes, by meeting VMC minima alone", "Yes, after setting a transponder code", "No, obtain the required clearance", "Yes, acknowledgement is sufficient"]', 'Non, obtenir la clairance requise', 'Un contact radio n’est pas une clairance ATC.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'Radio contact is not an ATC clearance.
+Une réponse avec l’indicatif peut établir le contact, mais le dossier dit que l’entrée n’est pas autorisée. La clairance de D reste à obtenir ; visibilité et code ne remplacent pas cette condition.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'Radio contact is not an ATC clearance.
+
+A callsign reply may establish contact, but the case says entry is not authorised. D clearance is still required; visibility and a code do not replace that condition.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('311debba-0000-4000-8000-0000311debba', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comprendre E, F et G', 2, 2, 'En VFR normal en classe E, sans zone ni restriction supplémentaire, la classe seule impose-t-elle une clairance ?', 'In normal VFR in class E, with no additional zone or restriction, does the class alone require clearance?', '["Oui, seulement avec un moteur à pistons", "Non", "Oui, pour tous les VFR", "Oui, seulement si le ciel est dégagé"]', '["Yes, only with a piston engine", "No", "Yes, for every VFR flight", "Yes, only in clear skies"]', 'Non', 'En E, le contrôle et la clairance concernent les IFR ; vérifier les exigences supplémentaires applicables au VFR.
+('311debba-0000-4000-8000-0000311debba', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comprendre E, F et G', 2, 2, 'En VFR normal en classe E, sans zone ni restriction supplémentaire, la classe seule impose-t-elle une clairance ?', 'In normal VFR in class E, with no additional zone or restriction, does the class alone require clearance?', '["Oui, puisque les IFR ont besoin d’une clairance en E", "Non", "Oui, comme si une RMZ était publiée", "Oui, comme en classe D"]', '["Yes, because IFR needs clearance in E", "No", "Yes, as if an RMZ were published", "Yes, as in Class D"]', 'Non', 'En E, le contrôle et la clairance concernent les IFR ; vérifier les exigences supplémentaires applicables au VFR.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'In E, control and clearance apply to IFR; check additional requirements applicable to VFR.
+Lecture limitée au cas VFR normal sans restriction supplémentaire : le paragraphe E soumet les IFR à clairance, non ce VFR par la seule classe. Ce constat ne démontre aucune dispense d’une RMZ ou d’une restriction locale.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(5)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'In E, control and clearance apply to IFR; check additional requirements applicable to VFR.
+
+Limited reading for normal VFR with no extra restriction: the E paragraph subjects IFR to clearance, not this VFR through class alone. This does not establish exemption from an RMZ or local restriction.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(5)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
 ('311debbb-0000-4000-8000-0000311debbb', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comprendre E, F et G', 2, 2, 'En classe G, vous contactez un service d’information de vol. Cela garantit-il votre séparation des autres aéronefs ?', 'In class G, you contact a flight information service. Does this guarantee separation from other aircraft?', '["Non", "Oui, dès le premier appel", "Oui, avec un code transpondeur attribué", "Oui, si vous transmettez votre altitude"]', '["No", "Yes, from the first call", "Yes, with an assigned transponder code", "Yes, if you report altitude"]', 'Non', 'Le service d’information de vol ne fournit pas une séparation ATC.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'Flight information service does not provide ATC separation.
+Le texte G prévoit l’information de vol sur demande, pas une promesse de séparation ATC. Un échange radio, un code ou une altitude transmise ne suffit donc pas à conclure à une séparation assurée.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(7)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'Flight information service does not provide ATC separation.
+
+The G text provides flight information on request, not a promise of ATC separation. Radio contact, a code or a reported altitude is therefore not enough to conclude that separation is assured.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(7)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('311debbc-0000-4000-8000-0000311debbc', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comprendre E, F et G', 2, 2, 'En VFR à 5 000 ft AMSL en classe D, sans exception autorisée, quelle limite générale IAS s’applique ?', 'VFR at 5,000 ft AMSL in class D, with no authorised exception: which general IAS limit applies?', '["200 kt", "300 kt", "Aucune limite liée à la classe", "250 kt"]', '["200 kt", "300 kt", "No class-related limit", "250 kt"]', '250 kt', 'La limite générale de 250 kt IAS s’applique au VFR sous 10 000 ft AMSL en C à G.
+('311debbc-0000-4000-8000-0000311debbc', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comprendre E, F et G', 2, 2, 'En VFR à 5 000 ft AMSL en classe D, sans exception autorisée, quelle limite générale IAS s’applique ?', 'VFR at 5,000 ft AMSL in class D, with no authorised exception: which general IAS limit applies?', '["200 kt IAS, valeur locale supposée", "250 kt TAS", "Aucune limite liée à la classe", "250 kt"]', '["200 kt IAS, an assumed local value", "250 kt TAS", "No class-related limit", "250 kt"]', '250 kt', 'La limite générale de 250 kt IAS s’applique au VFR sous 10 000 ft AMSL en C à G.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'The general 250 kt IAS limit applies to VFR below 10,000 ft AMSL in C through G.
+Le vol donné est sous 10 000 ft AMSL, en D et sans exception approuvée. Le texte prévoit 250 kt IAS ; une valeur de vitesse locale supposée ou une vitesse vraie ne remplace pas la limite IAS lue.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'The general 250 kt IAS limit applies to VFR below 10,000 ft AMSL in C through G.
+
+The stated flight is below 10,000 ft AMSL, in D, with no approved exception. The text provides 250 kt IAS; an assumed local speed or true airspeed does not replace the IAS limit read.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('729f8afc-0000-4000-8000-0000729f8afc', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comprendre E, F et G', 2, 2, 'Quel service caractérise les IFR participants en classe F ?', 'Which service characterises participating IFR flights in class F?', '["Clairance VFR obligatoire comme en D", "Absence de tout service possible", "Service consultatif de la circulation aérienne", "Séparation de tous les vols comme en B"]', '["Mandatory VFR clearance as in D", "No service can be available", "Air traffic advisory service", "Separation of all flights as in B"]', 'Service consultatif de la circulation aérienne', 'La classe F prévoit un service consultatif pour les IFR participants et une information de vol sur demande.
+('729f8afc-0000-4000-8000-0000729f8afc', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'Comprendre E, F et G', 2, 2, 'Quel service caractérise les IFR participants en classe F ?', 'Which service characterises participating IFR flights in class F?', '["Service de contrôle comme en E pour les IFR", "Clairance ATC comme en D", "Service consultatif de la circulation aérienne", "Séparation de tous les vols comme en B"]', '["Control service as in E for IFR", "ATC clearance as in D", "Air traffic advisory service", "Separation of all flights as in B"]', 'Service consultatif de la circulation aérienne', 'La classe F prévoit un service consultatif pour les IFR participants et une information de vol sur demande.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'F provides advisory service for participating IFR and flight information on request.
+F prévoit le service consultatif pour les IFR participants. Ne pas le remplacer par le contrôle d’E ni par la séparation de toutes les paires de B. L’information de vol reste disponible sur demande.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(6)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'F provides advisory service for participating IFR and flight information on request.
+
+F provides advisory service for participating IFR. Do not replace it with E control or B separation of all pairs. Flight information remains available on request.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(6)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('729fff5c-0000-4000-8000-0000729fff5c', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'RMZ et TMZ', 2, 2, 'Votre route VFR traverse une RMZ en classe G. Sans disposition alternative, quelle préparation est nécessaire ?', 'Your VFR route crosses an RMZ in class G. Without alternative provisions, what is required?', '["Un appel seulement après la sortie", "Appel initial avant l’entrée, écoute et communications requises", "Aucune radio puisque la classe est G", "Un transpondeur seul remplace la radio"]', '["A call only after exit", "Initial call before entry, listening watch and required communication", "No radio because the class is G", "A transponder alone replaces radio"]', 'Appel initial avant l’entrée, écoute et communications requises', 'La RMZ ajoute une exigence radio à la classe de base.
+('729fff5c-0000-4000-8000-0000729fff5c', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'RMZ et TMZ', 2, 2, 'Votre route VFR traverse une RMZ en classe G. Sans disposition alternative, quelle préparation est nécessaire ?', 'Your VFR route crosses an RMZ in class G. Without alternative provisions, what is required?', '["Appel initial après l’entrée puis écoute", "Appel initial avant l’entrée, écoute et communications requises", "Écoute seule parce que la classe est G", "Transpondeur seul pour satisfaire la RMZ"]', '["Initial call after entry, then watch", "Initial call before entry, watch and required communication", "Watch alone because the class is G", "Transponder alone to satisfy the RMZ"]', 'Appel initial avant l’entrée, écoute et communications requises', 'La RMZ ajoute une exigence radio à la classe de base.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'An RMZ adds a radio requirement to the underlying class.
+La RMZ ajoute ses conditions à la classe G : appel initial avant entrée, écoute continue, communication bilatérale selon les besoins. Le dossier exclut une disposition alternative ; une TMZ seule ne remplace pas la radio.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6005(a)(1)–(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9924#ERULES-1963177438-9924)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'An RMZ adds a radio requirement to the underlying class.
+
+The RMZ adds its conditions to Class G: initial call before entry, continuous watch and two-way communication as necessary. The case excludes alternative provisions; a TMZ alone does not replace radio.
+
+Edition consulted: EASA SERA August 2025. [SERA.6005(a)(1)–(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9924#ERULES-1963177438-9924)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('729fff5d-0000-4000-8000-0000729fff5d', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'RMZ et TMZ', 2, 2, 'Quel message initial convient avant une entrée en RMZ ?', 'Which initial call is appropriate before RMZ entry?', '["Station, indicatif, type, position, niveau et intentions", "Indicatif seul sans position", "Nombre de passagers uniquement", "Message après l’entrée sans niveau"]', '["Station, callsign, type, position, level and intentions", "Callsign alone without position", "Passenger count only", "Message after entry without level"]', 'Station, indicatif, type, position, niveau et intentions', 'SERA.6005 énumère ces éléments, complétés par les informations prescrites localement.
+('729fff5d-0000-4000-8000-0000729fff5d', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'RMZ et TMZ', 2, 2, 'Quel message initial convient avant une entrée en RMZ ?', 'Which initial call is appropriate before RMZ entry?', '["Station, indicatif, type, position, niveau et intentions", "Station, indicatif, position, niveau et intentions, sans type", "Station, indicatif, type, position et intentions, sans niveau", "Station, indicatif, type, position et niveau, sans intentions"]', '["Station, callsign, type, position, level and intentions", "Station, callsign, position, level and intentions, without type", "Station, callsign, type, position and intentions, without level", "Station, callsign, type, position and level, without intentions"]', 'Station, indicatif, type, position, niveau et intentions', 'SERA.6005 énumère ces éléments, complétés par les informations prescrites localement.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'SERA.6005 lists these elements, supplemented by locally prescribed information.
+La liste doit aussi tenir compte des autres informations prescrites par l’autorité compétente. Omettre type, niveau ou intentions donne un message incomplet ; ce n’est pas une formule libre remplaçant les champs du texte.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6005(a)(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9924#ERULES-1963177438-9924)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'SERA.6005 lists these elements, supplemented by locally prescribed information.
+
+The list must also account for other information prescribed by the competent authority. Omitting type, level or intentions gives an incomplete call; it is not a free-form substitute for the listed fields.
+
+Edition consulted: EASA SERA August 2025. [SERA.6005(a)(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9924#ERULES-1963177438-9924)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('729fff5e-0000-4000-8000-0000729fff5e', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'RMZ et TMZ', 2, 2, 'Une TMZ est publiée sans disposition alternative. Un transpondeur fonctionnant uniquement en mode A suffit-il ?', 'A TMZ is published without alternative provisions. Is a transponder operating only in mode A sufficient?', '["Oui, tout code suffit", "Oui, avec une radio portative", "Oui, uniquement en VFR", "Non, modes A et C ou S requis"]', '["Yes, any code is sufficient", "Yes, with a handheld radio", "Yes, in VFR only", "No, modes A and C or S are required"]', 'Non, modes A et C ou S requis', 'Le mode A seul ne répond pas à l’exigence de SERA.6005 pour une TMZ.
+('729fff5e-0000-4000-8000-0000729fff5e', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'RMZ et TMZ', 2, 2, 'Une TMZ est publiée sans disposition alternative. Un transpondeur fonctionnant uniquement en mode A suffit-il ?', 'A TMZ is published without alternative provisions. Is a transponder operating only in mode A sufficient?', '["Oui, si le code mode A est attribué par un organisme", "Oui, si la classe de base est G", "Oui, si la radio satisfait déjà une RMZ", "Non, modes A et C ou S requis"]', '["Yes, if a unit assigns the Mode A code", "Yes, if the underlying class is G", "Yes, if radio already meets an RMZ", "No, Modes A and C or S required"]', 'Non, modes A et C ou S requis', 'Le mode A seul ne répond pas à l’exigence de SERA.6005 pour une TMZ.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'Mode A alone does not meet the SERA.6005 TMZ requirement.
+A seul n’est pas la combinaison A et C ni le mode S. Le texte demande un SSR capable des modes indiqués, emporté et utilisé. La classe G ou une radio disponible ne remplace pas l’exigence TMZ.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6005(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9924#ERULES-1963177438-9924)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'Mode A alone does not meet the SERA.6005 TMZ requirement.
+
+A alone is neither A and C nor S. The text requires SSR capable of the indicated modes, carried and operated. Class G or an available radio does not replace the TMZ requirement.
+
+Edition consulted: EASA SERA August 2025. [SERA.6005(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9924#ERULES-1963177438-9924)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
 ('729fff5f-0000-4000-8000-0000729fff5f', '07ade652-0000-4000-8000-000007ade652', 'LAPL', 'airlaw', 'airlaw', 'RMZ et TMZ', 2, 2, 'Une zone est à la fois RMZ et TMZ. Que faut-il examiner ?', 'A zone is both an RMZ and a TMZ. What must be checked?', '["Le transpondeur seulement", "Une nouvelle classe appelée RMZ-TMZ", "Les exigences radio et transpondeur, ainsi que les règles de la classe", "La radio seulement"]', '["Transponder only", "A new class called RMZ-TMZ", "Radio and transponder requirements, plus the class rules", "Radio only"]', 'Les exigences radio et transpondeur, ainsi que les règles de la classe', 'Les deux exigences se cumulent ; elles ne remplacent pas la classification de l’espace.
 
-![Classes d’espace et services ATS](/illustrations/lapl-airlaw-013.svg)', 'Both requirements apply; they do not replace the airspace classification.
+Croiser les deux paragraphes : la RMZ traite la radio et la TMZ le SSR ; ni l’une ni l’autre ne transforme la classe de base. La conclusion combinée est une méthode de lecture, pas une nouvelle classe réglementaire.
 
-![PPL_AIRLAW_013](/illustrations/en/lapl-airlaw-013.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6005(a)–(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9924#ERULES-1963177438-9924)
+
+![Dossier 013](/illustrations/ppl-airlaw-013-exercise.svg)', 'Both requirements apply; they do not replace the airspace classification.
+
+Cross-check both paragraphs: RMZ concerns radio and TMZ SSR; neither changes the underlying class. The combined conclusion is a reading method, not a new regulatory class.
+
+Edition consulted: EASA SERA August 2025. [SERA.6005(a)–(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9924#ERULES-1963177438-9924)
+
+![Dossier 013](/illustrations/en/ppl-airlaw-013-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
