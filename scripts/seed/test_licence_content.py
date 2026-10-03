@@ -20,7 +20,7 @@ class LicenceContent(unittest.TestCase):
         for module,d in LESSONS.items():
             m=d['metadata'];program=m['program']
             self.assertTrue(module.startswith(program+'_'))
-            self.assertEqual(len(d['questions']),15)
+            self.assertEqual(len(d['questions']), {'LAPL_AIRLAW_004': 25, 'LAPL_AIRLAW_005': 25}.get(module, 15))
             self.assertEqual(m['quiz_format'],'chapter_practice')
             lesson_id=stable_id('lesson-'+program+'-'+module)
             self.assertNotIn(lesson_id,ids);ids.add(lesson_id)
