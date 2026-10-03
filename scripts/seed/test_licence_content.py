@@ -54,7 +54,7 @@ class LicenceContent(unittest.TestCase):
         self.assertEqual(len({d['metadata']['derived_from'] for d in lapl}),63)
         self.assertEqual(len({d['metadata']['exam_subject'] for d in lapl}),9)
         questions=[q for d in lapl for q in d['questions']]
-        self.assertEqual(sum('exam-mcq' in q['tags'] for q in questions),455)
+        self.assertEqual(sum('exam-mcq' in q['tags'] for q in questions),475)
         self.assertEqual(sum(q['practice_format']=='true_false_revision' for q in questions),490)
         # Licence comparisons must still name the licence whose rule is taught.
         source=next((ROOT/'content/fr/ppl/air_law').glob('PPL_AIRLAW_002*.json'))
