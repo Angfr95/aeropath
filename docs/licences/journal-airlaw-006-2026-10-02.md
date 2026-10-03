@@ -1,0 +1,5 @@
+1. 02/10/2026 — racine aeropath vérifiée ; aucun changement partiellement écrit à la reprise.
+2. 006 — éditions lues : EASA Easy Access Rules SERA, août 2025 ; ATM/ANS, mars 2025 (AIS.TR.305(b)(3)) ; Aircrew, novembre 2025 (AMC1 FCL.115; FCL.120(b)). Passages lus avant ajout ; 26 lignes de preuve ; 9 liens de passage HTTP 200 (8 HTML, 1 PDF ancré). La consolidation EUR-Lex reste non lue ; ces éditions ne sont pas présentées comme une confirmation de la version en vigueur au 2 octobre 2026.
+3. Pédagogie — 5 QCM nouveaux, 10 vrai/faux conservés ; conclusions pédagogiques non confirmées ; SVG sans manœuvre-réponse.
+4. Réserves — consolidation EUR-Lex non lue ; lien générique ajouté par le générateur LAPL non retenu comme preuve ; aucune règle française particulière ajoutée.
+5. Génération et arrêt — LAPL et SQL issus des générateurs ; 001–005, 007–010 et neuf documents préexistants intacts ; commit de contenu 006 : d77144b, autorisé par écrit ; table et journal hors commit ; arrêt avant 007.
