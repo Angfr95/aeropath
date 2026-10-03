@@ -78,14 +78,14 @@ class LicenceContent(unittest.TestCase):
         self.assertEqual(answer('ATPL_021_002',1),f'+{81-37} kPa, vers l’extérieur')
         self.assertEqual(answer('ATPL_021_002',8),'A/B/C passent ; D échoue sur la pression cabine')
         self.assertEqual(answer('ATPL_021_002',11),f'Δp = −{67-62} kPa ; limite négative dépassée de {67-62-3} kPa')
-        trip_hours=120/120+90/180
-        total=5+trip_hours*40+6+18+20
-        self.assertEqual(answer('IR_033_001',6),f'{total:.0f} L')
-        self.assertEqual(answer('IR_033_001',10),f'{120/100*40:.0f} L')
-        self.assertEqual(answer('IR_033_001',11),f'{total+(120/100-1)*40:.0f} L')
-        self.assertEqual(answer('IR_033_001',12),f'{12/60*30:.0f} L')
-        self.assertEqual(answer('IR_010_001',8),f'{2400+1000:,}'.replace(',',' ')+' ft AMSL')
-        self.assertEqual(answer('IR_010_001',9),f'{6200+2000:,}'.replace(',',' ')+' ft AMSL')
+        trip_fuel=58/116*34+81/108*36
+        total=4+trip_fuel+9+23+31
+        self.assertEqual(answer('IR_033_001',6),f'{total:.0f} L / {118-total:.0f} L')
+        self.assertEqual(answer('IR_033_001',10),f'{((156-96)-48)/48*100:.0f} %')
+        self.assertEqual(answer('IR_033_001',11),f'C, marge {73-70/120*48-8-29:.0f} L')
+        self.assertEqual(answer('IR_033_001',12),'La compatibilité piste/performances à l’arrivée')
+        self.assertEqual(answer('IR_010_001',8),f'{3150+1000:,}'.replace(',',' ')+' ft')
+        self.assertEqual(answer('IR_010_001',9),'Le minimum établi devient la référence de cette vérification')
         self.assertEqual(answer('CPL_022_001',2),f'{850-830} hPa')
         landing=28000+6500+9000-150-5500
         self.assertEqual(answer('ATPL_031_001',4),f'{landing:,}'.replace(',',' ')+' kg')
@@ -105,7 +105,7 @@ class LicenceContent(unittest.TestCase):
         self.assertAlmostEqual(etp/180,(600-etp)/120)
         self.assertAlmostEqual(psr/120+psr/180,4)
         self.assertEqual(answer('IR_062_001',1),f'{math.sqrt(2.6**2-((6876-800)/6076)**2):.1f} NM'.replace('.',','))
-        self.assertEqual(answer('IR_062_001',9),f'{math.sqrt(5**2-3**2):.0f} NM')
+        self.assertEqual(answer('IR_062_001',9),f'{math.sqrt(6.5**2-2.5**2):.0f} NM')
 
     def test_ppl_ids_and_scope_remain_separate(self):
         shared=LESSONS['LAPL_NAV_001']
