@@ -2999,7 +2999,7 @@ Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL condit
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
-('07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Appliquer les minima VMC de jour', 'Applying daytime VMC minima', '**Objectif :** Expliquer et appliquer : choisir la bonne ligne, basses couches et exceptions, exemples et décision.
+('07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Appliquer les minima VMC de jour', 'Applying daytime VMC minima', '**Objectif :** À partir d’un dossier VFR de jour, calculer la frontière des basses couches, sélectionner la ligne SERA.5001, contrôler chaque critère et distinguer minima météo, clairance et décision pédagogique.
 
 ## Choisir la bonne ligne
 
@@ -3007,22 +3007,37 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 
 SERA.5001 distingue classe d’espace et tranche d’altitude. À partir de 10 000 ft AMSL, la visibilité en vol de référence est 8 km, avec 1 500 m horizontalement et 1 000 ft verticalement par rapport aux nuages. Sous ce seuil, au-dessus de la plus haute des deux surfaces 3 000 ft AMSL ou 1 000 ft au-dessus du relief, la visibilité est 5 km avec les mêmes distances aux nuages. Lorsque l’altitude de transition est inférieure à 10 000 ft, le tableau utilise FL 100 à la place de 10 000 ft. Les exercices précisent la référence pour éviter cette ambiguïté. La présence de la classe A dans le tableau n’autorise pas le VFR en classe A.
 
+**Méthode de lecture.** Identifier le régime (jour, VFR normal), la classe et le seuil supérieur applicable. Comparer ensuite l’altitude à la plus haute des deux surfaces basses. Lire enfin séparément visibilité, distance horizontale et distance verticale. Une égalité au seuil supérieur relève de la ligne supérieure ; une égalité à la frontière basse relève de la tranche basse. Les valeurs m/ft écrites dans le tableau sont des couples réglementaires, pas des conversions exactes à recalculer.
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
+
 ## Basses couches et exceptions
 
 À ou sous la plus haute des surfaces 3 000 ft AMSL ou 1 000 ft au-dessus du relief, les classes B à E gardent 5 km, 1 500 m horizontalement et 1 000 ft verticalement. En F/G, la référence est 5 km, hors des nuages et en vue de la surface. Une réduction de visibilité ne s’applique que si l’autorité compétente l’a prescrite et si ses conditions sont remplies ; 140 kt ou moins ne constitue pas à lui seul une autorisation générale. Les exercices de cette leçon excluent les réductions nationales, le VFR spécial et le vol de nuit.
+
+**Avant d’évaluer une réduction.** Lire la prescription de l’autorité et toutes ses conditions. Cette leçon n’établit aucune prescription française. Le chiffre de 140 kt IAS, lu dans la note (***)(a)(1), ne prouve donc pas à lui seul une réduction applicable. Les AMC sont des moyens acceptables de conformité et les GM des indications ; ils ne sont pas des règles supplémentaires.
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
 
 ## Exemples et décision
 
 Exemple 1 : relief à 2 500 ft AMSL. La surface relief + 1 000 ft est à 3 500 ft AMSL, donc au-dessus de 3 000 ft ; c’est 3 500 ft qui délimite les basses couches. Exemple 2 : en classe D à 4 000 ft AMSL, relief bas, sous le seuil supérieur applicable, les minima de référence sont 5 km et 1 500 m/1 000 ft aux nuages. Une visibilité de 4 km ne convient pas au VFR normal de ce cas. Respecter un minimum météo ne remplace pas une clairance requise, ne garantit pas le franchissement du relief et n’impose pas de partir : ajouter ses marges personnelles.
 
+**Conclusion limitée.** Vérifier un seul critère ne permet pas d’autoriser le vol. Pour les dossiers, conclure « critère satisfait » ou « critère non satisfait » selon les hypothèses écrites. Les marges personnelles sont une convention pédagogique de gestion du risque, sans valeur de minima légaux supplémentaires ; Q14 reste une appréciation pédagogique non confirmée comme obligation autonome.
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
+
 **Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.
 
 ## Références
 
-- [Référence du chapitre](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9807)
+- [SERA.5001, note (***)(a)(1) — EASA SERA août 2025 ; Regulation (EU) 2016/1185](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+- [SERA.5005(c) — EASA SERA août 2025 ; Regulation (EU) 2024/404](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910)
+- [SERA.6001(a)(4) — EASA SERA août 2025 ; Regulation (EU) No 923/2012](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+- [SERA.2010(b) — EASA SERA août 2025 ; Regulation (EU) 2024/1111](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)
 - [EASA — programme théorique commun LAPL/PPL](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
 
-**Support de révision LAPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Explain and apply: choose the correct row, lower levels and exceptions, examples and decision.
+**Support de révision LAPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Given a daytime VFR case, calculate the lower-band boundary, select the SERA.5001 row, check each criterion and distinguish weather minima, clearance and the teaching decision.
 
 ## Choose the correct row
 
@@ -3030,142 +3045,277 @@ Exemple 1 : relief à 2 500 ft AMSL. La surface relief + 1 000 ft est à 3 500 f
 
 SERA.5001 distinguishes airspace class and altitude band. At and above 10,000 ft AMSL the reference flight visibility is 8 km, with 1,500 m horizontal and 1,000 ft vertical separation from cloud. Below that level, above the higher of 3,000 ft AMSL or 1,000 ft above terrain, visibility is 5 km with the same cloud distances. Where transition altitude is below 10,000 ft, the table uses FL 100 instead. Exercises specify the reference to avoid ambiguity. Including Class A in the table does not authorise VFR in Class A.
 
+**Reading method.** Identify the regime (day, normal VFR), class and applicable upper threshold. Then compare altitude with the higher lower-band surface. Finally check visibility, horizontal distance and vertical distance separately. Equality at the upper threshold belongs to the upper row; equality at the lower boundary belongs to the lower band. The table’s m/ft pairs are regulatory pairs, not exact conversions to recalculate.
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
+
 ## Lower levels and exceptions
 
 At or below the higher of 3,000 ft AMSL or 1,000 ft above terrain, Classes B to E retain 5 km, 1,500 m horizontal and 1,000 ft vertical cloud separation. In F/G the reference is 5 km, clear of cloud and with the surface in sight. Reduced visibility applies only where prescribed by the competent authority and its conditions are met; 140 kt or less alone is not a general authorisation. Exercises here exclude national reductions, special VFR and night flight.
+
+**Before assessing a reduction.** Read the authority’s prescription and all its conditions. This lesson establishes no French prescription. The 140 kt IAS figure read in note (***)(a)(1) therefore does not itself prove an applicable reduction. AMC are acceptable means of compliance and GM are guidance; they are not additional rules.
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
 
 ## Examples and decision
 
 Example 1: terrain at 2,500 ft AMSL. Terrain plus 1,000 ft is 3,500 ft AMSL, above 3,000 ft; 3,500 ft is therefore the lower-band boundary. Example 2: Class D at 4,000 ft AMSL over low terrain and below the applicable upper threshold uses 5 km and 1,500 m/1,000 ft from cloud. A visibility of 4 km does not meet normal VFR minima in this case. Meeting weather minima does not replace required clearance, guarantee terrain clearance or require departure: add personal margins.
 
+**Limited conclusion.** Checking one criterion cannot authorise the flight. For the cases, conclude “criterion met” or “criterion not met” under the written assumptions. Personal margins are a teaching risk-management convention, not additional legal minima; Q14 remains a teaching assessment not confirmed as a separate obligation.
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
+
 **LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.
 
 ## References
 
-- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9807)
-- [Reference 2](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
+- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+- [Reference 2](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910)
+- [Reference 3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+- [Reference 4](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)
+- [Reference 5](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
 
-**LAPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 11, 1, 25, '["LAPL", "air_law"]', '["Expliquer et appliquer : choisir la bonne ligne, basses couches et exceptions, exemples et décision."]')
+**LAPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 11, 1, 25, '["LAPL", "air_law"]', '["À partir d’un dossier VFR de jour, calculer la frontière des basses couches, sélectionner la ligne SERA.5001, contrôler chaque critère et distinguer minima météo, clairance et décision pédagogique."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
 ('32ee3b2d-0000-4000-8000-000032ee3b2d', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Choisir la bonne ligne', 2, 2, 'Dans SERA.5001, quelle visibilité s’applique à ou au-dessus du seuil supérieur de 10 000 ft/FL 100 selon le cas ?', 'In SERA.5001, what visibility applies at or above the applicable 10,000 ft/FL 100 upper threshold?', '["8 km", "5 km", "1,5 km", "800 m"]', '["8 km", "5 km", "1.5 km", "800 m"]', '8 km', 'La ligne supérieure du tableau demande 8 km.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'The upper table row requires 8 km.
+Le seuil appartient à la ligne supérieure : 8 km. 5 km correspond à la ligne inférieure ; les réductions n’en sont pas une autre valeur interchangeable.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, S5-1 ligne 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'The upper table row requires 8 km.
+
+The threshold belongs to the upper row: 8 km. 5 km belongs to the lower row; reductions are not interchangeable values.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, S5-1 ligne 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('32ee3b2e-0000-4000-8000-000032ee3b2e', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Choisir la bonne ligne', 2, 2, 'En classe D sous le seuil supérieur, quelle distance horizontale aux nuages s’applique en VFR normal ?', 'In Class D below the upper threshold, what horizontal cloud distance applies in normal VFR?', '["150 m", "500 m", "3 000 m", "1 500 m"]', '["150 m", "500 m", "3,000 m", "1,500 m"]', '1 500 m', 'La distance horizontale de référence est 1 500 m.
+('32ee3b2e-0000-4000-8000-000032ee3b2e', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Choisir la bonne ligne', 2, 2, 'En classe D sous le seuil supérieur, quelle distance horizontale aux nuages s’applique en VFR normal ?', 'In Class D below the upper threshold, what horizontal cloud distance applies in normal VFR?', '["300 m", "900 m", "3 050 m", "1 500 m"]', '["300 m", "900 m", "3,050 m", "1,500 m"]', '1 500 m', 'La distance horizontale de référence est 1 500 m.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'The reference horizontal distance is 1,500 m.
+La séparation horizontale est 1 500 m ; 300 m est la valeur verticale du tableau. 900 m et 3 050 m sont des limites de tranches, pas des distances aux nuages.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'The reference horizontal distance is 1,500 m.
+
+Horizontal separation is 1,500 m; 300 m is the table’s vertical value. 900 m and 3,050 m are band boundaries, not cloud distances.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('32ee3b2f-0000-4000-8000-000032ee3b2f', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Choisir la bonne ligne', 2, 2, 'En classe D, sous le seuil supérieur applicable de SERA.5001, quelle distance verticale aux nuages s’applique en VFR normal de jour ?', 'In Class D below the applicable SERA.5001 upper threshold, what vertical cloud distance applies in normal daytime VFR?', '["500 ft", "3 000 ft", "1 000 ft", "100 ft"]', '["500 ft", "3,000 ft", "1,000 ft", "100 ft"]', '1 000 ft', 'Le tableau donne 300 m, soit 1 000 ft.
+('32ee3b2f-0000-4000-8000-000032ee3b2f', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Choisir la bonne ligne', 2, 2, 'En classe D, sous le seuil supérieur applicable de SERA.5001, quelle distance verticale aux nuages s’applique en VFR normal de jour ?', 'In Class D below the applicable SERA.5001 upper threshold, what vertical cloud distance applies in normal daytime VFR?', '["3 000 ft", "10 000 ft", "1 000 ft", "1 500 m"]', '["3,000 ft", "10,000 ft", "1,000 ft", "1,500 m"]', '1 000 ft', 'Le tableau donne 300 m, soit 1 000 ft.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'The table specifies 300 m, or 1,000 ft.
+Les 1 000 ft sont verticaux. 1 500 m désigne l’écart horizontal, tandis que 3 000 ft et 10 000 ft définissent des tranches d’altitude.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'The table specifies 300 m, or 1,000 ft.
+
+The 1,000 ft value is vertical. 1,500 m is horizontal separation, whereas 3,000 ft and 10,000 ft define altitude bands.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
 ('32ee3b30-0000-4000-8000-000032ee3b30', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Choisir la bonne ligne', 2, 2, 'La ligne VMC de classe A autorise-t-elle le VFR dans cet espace ?', 'Does the Class A VMC row authorise VFR there?', '["Oui, sous 140 kt", "Non", "Oui, avec 8 km", "Oui, hors des nuages"]', '["Yes, below 140 kt", "No", "Yes, with 8 km", "Yes, clear of cloud"]', 'Non', 'Les valeurs de classe A sont indicatives, sans autorisation VFR.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'Class A values are guidance and do not authorise VFR.
+La note distingue minima indiqués et admission du régime de vol. Ni visibilité, ni vitesse, ni absence de nuages n’autorisent le VFR en A par ce tableau.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, note (**)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'Class A values are guidance and do not authorise VFR.
+
+The note distinguishes displayed minima from admission of a flight regime. Visibility, speed and clear skies do not authorise VFR in A through this table.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, note (**)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('32ee3b31-0000-4000-8000-000032ee3b31', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Choisir la bonne ligne', 2, 2, 'Altitude de transition inférieure à 10 000 ft : quelle référence remplace 10 000 ft dans le tableau ?', 'Transition altitude below 10,000 ft: which reference replaces 10,000 ft in the table?', '["FL 100", "FL 50", "1 000 ft AGL", "Le niveau de la piste"]', '["FL 100", "FL 50", "1,000 ft AGL", "Runway elevation"]', 'FL 100', 'La note du tableau prévoit FL 100 dans ce cas.
+('32ee3b31-0000-4000-8000-000032ee3b31', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Choisir la bonne ligne', 2, 2, 'Altitude de transition inférieure à 10 000 ft : quelle référence remplace 10 000 ft dans le tableau ?', 'Transition altitude below 10,000 ft: which reference replaces 10,000 ft in the table?', '["FL 100", "10 000 ft AMSL", "1 000 ft au-dessus du relief", "L’altitude de transition elle-même"]', '["FL 100", "10,000 ft AMSL", "1,000 ft above terrain", "The transition altitude itself"]', 'FL 100', 'La note du tableau prévoit FL 100 dans ce cas.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'The table note specifies FL 100 in this case.
+La référence est FL 100, non une altitude au QNH ni une hauteur au-dessus du relief. La note change la référence, pas le seuil en un nombre arbitraire.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, note (*)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'The table note specifies FL 100 in this case.
+
+The reference is FL 100, not a QNH altitude or height above terrain. The note changes the reference, not the threshold to an arbitrary number.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, note (*)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('32ee3ef3-0000-4000-8000-000032ee3ef3', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Basses couches et exceptions', 2, 2, 'La limite des basses couches est la…', 'The lower-band boundary is the…', '["Plus basse de ces deux surfaces", "Somme de 3 000 et 10 000 ft", "Hauteur fixe de 500 ft", "Plus haute de 3 000 ft AMSL et relief + 1 000 ft"]', '["Lower of those two surfaces", "Sum of 3,000 and 10,000 ft", "Fixed height of 500 ft", "Higher of 3,000 ft AMSL and terrain + 1,000 ft"]', 'Plus haute de 3 000 ft AMSL et relief + 1 000 ft', 'Il faut comparer les deux surfaces dans la même référence.
+('32ee3ef3-0000-4000-8000-000032ee3ef3', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Basses couches et exceptions', 2, 2, 'La limite des basses couches est la…', 'The lower-band boundary is the…', '["Plus basse des deux surfaces", "Somme des deux surfaces", "Altitude du relief seule", "Plus haute de 3 000 ft AMSL et relief + 1 000 ft"]', '["Lower of the two surfaces", "Sum of the two surfaces", "Terrain altitude alone", "Higher of 3,000 ft AMSL and terrain + 1,000 ft"]', 'Plus haute de 3 000 ft AMSL et relief + 1 000 ft', 'Il faut comparer les deux surfaces dans la même référence.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'Compare both surfaces using the same datum.
+Comparer dans la même référence : altitude du relief + 1 000 ft, puis 3 000 ft AMSL. Retenir le maximum, pas la somme ni le minimum.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'Compare both surfaces using the same datum.
+
+Compare using the same datum: terrain altitude plus 1,000 ft, then 3,000 ft AMSL. Select the maximum, not the sum or minimum.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('32ee3ef4-0000-4000-8000-000032ee3ef4', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Basses couches et exceptions', 2, 2, 'Relief à 2 500 ft AMSL : quelle limite basse obtient-on ?', 'Terrain at 2,500 ft AMSL: what lower-band boundary results?', '["1 000 ft AMSL", "2 500 ft AMSL", "3 500 ft AMSL", "3 000 ft AMSL"]', '["1,000 ft AMSL", "2,500 ft AMSL", "3,500 ft AMSL", "3,000 ft AMSL"]', '3 500 ft AMSL', 'Max(3 000, 2 500 + 1 000) = 3 500 ft.
+('32ee3ef4-0000-4000-8000-000032ee3ef4', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Basses couches et exceptions', 2, 2, 'Dossier VFR de jour SERA : relief à 2 200 ft AMSL, avion à 3 100 ft AMSL en G. Quelle frontière délimite la tranche basse ?', 'Daytime SERA VFR case: terrain 2,200 ft AMSL, aircraft 3,100 ft AMSL in G. Which boundary defines the lower band?', '["2 200 ft AMSL", "3 000 ft AMSL", "3 200 ft AMSL", "6 200 ft AMSL"]', '["2,200 ft AMSL", "3,000 ft AMSL", "3,200 ft AMSL", "6,200 ft AMSL"]', '3 200 ft AMSL', 'Calculer la frontière dans une référence commune.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'Max(3,000, 2,500 + 1,000) = 3,500 ft.
+2 200 + 1 000 = 3 200 ft AMSL ; c’est au-dessus de 3 000. À 3 100 ft, l’avion est dans la tranche basse. Le relief seul et le seuil fixe de 3 000 donnent une mauvaise frontière.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'Calculate the boundary using a common datum.
+
+2,200 + 1,000 = 3,200 ft AMSL, above 3,000. At 3,100 ft the aircraft is in the lower band. Terrain alone or a fixed 3,000 ft threshold gives the wrong boundary.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('32ee3ef5-0000-4000-8000-000032ee3ef5', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Basses couches et exceptions', 2, 2, 'En G dans les basses couches, sans réduction nationale, quelle visibilité de référence ?', 'In lower-band Class G with no national reduction, what reference visibility applies?', '["10 km", "5 km", "1 km", "800 m"]', '["10 km", "5 km", "1 km", "800 m"]', '5 km', 'L’exercice exclut les réductions : la référence est 5 km.
+('32ee3ef5-0000-4000-8000-000032ee3ef5', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Basses couches et exceptions', 2, 2, 'En G dans les basses couches, sans réduction nationale, quelle visibilité de référence ?', 'In lower-band Class G with no national reduction, what reference visibility applies?', '["8 km", "5 km", "1,5 km", "800 m"]', '["8 km", "5 km", "1.5 km", "800 m"]', '5 km', 'L’exercice exclut les réductions : la référence est 5 km.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'Reductions are excluded: the reference is 5 km.
+Sans réduction nationale, la ligne F/G basse conserve 5 km. Les 8 km appartiennent au niveau supérieur ; 1,5 km et 800 m relèvent de réductions conditionnelles hors du dossier.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, S5-1 ligne F/G](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'Reductions are excluded: the reference is 5 km.
+
+With no national reduction, the lower F/G row retains 5 km. 8 km belongs to the upper band; 1.5 km and 800 m are conditional reductions excluded from the case.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, S5-1 ligne F/G](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('32ee3ef6-0000-4000-8000-000032ee3ef6', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Basses couches et exceptions', 2, 2, 'En classe G dans les basses couches définies par SERA.5001, en VFR de jour sans réduction nationale, quelle condition s’applique aux nuages et à la surface ?', 'In the SERA.5001 lower band in Class G, daytime VFR with no national reduction, what cloud and surface condition applies?', '["Hors des nuages et surface en vue", "Dans les nuages avec GPS", "Surface invisible mais radio active", "Toujours 3 000 ft sous les nuages"]', '["Clear of cloud and surface in sight", "Inside cloud with GPS", "Surface invisible but radio operating", "Always 3,000 ft below cloud"]', 'Hors des nuages et surface en vue', 'Les deux conditions doivent être satisfaites.
+('32ee3ef6-0000-4000-8000-000032ee3ef6', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Basses couches et exceptions', 2, 2, 'En classe G dans les basses couches définies par SERA.5001, en VFR de jour sans réduction nationale, quelle condition s’applique aux nuages et à la surface ?', 'In the SERA.5001 lower band in Class G, daytime VFR with no national reduction, what cloud and surface condition applies?', '["Hors des nuages et surface en vue", "Hors des nuages, même sans vue de surface", "Surface en vue, même dans un nuage", "1 500 m/1 000 ft, sans exigence de vue de surface"]', '["Clear of cloud and surface in sight", "Clear of cloud even without surface in sight", "Surface in sight even inside cloud", "1,500 m/1,000 ft with no surface-in-sight requirement"]', 'Hors des nuages et surface en vue', 'Les deux conditions doivent être satisfaites.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'Both conditions must be met.
+Hors des nuages ET surface en vue sont deux conditions cumulatives. Les distances chiffrées d’une autre ligne ne remplacent pas cette combinaison.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, S5-1 ligne F/G](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'Both conditions must be met.
+
+Clear of cloud AND surface in sight are cumulative conditions. Numerical distances from a different row do not replace this combination.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, S5-1 ligne F/G](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
 ('32ee3ef7-0000-4000-8000-000032ee3ef7', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Basses couches et exceptions', 2, 2, 'En classe D dans les basses couches, être simplement hors des nuages suffit-il ?', 'In lower-band Class D, is merely being clear of cloud sufficient?', '["Oui, comme en G", "Oui, sous 140 kt", "Oui, avec le sol en vue uniquement", "Non, les distances chiffrées restent applicables"]', '["Yes, as in G", "Yes, below 140 kt", "Yes, with surface in sight alone", "No, numerical cloud distances still apply"]', 'Non, les distances chiffrées restent applicables', 'Ne pas transposer la ligne F/G aux classes B à E.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'Do not apply the F/G row to Classes B to E.
+La classe D conserve les distances chiffrées dans la tranche basse. La ligne F/G, la vitesse ou la vue du sol ne la remplacent pas.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, S5-1 ligne B–E basse](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'Do not apply the F/G row to Classes B to E.
+
+Class D retains numerical cloud distances in the lower band. The F/G row, speed or sight of the ground does not replace them.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, S5-1 ligne B–E basse](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2ada1380-0000-4000-8000-00002ada1380', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Exemples et décision', 2, 2, 'Classe D, sous le seuil supérieur, visibilité 4 km, VFR normal : le critère de visibilité est-il satisfait ?', 'Class D below the upper threshold, visibility 4 km, normal VFR: is the visibility criterion met?', '["Oui, si l’avion est léger", "Oui, si le vol dure 10 minutes", "Non, il faut 5 km", "Oui, il suffit de 3 km"]', '["Yes, if the aircraft is light", "Yes, for a 10-minute flight", "No, 5 km is required", "Yes, 3 km is enough"]', 'Non, il faut 5 km', '4 km est inférieur aux 5 km requis dans ce cas.
+('2ada1380-0000-4000-8000-00002ada1380', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Exemples et décision', 2, 2, 'Dossier SERA, VFR normal de jour en D : altitude 2 600 ft AMSL, relief 400 ft AMSL, visibilité 4,6 km, IAS 115 kt, distances aux nuages respectées et clairance obtenue. Aucune réduction applicable. Le critère de visibilité est-il satisfait ?', 'SERA case, normal daytime VFR in D: altitude 2,600 ft AMSL, terrain 400 ft AMSL, visibility 4.6 km, IAS 115 kt, cloud distances met and clearance obtained. No applicable reduction. Is the visibility criterion met?', '["Oui, puisque le sol reste en vue", "Oui, puisque la clairance est obtenue", "Non, il faut 5 km", "Oui, puisque l’IAS est inférieure à 140 kt"]', '["Yes, because the surface remains in sight", "Yes, because clearance has been obtained", "No, 5 km is required", "Yes, because IAS is below 140 kt"]', 'Non, il faut 5 km', 'Vérifier la visibilité indépendamment des autres critères.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', '4 km is below the 5 km required here.
+Le critère de visibilité échoue : 4,6 km < 5 km. Le fait de rester sous la limite basse, de voir le sol ou d’avoir une clairance ne réduit pas ce minimum dans le dossier.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, S5-1 ligne B–E basse](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'Check visibility independently of the other criteria.
+
+Visibility fails: 4.6 km < 5 km. Being below the lower boundary, seeing the surface or having clearance does not reduce this minimum in the case.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, S5-1 ligne B–E basse](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2ada1381-0000-4000-8000-00002ada1381', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Exemples et décision', 2, 2, 'Une vitesse de 120 kt autorise-t-elle automatiquement toute réduction de visibilité ?', 'Does 120 kt automatically authorise every visibility reduction?', '["Oui, en classe A", "Non, vérifier les dispositions applicables", "Oui, partout", "Oui, même de nuit"]', '["Yes, in Class A", "No, check applicable provisions", "Yes, everywhere", "Yes, even at night"]', 'Non, vérifier les dispositions applicables', 'La vitesse seule ne suffit pas à rendre une réduction applicable.
+('2ada1381-0000-4000-8000-00002ada1381', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Exemples et décision', 2, 2, 'Une vitesse de 120 kt autorise-t-elle automatiquement toute réduction de visibilité ?', 'Does 120 kt automatically authorise every visibility reduction?', '["Oui, la vitesse suffit dans les basses couches", "Non, vérifier les dispositions applicables", "Oui, cette vitesse remplace le seuil d’altitude", "Oui, la même réduction s’applique aussi de nuit"]', '["Yes, speed alone is enough in the lower band", "No, check the applicable provisions", "Yes, this speed replaces the altitude threshold", "Yes, the same reduction also applies at night"]', 'Non, vérifier les dispositions applicables', 'La vitesse seule ne suffit pas à rendre une réduction applicable.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'Speed alone does not make a reduction applicable.
+La note commence par la prescription de l’autorité compétente. La vitesse est une condition d’un cas permis, pas une autorisation nationale que le dossier aurait prouvée.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5001, note (***)(a)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'Speed alone does not make a reduction applicable.
+
+The note starts with prescription by the competent authority. Speed is a condition of a permitted case, not a national authorisation proved by this case.
+
+Edition consulted: EASA SERA August 2025. [SERA.5001, note (***)(a)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2ada1382-0000-4000-8000-00002ada1382', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Exemples et décision', 2, 2, 'Les minima météo sont respectés en D. Peut-on entrer sans clairance requise ?', 'Weather minima are met in D. May you enter without required clearance?', '["Non", "Oui, la météo remplace la clairance", "Oui, avec un GPS", "Oui, sous la base des nuages"]', '["No", "Yes, weather replaces clearance", "Yes, with GPS", "Yes, below cloud base"]', 'Non', 'Météo et autorisation d’accès sont deux conditions distinctes.
+('2ada1382-0000-4000-8000-00002ada1382', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Exemples et décision', 2, 2, 'Les minima météo sont respectés en D. Peut-on entrer sans clairance requise ?', 'Weather minima are met in D. May you enter without required clearance?', '["Non", "Oui, la météo remplace la clairance", "Oui, après une réponse avec l’indicatif", "Oui, après attribution d’un code transpondeur"]', '["No", "Yes, weather replaces clearance", "Yes, after a reply using the callsign", "Yes, after assignment of a transponder code"]', 'Non', 'Météo et autorisation d’accès sont deux conditions distinctes.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'Weather and access authorisation are separate conditions.
+Le dossier ne donne pas la clairance exigée en D. Respecter la météo, recevoir une réponse radio ou afficher un code ne prouve pas cette autorisation.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.6001(a)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'Weather and access authorisation are separate conditions.
+
+The case does not provide the clearance required in D. Meeting weather minima, receiving a radio reply or setting a code does not prove that clearance.
+
+Edition consulted: EASA SERA August 2025. [SERA.6001(a)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2ada1383-0000-4000-8000-00002ada1383', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Exemples et décision', 2, 2, 'Atteindre juste le minimum réglementaire oblige-t-il à partir ?', 'Does just meeting the legal minimum require departure?', '["Oui, si le vol est réservé", "Oui, si le passager insiste", "Oui, si la radio fonctionne", "Non, il faut aussi apprécier les marges et risques"]', '["Yes, if the flight is booked", "Yes, if the passenger insists", "Yes, if the radio works", "No, margins and risks must also be assessed"]', 'Non, il faut aussi apprécier les marges et risques', 'Un minimum n’est pas une garantie de sécurité pour toute situation.
+('2ada1383-0000-4000-8000-00002ada1383', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Exemples et décision', 2, 2, 'Atteindre juste le minimum réglementaire oblige-t-il à partir ?', 'Does just meeting the legal minimum require departure?', '["Oui, le minimum suffit à décider du départ", "Oui, si une clairance est obtenue", "Oui, si une réduction nationale existe", "Non, il faut aussi apprécier les marges et risques"]', '["Yes, the minimum is enough to decide departure", "Yes, if clearance is obtained", "Yes, if a national reduction exists", "No, margins and risks must also be assessed"]', 'Non, il faut aussi apprécier les marges et risques', 'Un minimum n’est pas une garantie de sécurité pour toute situation.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'A minimum is not a safety guarantee for every situation.
+Bonne pratique pédagogique, non confirmée comme obligation de marge chiffrée : apprécier météo, évolution et alternatives. Le minimum n’est pas une décision automatique de départ. Aucune marge légale supplémentaire n’est inventée.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [Méthode pédagogique ; SERA.2010(b) pour la préparation](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'A minimum is not a safety guarantee for every situation.
+
+Teaching good practice, not confirmed as an obligation to use a numerical margin: assess weather, trends and alternatives. A minimum is not an automatic departure decision. No additional legal margin is invented.
+
+Edition consulted: EASA SERA August 2025. [Méthode pédagogique ; SERA.2010(b) pour la préparation](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2ada1384-0000-4000-8000-00002ada1384', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Exemples et décision', 2, 2, 'Les cas de cette leçon permettent-ils de déduire directement tous les minima de nuit ?', 'Do this lesson’s cases directly determine all night minima?', '["Oui, en divisant la visibilité par deux", "Oui, en supprimant la vue du sol", "Non, les dispositions de nuit doivent être étudiées séparément", "Oui, sans autre condition"]', '["Yes, by halving visibility", "Yes, by removing surface sight", "No, night provisions must be studied separately", "Yes, without other conditions"]', 'Non, les dispositions de nuit doivent être étudiées séparément', 'Le périmètre annoncé est le VFR de jour sans exceptions.
+('2ada1384-0000-4000-8000-00002ada1384', '07ade650-0000-4000-8000-000007ade650', 'LAPL', 'airlaw', 'airlaw', 'Exemples et décision', 2, 2, 'Les cas de cette leçon permettent-ils de déduire directement tous les minima de nuit ?', 'Do this lesson’s cases directly determine all night minima?', '["Oui, en conservant les réductions de jour", "Oui, en contrôlant seulement la visibilité", "Non, les dispositions de nuit doivent être étudiées séparément", "Oui, en contrôlant seulement les distances aux nuages"]', '["Yes, by retaining daytime reductions", "Yes, by checking visibility alone", "No, night provisions must be studied separately", "Yes, by checking cloud distances alone"]', 'Non, les dispositions de nuit doivent être étudiées séparément', 'Le périmètre annoncé est le VFR de jour sans exceptions.
 
-![Appliquer les minima VMC de jour](/illustrations/lapl-airlaw-011.svg)', 'The stated scope is daytime VFR without exceptions.
+Les hypothèses sont de jour, sans exceptions nationales. Pour la nuit, lire ses propres conditions plutôt que conserver seulement une partie du tableau diurne.
 
-![PPL_AIRLAW_011](/illustrations/en/lapl-airlaw-011.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.5005(c), périmètre distinct](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910)
+
+![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)', 'The stated scope is daytime VFR without exceptions.
+
+The assumptions are daytime with no national exceptions. For night, read its own conditions rather than retaining only part of the daytime table.
+
+Edition consulted: EASA SERA August 2025. [SERA.5005(c), périmètre distinct](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910)
+
+![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)', '["LAPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
