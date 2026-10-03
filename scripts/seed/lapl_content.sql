@@ -1789,7 +1789,7 @@ Plan how to handle a delay, route change or cancellation. Activation and closure
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
-('07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Services de la circulation aérienne (ATC)', 'Air Traffic Services (ATC)', '**Objectif :** À la fin de cette leçon, savoir expliquer et appliquer : trois fonctions à distinguer; identifier le service reçu; exemple d''échange.
+('07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Services ATS : identifier le service et agir', 'ATS: identify the service and act', '**Objectif :** À partir d''un dossier VFR, identifier le service et la classe d''espace, distinguer renseignement et clairance, déterminer la portée du service et choisir un collationnement ou une demande adaptée.
 
 ## Trois fonctions à distinguer
 
@@ -1797,24 +1797,92 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 
 Les services de circulation aérienne comprennent le contrôle, l''information de vol et l''alerte. Le contrôle délivre des clairances et assure les services prévus selon la classe d''espace et les règles de vol. L''information de vol apporte des renseignements utiles ; elle n''assure pas à elle seule toutes les séparations. Le service d''alerte participe à la mise en œuvre de l''assistance nécessaire.
 
+**Éditions consultées :** EASA SERA, août 2025 ; EASA ATM/ANS — Provision of Services, mars 2025. Ces références identifient les éditions lues. Les procédures françaises particulières d''intégration ne sont pas confirmées dans cette revue ; consulter la procédure publiée applicable au terrain, sans déduire une procédure nationale de ce cours.
+
+Un service et une classe répondent à deux questions différentes : qui vous assiste, et quelles prestations sont prévues pour votre vol ? Les fonctions peuvent être assurées par le même organisme. Une unité ATC fournit aussi l''information et l''alerte ; AFIS n''est pas le nom d''un contrôle d''aérodrome.
+
+| Fonction | Mécanisme à comprendre |
+|---|---|
+| Contrôle | Clairances et instructions, avec les séparations prévues pour la classe et les règles de vol |
+| Information de vol (FIS) | Renseignements utiles à la sécurité et à la conduite du vol |
+| Alerte | Notification aux organismes compétents pour les aéronefs nécessitant recherche et sauvetage, et assistance à ces organismes |
+
+Cette présentation des trois fonctions ne supprime pas le service consultatif prévu par ATS.TR.105(b). Le contrôle est organisé en contrôle en route, approche pour les parties liées à l''arrivée ou au départ, et aérodrome pour sa circulation : identifier la fonction reçue évite de confondre un transfert de fréquence avec une autorisation nouvelle.
+
+**Comparer les prestations VFR.** En classe C, le VFR est séparé des IFR et reçoit l''information sur les autres VFR. En classe D, il reçoit l''information sur tous les autres vols et le conseil d''évitement sur demande ; la clairance exigée ne signifie donc pas séparation de tous les trafics. En classe G, l''information de vol est fournie sur demande. Ce sont les cas SERA étudiés ici ; les autres conditions d''accès publiées restent à vérifier.
+
+Le FIS porte notamment sur les informations pertinentes pour la sécurité et, pour les VFR, sur les informations disponibles de trafic et de météo sur la route. Recevoir ce service ne décharge pas le commandant de bord de ses responsabilités. Le GM1 SERA.9005(b)(2) explique que l''information peut être incomplète : c''est une guidance explicative, pas une règle supplémentaire. Le silence radio ne constitue donc pas une preuve d''absence de trafic : cette dernière phrase est une conclusion pédagogique, pas une citation réglementaire.
+
+L''alerte concerne tous les vols recevant le contrôle et, dans la mesure du possible, les autres vols ayant déposé un plan ou connus des ATS. L''alerte et l''information ne doivent pas être confondues avec une séparation ATC.
+
+**Repères de formation.** AMC1 FCL.210; FCL.215 contient le syllabus PPL ; AMC1 FCL.115; FCL.120(b) renvoie aux syllabi PPL pour la théorie LAPL. Ces AMC sont des moyens acceptables de conformité, pas des règles. Ce renvoi de syllabus ne permet aucune transposition de privilèges de licence.
+
+**Passages lus :** [ATS.TR.105](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17659#ERULES-1963177438-17659), [ATS.TR.110](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17662#ERULES-1963177438-17662), [SERA.6001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922), [SERA.9001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9954#ERULES-1963177438-9954), [SERA.9005](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9956#ERULES-1963177438-9956), [SERA.10001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9891#ERULES-1963177438-9891), [GM1 SERA.9005(b)(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9775#ERULES-1963177438-9775). [Syllabus PPL, p.170](https://www.easa.europa.eu/en/downloads/115485/en#page=170) ; [renvoi LAPL, p.133](https://www.easa.europa.eu/en/downloads/115485/en#page=133), Aircrew novembre 2025.
+
+**Explications conservées :** Les services rendus dépendent du cadre applicable.
+
 ## Identifier le service reçu
 
 Une tour de contrôle, un organisme d''information et un service AFIS n''ont pas exactement les mêmes fonctions. Connaître le statut du terrain et les horaires évite de prendre une information pour une autorisation. Une information de trafic ne garantit pas l''absence d''autres aéronefs. Le pilote poursuit sa surveillance et respecte les règles d''intégration applicables.
+
+**Éditions consultées :** EASA SERA, août 2025 ; EASA ATM/ANS — Provision of Services, mars 2025. Ces références identifient les éditions lues. Les procédures françaises particulières d''intégration ne sont pas confirmées dans cette revue ; consulter la procédure publiée applicable au terrain, sans déduire une procédure nationale de ce cours.
+
+L''unité AFIS fournit information de vol et alerte à l''aérodrome AFIS et dans l''espace associé. SERA.9005(d) inclut notamment les risques de collision sur l''aire de manœuvre et la piste en service. Une tour fournit le contrôle d''aérodrome ; le renseignement « piste en service » ne se transforme pas en clairance de cette tour.
+
+**Méthode pédagogique de lecture d''un dossier :** relever le service annoncé, sa période de disponibilité, la classe d''espace et la nature du message. Distinguer « voici une information » de « voici une clairance ou une instruction ATC ». La fréquence est un moyen de communication ; son numéro seul ne permet pas d''identifier le service effectivement disponible à l''heure considérée. Ce raisonnement pratique ne fixe aucun horaire national.
+
+**Exemple résolu, fictif :** le dossier annonce AFIS et un message sur un aéronef dans le circuit. On identifie information de vol et alerte, puis on utilise le renseignement dans sa décision de pilote suivant la procédure applicable ; on ne le traite pas comme une clairance délivrée par une tour. Aucun circuit, délai d''intégration ou droit de priorité français n''est défini par cet exemple.
+
+Les horaires des exercices seront des données fictives expressément fournies. Sur un terrain réel, il faut établir les informations publiées applicables ; cette recommandation de préparation est pédagogique.
+
+**Passages lus :** [ATS.TR.110](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17662#ERULES-1963177438-17662), [SERA.9005](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9956#ERULES-1963177438-9956), [SERA.9001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9954#ERULES-1963177438-9954).
+
+**Explications conservées :** Le statut du service détermine ses fonctions et les procédures.
+
+Une information de trafic ne constitue pas une liste exhaustive des aéronefs présents. Le pilote doit continuer sa surveillance et respecter les conditions d''accès aux espaces.
+
+Le statut et les horaires permettent d''identifier le service réellement fourni et les procédures applicables. La seule présence d''une fréquence sur la carte ne suffit pas.
 
 ## Exemple d''échange
 
 Un organisme signale un trafic proche. Rechercher le trafic tout en conservant la trajectoire et répondre conformément à la phraséologie. Si l''information n''est pas comprise, demander précision. Avant d''entrer dans un espace exigeant une clairance, vérifier qu''une autorisation explicite a été reçue ; le fait d''être suivi par un service d''information ne remplace pas cette étape.
 
+**Éditions consultées :** EASA SERA, août 2025 ; EASA ATM/ANS — Provision of Services, mars 2025. Ces références identifient les éditions lues. Les procédures françaises particulières d''intégration ne sont pas confirmées dans cette revue ; consulter la procédure publiée applicable au terrain, sans déduire une procédure nationale de ce cours.
+
+**Clairance, collationnement, précision.** SERA.8015(b)(1) exige une clairance avant d''opérer un vol ou une portion comme vol contrôlé. Si la clairance n''est pas satisfaisante, le pilote le signale à l''ATC ; une clairance amendée est délivrée si cela est praticable : référence exacte SERA.8015(b)(4), et non une référence déduite de mémoire.
+
+SERA.8015(e)(1) porte sur le collationnement en phonie des éléments de sécurité. Les instructions concernant une piste, notamment le maintien avant piste, et les calages altimétriques, codes SSR, nouveaux canaux de communication, niveaux, caps et vitesses en font partie selon les sous-paragraphes (ii) et (iii). Le contrôleur écoute et corrige les écarts selon (e)(3).
+
+**Exemple résolu, fictif et simplifié :** la tour demande à Echo 14 de maintenir avant la piste 11 avec QNH 1017. Le collationnement doit restituer le maintien avant la piste et le QNH, pas seulement « reçu ». Ce message d''atelier illustre les éléments à restituer ; il n''est pas un modèle complet de phraséologie locale.
+
+**Trafic et décision.** Rechercher un trafic signalé et demander une précision si le message n''est pas compris sont des conseils pratiques. Le maintien de trajectoire de l''explication conservée s''entend sans manœuvre d''évitement nécessaire : SERA.3201 maintient la responsabilité du pilote de prendre l''action évitant au mieux une collision. Ce conseil de pilotage n''est pas une obligation de poursuivre une trajectoire dangereuse.
+
+Un contact radio ou un renseignement FIS n''est pas à confondre avec l''obtention de la clairance nécessaire : conclusion pédagogique combinant la prestation annoncée et SERA.8015(b)(1). Les hypothèses des exercices excluent toute urgence imposant une action immédiate.
+
+**Passages lus :** [SERA.8015](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942), [SERA.3201](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846).
+
+**Explications conservées :** L''alerte fait partie des services de circulation aérienne.
+
 **Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.
 
 ## Références
 
-- [EASA — SERA, règles de l’air](https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air)
-- [EASA — Aircrew, Part-FCL](https://www.easa.europa.eu/en/downloads/115485/en)
-- [SIA — informations aéronautiques françaises](https://www.sia.aviation-civile.gouv.fr/)
+- [ATS.TR.105(a)(1) — EASA ATM/ANS Provision of Services, revision March 2025 ; Commission Implementing Regulation (EU) 2020/469](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17659#ERULES-1963177438-17659)
+- [ATS.TR.110(a)(3) — EASA ATM/ANS Provision of Services, revision March 2025 ; Commission Implementing Regulation (EU) 2020/469](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17662#ERULES-1963177438-17662)
+- [SERA.9005(d)(2) — EASA SERA, revision August 2025 ; Regulation (EU) 2024/1111](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9956#ERULES-1963177438-9956)
+- [SERA.6001(a)(4) — EASA SERA, revision August 2025 ; Regulation (EU) No 923/2012](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+- [SERA.6001(a)(4) — EASA SERA, revision August 2025 ; Regulation (EU) No 923/2012](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+- [SERA.6001(a)(4) — EASA SERA, revision August 2025 ; Regulation (EU) No 923/2012](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+- [SERA.9001(b) — EASA SERA, revision August 2025 ; Regulation (EU) No 923/2012](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9954#ERULES-1963177438-9954)
+- [GM1 SERA.9005(b)(2) — EASA SERA, revision August 2025 ; ED Decision 2013/013/R](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9775#ERULES-1963177438-9775)
+- [SERA.8015(b)(1) — EASA SERA, revision August 2025 ; Regulation (EU) 2024/1111](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942)
+- [SERA.10001(a)(1) — EASA SERA, revision August 2025 ; Regulation (EU) 2016/1185](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9891#ERULES-1963177438-9891)
+- [SERA.3201 — EASA SERA, revision August 2025 ; Regulation (EU) No 923/2012](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846)
+- [AMC1 FCL.210; FCL.215, tableau PPL(A) — EASA Aircrew November 2025 ; ED Decision 2020/005/R](https://www.easa.europa.eu/en/downloads/115485/en#page=170)
+- [AMC1 FCL.115; FCL.120(b) — EASA Aircrew November 2025 ; ED Decision 2025/002/R](https://www.easa.europa.eu/en/downloads/115485/en#page=133)
 - [EASA — programme théorique commun LAPL/PPL](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
 
-**Support de révision LAPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** By the end of this lesson, be able to explain and apply: three different functions; identifying the service provided; an example exchange.
+**Support de révision LAPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Given a VFR case, identify the service and airspace class, distinguish information from clearance, determine what the service provides, and choose an appropriate read-back or request.
 
 ## Three different functions
 
@@ -1822,64 +1890,144 @@ Un organisme signale un trafic proche. Rechercher le trafic tout en conservant l
 
 Air traffic services include control, flight information and alerting. Control issues clearances and provides services appropriate to the airspace class and flight rules. Flight information offers useful information; it does not by itself provide all separation. The alerting service helps initiate the necessary assistance.
 
+**Editions consulted:** EASA SERA, August 2025; EASA ATM/ANS — Provision of Services, March 2025. These references identify the editions read. Specific French joining procedures are not confirmed in this review; consult the published procedure applicable to the aerodrome, without inferring a national procedure from this lesson.
+
+Service and class answer two different questions: who assists you, and what is provided for your flight? One unit can perform several functions. An ATC unit also provides information and alerting; AFIS is not the name of aerodrome control.
+
+| Function | Mechanism |
+|---|---|
+| Control | Clearances and instructions, with separation appropriate to class and flight rules |
+| Flight information (FIS) | Information useful for safety and the conduct of the flight |
+| Alerting | Notification to appropriate organisations for aircraft needing search and rescue, and assistance to them |
+
+This three-function presentation does not remove the advisory service in ATS.TR.105(b). Control is divided into area, approach for portions associated with arrival or departure, and aerodrome control for its traffic. Identify the function received rather than treating a frequency handover as a new clearance.
+
+**Compare VFR provision.** In Class C, VFR is separated from IFR and receives information on other VFR flights. In Class D, VFR receives information on all other flights and avoidance advice on request; the required clearance therefore does not mean separation from all traffic. In Class G, FIS is provided on request. These are the SERA cases studied here; other published entry conditions still require checking.
+
+FIS covers relevant safety information and, for VFR, available traffic and weather information along the route. Receiving it does not relieve the pilot-in-command of responsibilities. GM1 SERA.9005(b)(2) explains that information may be incomplete: explanatory guidance, not an additional rule. Radio silence therefore does not prove there is no traffic; this is a training conclusion rather than a regulatory quotation.
+
+Alerting covers all flights receiving control and, as far as practicable, other flights with a flight plan or otherwise known to ATS. Alerting and information are not ATC separation.
+
+**Training references.** AMC1 FCL.210; FCL.215 contains the PPL syllabus; AMC1 FCL.115; FCL.120(b) refers to the PPL syllabi for LAPL theory. These AMC are acceptable means of compliance, not rules. This syllabus reference permits no transfer of licence privileges.
+
+**Passages read:** [ATS.TR.105](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17659#ERULES-1963177438-17659), [ATS.TR.110](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17662#ERULES-1963177438-17662), [SERA.6001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922), [SERA.9001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9954#ERULES-1963177438-9954), [SERA.9005](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9956#ERULES-1963177438-9956), [SERA.10001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9891#ERULES-1963177438-9891), [GM1 SERA.9005(b)(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9775#ERULES-1963177438-9775). [PPL syllabus, p.170](https://www.easa.europa.eu/en/downloads/115485/en#page=170); [LAPL reference, p.133](https://www.easa.europa.eu/en/downloads/115485/en#page=133), Aircrew November 2025.
+
+**Retained explanations:** The services provided depend on the applicable framework.
+
 ## Identifying the service provided
 
 A control tower, a flight information unit and AFIS do not have exactly the same functions. Knowing the aerodrome''s status and service hours prevents confusing information with permission. Traffic information does not guarantee that no other aircraft are present. The pilot continues lookout and follows the applicable joining procedures.
+
+**Editions consulted:** EASA SERA, August 2025; EASA ATM/ANS — Provision of Services, March 2025. These references identify the editions read. Specific French joining procedures are not confirmed in this review; consult the published procedure applicable to the aerodrome, without inferring a national procedure from this lesson.
+
+An AFIS unit provides flight information and alerting at the AFIS aerodrome and in associated airspace. SERA.9005(d) includes collision hazards on the manoeuvring area and the runway in use. A tower provides aerodrome control; runway-in-use information does not turn into a clearance from that tower.
+
+**Training method for reading a case:** identify the stated service, its availability period, airspace class, and message type. Distinguish information from an ATC clearance or instruction. A frequency is a communication channel; its number alone does not establish which service is available at the time. This practical reasoning establishes no national operating hours.
+
+**Worked fictional example:** the case states AFIS and a report of an aircraft in the circuit. Identify flight information and alerting, then use the report in the pilot''s decision under the applicable procedure; do not treat it as a clearance issued by a tower. This example defines no French circuit, joining time or priority entitlement.
+
+Exercise service hours will be explicitly supplied fictional data. For an actual aerodrome, establish the applicable published information; this preparation recommendation is pedagogical.
+
+**Passages read:** [ATS.TR.110](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17662#ERULES-1963177438-17662), [SERA.9005](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9956#ERULES-1963177438-9956), [SERA.9001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9954#ERULES-1963177438-9954).
+
+**Retained explanations:** The service''s status determines its functions and procedures.
+
+A traffic report is not an exhaustive list of aircraft present. Continue lookout and comply with airspace entry conditions.
+
+Status and operating hours identify the actual service and applicable procedures. A frequency shown on a chart is not enough.
 
 ## An example exchange
 
 A unit reports nearby traffic. Look for it while maintaining your flight path and respond using the appropriate phraseology. Ask for clarification if the information is not understood. Before entering airspace requiring a clearance, confirm that explicit authorisation has been received; receiving a flight information service does not replace this step.
 
+**Editions consulted:** EASA SERA, August 2025; EASA ATM/ANS — Provision of Services, March 2025. These references identify the editions read. Specific French joining procedures are not confirmed in this review; consult the published procedure applicable to the aerodrome, without inferring a national procedure from this lesson.
+
+**Clearance, read-back and clarification.** SERA.8015(b)(1) requires a clearance before operating a flight or portion as controlled flight. If the clearance is not satisfactory, the pilot informs ATC; an amended clearance is issued if practicable. The exact reference is SERA.8015(b)(4).
+
+SERA.8015(e)(1) concerns voice read-back of safety-related elements. Runway instructions, including holding short, and altimeter settings, SSR codes, newly assigned channels, levels, headings and speeds are included in subparagraphs (ii) and (iii). The controller listens and corrects discrepancies under (e)(3).
+
+**Worked fictional, simplified example:** the tower instructs Echo 14 to hold short of runway 11 with QNH 1017. The read-back must repeat holding short and the QNH, rather than just acknowledging receipt. This classroom message illustrates the elements to repeat; it is not a complete local phraseology model.
+
+**Traffic and decisions.** Searching for reported traffic and requesting clarification of an unclear message are practical advice. Maintaining the flight path in the retained explanation assumes no necessary avoidance manoeuvre: SERA.3201 preserves the pilot''s responsibility to take action that best avoids collision. This piloting advice does not require continuing on an unsafe path.
+
+Radio contact or FIS information must not be confused with obtaining the required clearance: a training conclusion combining the stated service and SERA.8015(b)(1). Exercise assumptions exclude emergencies requiring immediate action.
+
+**Passages read:** [SERA.8015](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942), [SERA.3201](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846).
+
+**Retained explanations:** Alerting is one of the air traffic services.
+
 **LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.
 
 ## References
 
-- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air)
-- [Reference 2](https://www.easa.europa.eu/en/downloads/115485/en)
-- [Reference 3](https://www.sia.aviation-civile.gouv.fr/)
-- [Reference 4](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
+- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17659#ERULES-1963177438-17659)
+- [Reference 2](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17662#ERULES-1963177438-17662)
+- [Reference 3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9956#ERULES-1963177438-9956)
+- [Reference 4](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+- [Reference 5](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+- [Reference 6](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)
+- [Reference 7](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9954#ERULES-1963177438-9954)
+- [Reference 8](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9775#ERULES-1963177438-9775)
+- [Reference 9](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942)
+- [Reference 10](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9891#ERULES-1963177438-9891)
+- [Reference 11](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846)
+- [Reference 12](https://www.easa.europa.eu/en/downloads/115485/en#page=170)
+- [Reference 13](https://www.easa.europa.eu/en/downloads/115485/en#page=133)
+- [Reference 14](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2)
 
-**LAPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 8, 1, 10, '["LAPL", "air_law"]', '["À la fin de cette leçon, savoir expliquer et appliquer : trois fonctions à distinguer; identifier le service reçu; exemple d''échange."]')
+**LAPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 8, 1, 20, '["LAPL", "air_law"]', '["À partir d''un dossier VFR, identifier le service et la classe d''espace, distinguer renseignement et clairance, déterminer la portée du service et choisir un collationnement ou une demande adaptée."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('48b24efd-0000-4000-8000-000048b24efd', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Trois fonctions à distinguer', 1, 1, 'L''information de vol équivaut-elle à une séparation de tous les trafics ?', 'Does flight information provide separation from all traffic?', '["Oui avec un code transpondeur", "Oui sous 3 000 ft", "Non", "Oui"]', '["Yes, with a transponder code", "Yes, below 3,000 ft", "No", "Yes"]', 'Non', 'Les services rendus dépendent du cadre applicable.
+('48b24efd-0000-4000-8000-000048b24efd', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Trois fonctions à distinguer', 2, 2, 'Dossier A, fictif. Selon SERA, vous effectuez un VFR ordinaire en classe D, avec clairance reçue, sans procédure spéciale ni urgence. L''ATC annonce un IFR proche. Quelle prestation devez-vous distinguer de la séparation ATC de tous les trafics ?
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'The services provided depend on the applicable framework.
+![Dossiers fictifs : classe D, message AFIS et disponibilité des services ; sans réponse.](/illustrations/ppl-airlaw-008-exercise.svg)', 'Fictional case A. Under SERA, you fly ordinary VFR in Class D with a clearance, without a special procedure or emergency. ATC reports nearby IFR traffic. Which provision must you distinguish from ATC separation from all traffic?
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "ATC", "ATS", "control", "approach", "area", "exam-mcq", "exam-subject:airlaw"]')
+![Fictional cases: Class D, AFIS message and service availability; no answers.](/illustrations/en/ppl-airlaw-008-exercise.svg)', '["Information sur les autres vols et conseil d''évitement sur demande", "Séparation ATC de l''IFR annoncée par le seul fait de la clairance", "Séparation ATC des autres VFR, avec seule information sur les IFR", "Séparation ATC de tout trafic dès qu''un code SSR est attribué"]', '["Information on other flights and avoidance advice on request", "ATC separation from that IFR flight solely because a clearance was received", "ATC separation from other VFR flights, with information only on IFR", "ATC separation from all traffic once an SSR code is assigned"]', 'Information sur les autres vols et conseil d''évitement sur demande', 'SERA.6001(a)(4) prévoit pour le VFR en classe D l''information sur tous les autres vols et le conseil d''évitement sur demande. La séparation VFR/IFR de la classe C, décrite en (a)(3), ne doit pas être importée en D. La clairance et le code SSR ne changent pas cette prestation. La réponse qui sépare seulement les VFR inverse aussi les catégories. L''action à retenir est une application pédagogique des passages lus, avec maintien de la responsabilité du pilote.
+
+**Passages lus :** [SERA.6001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922), [SERA.9001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9954#ERULES-1963177438-9954). Éditions consultées : SERA août 2025 ; ATM/ANS mars 2025 selon le passage.', 'SERA.6001(a)(4) provides Class D VFR with information on all other flights and avoidance advice on request. Class C VFR/IFR separation under (a)(3) must not be imported into Class D. Clearance and an SSR code do not change that provision. Separating only VFR also reverses the categories. The chosen action is a training application of the passages read, retaining pilot responsibility.
+
+**Passages read:** [SERA.6001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922), [SERA.9001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9954#ERULES-1963177438-9954). Editions consulted: SERA August 2025; ATM/ANS March 2025 as appropriate.', '["LAPL", "ATC", "ATS", "control", "approach", "area", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('48b252bf-0000-4000-8000-000048b252bf', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Identifier le service reçu', 1, 1, 'Une tour et un AFIS ont-ils exactement les mêmes fonctions ?', 'Do a control tower and AFIS have exactly the same functions?', '["Oui sur piste revêtue", "Non", "Oui", "Oui de jour"]', '["Yes, on a paved runway", "No", "Yes", "Yes, by day"]', 'Non', 'Le statut du service détermine ses fonctions et les procédures.
+('48b252bf-0000-4000-8000-000048b252bf', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Identifier le service reçu', 2, 2, 'Dossier B, fictif. Un aérodrome est annoncé AFIS, sans service de contrôle d''aérodrome dans le dossier. L''agent fournit « piste 27 en service » et signale un avion en finale. Selon le cadre européen consulté, comment classer ce message pour votre décision ?
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'The service''s status determines its functions and procedures.
+![Dossiers fictifs : classe D, message AFIS et disponibilité des services ; sans réponse.](/illustrations/ppl-airlaw-008-exercise.svg)', 'Fictional case B. The case states an AFIS aerodrome with no aerodrome control service. The officer reports runway 27 in use and an aircraft on final. Under the European framework consulted, how should you classify the message for your decision?
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "ATC", "ATS", "control", "approach", "area", "exam-mcq", "exam-subject:airlaw"]')
+![Fictional cases: Class D, AFIS message and service availability; no answers.](/illustrations/en/ppl-airlaw-008-exercise.svg)', '["Clairance de tour puisque la piste en service a été communiquée", "Prestation de séparation ATC dès que le trafic est connu de l''agent", "Absence de service d''alerte puisque le service annoncé n''est pas ATC", "Information AFIS à utiliser dans la décision de pilote selon la procédure applicable"]', '["Tower clearance because the runway in use was reported", "ATC separation once the officer knows about the traffic", "No alerting service because the stated service is not ATC", "AFIS information to use in the pilot decision under the applicable procedure"]', 'Information AFIS à utiliser dans la décision de pilote selon la procédure applicable', 'ATS.TR.110(a)(3) identifie l''information de vol et l''alerte fournies par l''AFIS ; SERA.9005(d)(2) inclut la piste en service. La tour fournit le contrôle d''aérodrome, fonction distincte. Classer ce renseignement comme une clairance de tour ou comme séparation ATC mélange les fonctions. Supprimer l''alerte mélange aussi information et contrôle. La décision proposée est une interprétation pédagogique combinée ; elle ne prescrit aucune procédure française d''intégration.
+
+**Passages lus :** [ATS.TR.110](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17662#ERULES-1963177438-17662), [SERA.9005](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9956#ERULES-1963177438-9956), [SERA.9001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9954#ERULES-1963177438-9954). Éditions consultées : SERA août 2025 ; ATM/ANS mars 2025 selon le passage.', 'ATS.TR.110(a)(3) identifies the flight information and alerting provided by AFIS; SERA.9005(d)(2) includes the runway in use. A tower provides the distinct aerodrome control function. Calling this report a tower clearance or ATC separation mixes functions. Removing alerting also confuses information and control. The proposed decision is a combined training interpretation; it prescribes no French joining procedure.
+
+**Passages read:** [ATS.TR.110](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17662#ERULES-1963177438-17662), [SERA.9005](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9956#ERULES-1963177438-9956), [SERA.9001](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9954#ERULES-1963177438-9954). Editions consulted: SERA August 2025; ATM/ANS March 2025 as appropriate.', '["LAPL", "ATC", "ATS", "control", "approach", "area", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('48b25681-0000-4000-8000-000048b25681', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Exemple d''échange', 1, 1, 'Quel service contribue au déclenchement de l''assistance en cas de besoin ?', 'Which service helps initiate assistance when needed?', '["Le service d''alerte", "Le service carburant", "Le service bagages", "Le service commercial"]', '["The alerting service", "The fuel service", "The baggage service", "The sales service"]', 'Le service d''alerte', 'L''alerte fait partie des services de circulation aérienne.
+('48b25681-0000-4000-8000-000048b25681', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Exemple d''échange', 2, 2, 'Message fictif et simplifié d''une tour en service à Tango 21 : « Maintenez avant la piste 05, QNH 1009. » Vous avez compris, sans urgence. Selon SERA.8015(e), quelle réponse restitue les deux éléments de sécurité transmis ?', 'Fictional simplified message from an operating tower to Tango 21: “Hold short of runway 05, QNH 1009.” You understood it and there is no emergency. Under SERA.8015(e), which reply repeats both transmitted safety-related elements?', '["Tango 21, piste 05 en service, reçu", "Tango 21, maintien avant piste 05, QNH 1019", "Tango 21, reçu, QNH 1009", "Tango 21, maintien avant piste 05, QNH 1009"]', '["Tango 21, runway 05 in use, received", "Tango 21, holding short of runway 05, QNH 1019", "Tango 21, received, QNH 1009", "Tango 21, holding short of runway 05, QNH 1009"]', 'Tango 21, maintien avant piste 05, QNH 1009', 'Le maintien avant la piste relève de SERA.8015(e)(1)(ii) et le calage altimétrique de (e)(1)(iii). « Reçu » avec le seul QNH omet le maintien ; annoncer la piste en service change la nature de l''instruction et omet le QNH ; 1019 modifie le chiffre reçu. Le contrôleur doit corriger les écarts révélés selon (e)(3). Les réponses sont des messages fictifs simplifiés pour comparer leur contenu, pas des modèles complets de phraséologie.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'Alerting is one of the air traffic services.
+**Passages lus :** [SERA.8015](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942). Éditions consultées : SERA août 2025 ; ATM/ANS mars 2025 selon le passage.', 'Holding short is covered by SERA.8015(e)(1)(ii) and the altimeter setting by (e)(1)(iii). Acknowledging receipt with only the QNH omits holding short; stating the runway in use changes the instruction and omits the QNH; 1019 changes the received number. The controller corrects revealed discrepancies under (e)(3). The replies are simplified fictional messages for comparing content, not complete phraseology models.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "ATC", "ATS", "control", "approach", "area", "exam-mcq", "exam-subject:airlaw"]')
+**Passages read:** [SERA.8015](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942). Editions consulted: SERA August 2025; ATM/ANS March 2025 as appropriate.', '["LAPL", "ATC", "ATS", "control", "approach", "area", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('48b252c1-0000-4000-8000-000048b252c1', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Identifier le service reçu', 2, 2, 'Un service vous signale un trafic, puis la fréquence reste silencieuse. Que pouvez-vous en conclure ?', 'A service reports traffic, then the frequency remains silent. What can you conclude?', '["Tous les autres trafics sont nécessairement séparés", "L''espace est devenu réservé à votre avion", "Vous avez reçu une autorisation implicite de traverser toute zone", "La surveillance doit continuer : d''autres trafics peuvent exister"]', '["All other traffic is necessarily separated", "The airspace is now reserved for your aircraft", "You have implicit clearance to cross any area", "Lookout must continue: other traffic may be present"]', 'La surveillance doit continuer : d''autres trafics peuvent exister', 'Une information de trafic ne constitue pas une liste exhaustive des aéronefs présents. Le pilote doit continuer sa surveillance et respecter les conditions d''accès aux espaces.
+('48b252c1-0000-4000-8000-000048b252c1', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Identifier le service reçu', 2, 2, 'Dossier fictif, vol VFR contrôlé selon SERA. Une nouvelle clairance de montée n''est pas satisfaisante pour votre vol compte tenu des nuages observés. Vous pouvez rester en sécurité au niveau actuellement autorisé ; aucune urgence ne demande une manœuvre immédiate. Quelle démarche prévoit SERA.8015(b)(4) ?', 'Fictional controlled VFR case under SERA. A new climb clearance is not satisfactory for your flight given the observed cloud. You can safely remain at the currently authorised level; no emergency requires an immediate manoeuvre. What does SERA.8015(b)(4) provide?', '["Passer au service d''information pour que la clairance ne s''applique plus", "Accepter d''abord et demander l''amendement après la montée", "Remplacer la montée par une route choisie et en informer l''ATC après", "Signaler à l''ATC que la clairance n''est pas satisfaisante pour obtenir un amendement si praticable"]', '["Switch to flight information so the clearance no longer applies", "Accept first and request amendment after climbing", "Replace the climb with a chosen route and inform ATC afterwards", "Tell ATC the clearance is not satisfactory, for an amendment if practicable"]', 'Signaler à l''ATC que la clairance n''est pas satisfaisante pour obtenir un amendement si praticable', 'SERA.8015(b)(4) prévoit le signalement à l''ATC d''une clairance non satisfaisante et une clairance amendée si cela est praticable. Ni accepter avant de discuter, ni modifier unilatéralement la route, ni changer de service ne remplace cette démarche dans les hypothèses données. L''énoncé permet une discussion sans imposer une action d''urgence : on ne déduit pas une règle d''attente face à un danger immédiat.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'A traffic report is not an exhaustive list of aircraft present. Continue lookout and comply with airspace entry conditions.
+**Passages lus :** [SERA.8015](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942), [SERA.3201](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846). Éditions consultées : SERA août 2025 ; ATM/ANS mars 2025 selon le passage.', 'SERA.8015(b)(4) provides for informing ATC of an unsatisfactory clearance and issuing an amended clearance if practicable. Accepting before discussing, unilaterally changing route, or changing service does not replace that step under the stated assumptions. The case permits discussion without requiring emergency action; no waiting rule for immediate danger is inferred.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "ATC", "ATS", "control", "approach", "area", "exam-mcq", "exam-subject:airlaw"]')
+**Passages read:** [SERA.8015](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942), [SERA.3201](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846). Editions consulted: SERA August 2025; ATM/ANS March 2025 as appropriate.', '["LAPL", "ATC", "ATS", "control", "approach", "area", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('48b252c2-0000-4000-8000-000048b252c2', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Identifier le service reçu', 2, 2, 'Pourquoi vérifier les horaires du service d''un aérodrome ?', 'Why check an aerodrome service''s operating hours?', '["Les règles de circulation cessent hors horaires", "Une fréquence publiée garantit toujours un contrôleur présent", "Le service effectivement disponible peut changer selon l''heure", "La piste change nécessairement de longueur à la fermeture"]', '["Traffic rules cease outside those hours", "A published frequency always guarantees a controller is present", "The service available may change with the time", "The runway necessarily changes length when the service closes"]', 'Le service effectivement disponible peut changer selon l''heure', 'Le statut et les horaires permettent d''identifier le service réellement fourni et les procédures applicables. La seule présence d''une fréquence sur la carte ne suffit pas.
+('48b252c2-0000-4000-8000-000048b252c2', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Identifier le service reçu', 2, 2, 'Dossier C entièrement fictif : tour 08:00–14:00 UTC, AFIS 14:00–18:00 UTC, même fréquence 137,125 MHz ; ces périodes sont stipulées applicables sans exception dans le dossier. Votre arrivée est prévue à 15:25 UTC. Selon les fonctions du cadre européen consulté, quelle lecture est cohérente ?
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'Status and operating hours identify the actual service and applicable procedures. A frequency shown on a chart is not enough.
+![Dossiers fictifs : classe D, message AFIS et disponibilité des services ; sans réponse.](/illustrations/ppl-airlaw-008-exercise.svg)', 'Entirely fictional case C: tower 08:00–14:00 UTC, AFIS 14:00–18:00 UTC, same frequency 137.125 MHz; these periods are stipulated to apply without exception in the case. Your planned arrival is at 15:25 UTC. Under the functions in the European framework consulted, which reading is consistent?
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "ATC", "ATS", "control", "approach", "area", "exam-mcq", "exam-subject:airlaw"]')
+![Fictional cases: Class D, AFIS message and service availability; no answers.](/illustrations/en/ppl-airlaw-008-exercise.svg)', '["Contrôle d''aérodrome car la fréquence est inchangée", "Information de vol et alerte AFIS selon la période annoncée", "Contrôle d''aérodrome car la tour a ouvert le même jour", "Alerte seule car le contrôle de la tour n''est plus annoncé"]', '["Aerodrome control because the frequency is unchanged", "AFIS flight information and alerting during the stated period", "Aerodrome control because the tower opened that day", "Alerting only because tower control is no longer stated"]', 'Information de vol et alerte AFIS selon la période annoncée', '15:25 se situe dans la période AFIS fictive 14:00–18:00. ATS.TR.110(a)(3) associe AFIS à l''information de vol et à l''alerte. La fréquence commune et la présence antérieure d''une tour ne déterminent pas le service à cette heure ; supprimer l''information de vol réduit à tort les fonctions AFIS. Comparer l''heure aux données du dossier est un raisonnement pédagogique, pas l''enseignement d''un horaire réglementaire français.
+
+**Passages lus :** [ATS.TR.110](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17662#ERULES-1963177438-17662). Éditions consultées : SERA août 2025 ; ATM/ANS mars 2025 selon le passage.', '15:25 falls within the fictional AFIS period 14:00–18:00. ATS.TR.110(a)(3) associates AFIS with flight information and alerting. The shared frequency and earlier presence of a tower do not determine the service at that time; removing flight information wrongly reduces AFIS functions. Comparing the time with case data is pedagogical reasoning, not teaching French regulatory operating hours.
+
+**Passages read:** [ATS.TR.110](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-atm-ans-regulation-eu?erules-id=ERULES-1963177438-17662#ERULES-1963177438-17662). Editions consulted: SERA August 2025; ATM/ANS March 2025 as appropriate.', '["LAPL", "ATC", "ATS", "control", "approach", "area", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -1887,11 +2035,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Les services de circulation aérienne comprennent le contrôle, l''information de vol et l''alerte. Le contrôle délivre des clairances et assure les services prévus selon la classe d''espace et les règles de vol. L''information de vol apporte des renseignements utiles ; elle n''assure pas à elle seule toutes les séparations. Le service d''alerte participe à la mise en œuvre de l''assistance nécessaire.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'This statement is true.
+![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)
+
+**Repères de revue :** SERA.6001, .9001(b), .9005 et .8015 selon l''affirmation ; ATS.TR.105 et .110. Éditions EASA SERA août 2025 et ATM/ANS mars 2025 consultées. GM1 SERA.9005(b)(2) explique les limites de l''information : guidance, pas règle supplémentaire. Horaires réels, intégration française et conseil de trajectoire ne sont pas confirmés comme règles nationales dans cette revue ; les recommandations pratiques sont pédagogiques.', 'This statement is true.
 
 Air traffic services include control, flight information and alerting. Control issues clearances and provides services appropriate to the airspace class and flight rules. Flight information offers useful information; it does not by itself provide all separation. The alerting service helps initiate the necessary assistance.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "quiz-15-extension", "true-false"]')
+![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)
+
+**Review references:** SERA.6001, .9001(b), .9005 and .8015 as relevant; ATS.TR.105 and .110. EASA SERA August 2025 and ATM/ANS March 2025 editions consulted. GM1 SERA.9005(b)(2) explains information limitations: guidance, not an additional rule. Actual hours, French joining procedures and flight-path advice are not confirmed as national rules in this review; practical recommendations are pedagogical.', '["LAPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -1899,11 +2051,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Les services de circulation aérienne comprennent le contrôle, l''information de vol et l''alerte. Le contrôle délivre des clairances et assure les services prévus selon la classe d''espace et les règles de vol. L''information de vol apporte des renseignements utiles ; elle n''assure pas à elle seule toutes les séparations. Le service d''alerte participe à la mise en œuvre de l''assistance nécessaire.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'This statement is false.
+![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)
+
+**Repères de revue :** SERA.6001, .9001(b), .9005 et .8015 selon l''affirmation ; ATS.TR.105 et .110. Éditions EASA SERA août 2025 et ATM/ANS mars 2025 consultées. GM1 SERA.9005(b)(2) explique les limites de l''information : guidance, pas règle supplémentaire. Horaires réels, intégration française et conseil de trajectoire ne sont pas confirmés comme règles nationales dans cette revue ; les recommandations pratiques sont pédagogiques.', 'This statement is false.
 
 Air traffic services include control, flight information and alerting. Control issues clearances and provides services appropriate to the airspace class and flight rules. Flight information offers useful information; it does not by itself provide all separation. The alerting service helps initiate the necessary assistance.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "quiz-15-extension", "true-false"]')
+![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)
+
+**Review references:** SERA.6001, .9001(b), .9005 and .8015 as relevant; ATS.TR.105 and .110. EASA SERA August 2025 and ATM/ANS March 2025 editions consulted. GM1 SERA.9005(b)(2) explains information limitations: guidance, not an additional rule. Actual hours, French joining procedures and flight-path advice are not confirmed as national rules in this review; practical recommendations are pedagogical.', '["LAPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -1911,11 +2067,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Les services de circulation aérienne comprennent le contrôle, l''information de vol et l''alerte. Le contrôle délivre des clairances et assure les services prévus selon la classe d''espace et les règles de vol. L''information de vol apporte des renseignements utiles ; elle n''assure pas à elle seule toutes les séparations. Le service d''alerte participe à la mise en œuvre de l''assistance nécessaire.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'This statement is true.
+![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)
+
+**Repères de revue :** SERA.6001, .9001(b), .9005 et .8015 selon l''affirmation ; ATS.TR.105 et .110. Éditions EASA SERA août 2025 et ATM/ANS mars 2025 consultées. GM1 SERA.9005(b)(2) explique les limites de l''information : guidance, pas règle supplémentaire. Horaires réels, intégration française et conseil de trajectoire ne sont pas confirmés comme règles nationales dans cette revue ; les recommandations pratiques sont pédagogiques.', 'This statement is true.
 
 Air traffic services include control, flight information and alerting. Control issues clearances and provides services appropriate to the airspace class and flight rules. Flight information offers useful information; it does not by itself provide all separation. The alerting service helps initiate the necessary assistance.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "quiz-15-extension", "true-false"]')
+![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)
+
+**Review references:** SERA.6001, .9001(b), .9005 and .8015 as relevant; ATS.TR.105 and .110. EASA SERA August 2025 and ATM/ANS March 2025 editions consulted. GM1 SERA.9005(b)(2) explains information limitations: guidance, not an additional rule. Actual hours, French joining procedures and flight-path advice are not confirmed as national rules in this review; practical recommendations are pedagogical.', '["LAPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -1923,11 +2083,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Une tour de contrôle, un organisme d''information et un service AFIS n''ont pas exactement les mêmes fonctions. Connaître le statut du terrain et les horaires évite de prendre une information pour une autorisation. Une information de trafic ne garantit pas l''absence d''autres aéronefs. Le pilote poursuit sa surveillance et respecte les règles d''intégration applicables.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'This statement is false.
+![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)
+
+**Repères de revue :** SERA.6001, .9001(b), .9005 et .8015 selon l''affirmation ; ATS.TR.105 et .110. Éditions EASA SERA août 2025 et ATM/ANS mars 2025 consultées. GM1 SERA.9005(b)(2) explique les limites de l''information : guidance, pas règle supplémentaire. Horaires réels, intégration française et conseil de trajectoire ne sont pas confirmés comme règles nationales dans cette revue ; les recommandations pratiques sont pédagogiques.', 'This statement is false.
 
 A control tower, a flight information unit and AFIS do not have exactly the same functions. Knowing the aerodrome''s status and service hours prevents confusing information with permission. Traffic information does not guarantee that no other aircraft are present. The pilot continues lookout and follows the applicable joining procedures.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "quiz-15-extension", "true-false"]')
+![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)
+
+**Review references:** SERA.6001, .9001(b), .9005 and .8015 as relevant; ATS.TR.105 and .110. EASA SERA August 2025 and ATM/ANS March 2025 editions consulted. GM1 SERA.9005(b)(2) explains information limitations: guidance, not an additional rule. Actual hours, French joining procedures and flight-path advice are not confirmed as national rules in this review; practical recommendations are pedagogical.', '["LAPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -1935,11 +2099,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Une tour de contrôle, un organisme d''information et un service AFIS n''ont pas exactement les mêmes fonctions. Connaître le statut du terrain et les horaires évite de prendre une information pour une autorisation. Une information de trafic ne garantit pas l''absence d''autres aéronefs. Le pilote poursuit sa surveillance et respecte les règles d''intégration applicables.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'This statement is true.
+![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)
+
+**Repères de revue :** SERA.6001, .9001(b), .9005 et .8015 selon l''affirmation ; ATS.TR.105 et .110. Éditions EASA SERA août 2025 et ATM/ANS mars 2025 consultées. GM1 SERA.9005(b)(2) explique les limites de l''information : guidance, pas règle supplémentaire. Horaires réels, intégration française et conseil de trajectoire ne sont pas confirmés comme règles nationales dans cette revue ; les recommandations pratiques sont pédagogiques.', 'This statement is true.
 
 A control tower, a flight information unit and AFIS do not have exactly the same functions. Knowing the aerodrome''s status and service hours prevents confusing information with permission. Traffic information does not guarantee that no other aircraft are present. The pilot continues lookout and follows the applicable joining procedures.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "quiz-15-extension", "true-false"]')
+![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)
+
+**Review references:** SERA.6001, .9001(b), .9005 and .8015 as relevant; ATS.TR.105 and .110. EASA SERA August 2025 and ATM/ANS March 2025 editions consulted. GM1 SERA.9005(b)(2) explains information limitations: guidance, not an additional rule. Actual hours, French joining procedures and flight-path advice are not confirmed as national rules in this review; practical recommendations are pedagogical.', '["LAPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -1947,23 +2115,31 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Une tour de contrôle, un organisme d''information et un service AFIS n''ont pas exactement les mêmes fonctions. Connaître le statut du terrain et les horaires évite de prendre une information pour une autorisation. Une information de trafic ne garantit pas l''absence d''autres aéronefs. Le pilote poursuit sa surveillance et respecte les règles d''intégration applicables.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'This statement is false.
+![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)
+
+**Repères de revue :** SERA.6001, .9001(b), .9005 et .8015 selon l''affirmation ; ATS.TR.105 et .110. Éditions EASA SERA août 2025 et ATM/ANS mars 2025 consultées. GM1 SERA.9005(b)(2) explique les limites de l''information : guidance, pas règle supplémentaire. Horaires réels, intégration française et conseil de trajectoire ne sont pas confirmés comme règles nationales dans cette revue ; les recommandations pratiques sont pédagogiques.', 'This statement is false.
 
 A control tower, a flight information unit and AFIS do not have exactly the same functions. Knowing the aerodrome''s status and service hours prevents confusing information with permission. Traffic information does not guarantee that no other aircraft are present. The pilot continues lookout and follows the applicable joining procedures.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "quiz-15-extension", "true-false"]')
+![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)
+
+**Review references:** SERA.6001, .9001(b), .9005 and .8015 as relevant; ATS.TR.105 and .110. EASA SERA August 2025 and ATM/ANS March 2025 editions consulted. GM1 SERA.9005(b)(2) explains information limitations: guidance, not an additional rule. Actual hours, French joining procedures and flight-path advice are not confirmed as national rules in this review; practical recommendations are pedagogical.', '["LAPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('4d9879b1-0000-4000-8000-00004d9879b1', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Exemple d''échange', 2, 2, 'Vrai ou faux ? Rechercher un trafic signalé doit se faire en conservant sa trajectoire.', 'True or false? Searching for reported traffic must preserve the flight path.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
+('4d9879b1-0000-4000-8000-00004d9879b1', '07ade638-0000-4000-8000-000007ade638', 'LAPL', 'airlaw', 'airlaw', 'Exemple d''échange', 2, 2, 'Hypothèse : aucune manœuvre d''évitement n''est nécessaire. Vrai ou faux ? Rechercher un trafic signalé doit se faire en conservant sa trajectoire.', 'Assumption: no avoidance manoeuvre is necessary. True or false? Searching for reported traffic must preserve the flight path.', '["Vrai", "Faux"]', '["True", "False"]', 'Vrai', 'Cette affirmation est vraie.
 
 Un organisme signale un trafic proche. Rechercher le trafic tout en conservant la trajectoire et répondre conformément à la phraséologie. Si l''information n''est pas comprise, demander précision. Avant d''entrer dans un espace exigeant une clairance, vérifier qu''une autorisation explicite a été reçue ; le fait d''être suivi par un service d''information ne remplace pas cette étape.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'This statement is true.
+![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)
+
+**Repères de revue :** SERA.6001, .9001(b), .9005 et .8015 selon l''affirmation ; ATS.TR.105 et .110. Éditions EASA SERA août 2025 et ATM/ANS mars 2025 consultées. GM1 SERA.9005(b)(2) explique les limites de l''information : guidance, pas règle supplémentaire. Horaires réels, intégration française et conseil de trajectoire ne sont pas confirmés comme règles nationales dans cette revue ; les recommandations pratiques sont pédagogiques. SERA.3201 maintient la responsabilité d''éviter au mieux la collision ; ce conseil n''impose pas le maintien d''une trajectoire dangereuse. [SERA.3201](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846).', 'This statement is true.
 
 A unit reports nearby traffic. Look for it while maintaining your flight path and respond using the appropriate phraseology. Ask for clarification if the information is not understood. Before entering airspace requiring a clearance, confirm that explicit authorisation has been received; receiving a flight information service does not replace this step.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "quiz-15-extension", "true-false"]')
+![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)
+
+**Review references:** SERA.6001, .9001(b), .9005 and .8015 as relevant; ATS.TR.105 and .110. EASA SERA August 2025 and ATM/ANS March 2025 editions consulted. GM1 SERA.9005(b)(2) explains information limitations: guidance, not an additional rule. Actual hours, French joining procedures and flight-path advice are not confirmed as national rules in this review; practical recommendations are pedagogical. SERA.3201 preserves responsibility to best avoid collision; this advice does not require maintaining an unsafe flight path. [SERA.3201](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846).', '["LAPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -1971,11 +2147,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Un organisme signale un trafic proche. Rechercher le trafic tout en conservant la trajectoire et répondre conformément à la phraséologie. Si l''information n''est pas comprise, demander précision. Avant d''entrer dans un espace exigeant une clairance, vérifier qu''une autorisation explicite a été reçue ; le fait d''être suivi par un service d''information ne remplace pas cette étape.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'This statement is false.
+![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)
+
+**Repères de revue :** SERA.6001, .9001(b), .9005 et .8015 selon l''affirmation ; ATS.TR.105 et .110. Éditions EASA SERA août 2025 et ATM/ANS mars 2025 consultées. GM1 SERA.9005(b)(2) explique les limites de l''information : guidance, pas règle supplémentaire. Horaires réels, intégration française et conseil de trajectoire ne sont pas confirmés comme règles nationales dans cette revue ; les recommandations pratiques sont pédagogiques.', 'This statement is false.
 
 A unit reports nearby traffic. Look for it while maintaining your flight path and respond using the appropriate phraseology. Ask for clarification if the information is not understood. Before entering airspace requiring a clearance, confirm that explicit authorisation has been received; receiving a flight information service does not replace this step.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "quiz-15-extension", "true-false"]')
+![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)
+
+**Review references:** SERA.6001, .9001(b), .9005 and .8015 as relevant; ATS.TR.105 and .110. EASA SERA August 2025 and ATM/ANS March 2025 editions consulted. GM1 SERA.9005(b)(2) explains information limitations: guidance, not an additional rule. Actual hours, French joining procedures and flight-path advice are not confirmed as national rules in this review; practical recommendations are pedagogical.', '["LAPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -1983,11 +2163,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Un organisme signale un trafic proche. Rechercher le trafic tout en conservant la trajectoire et répondre conformément à la phraséologie. Si l''information n''est pas comprise, demander précision. Avant d''entrer dans un espace exigeant une clairance, vérifier qu''une autorisation explicite a été reçue ; le fait d''être suivi par un service d''information ne remplace pas cette étape.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'This statement is true.
+![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)
+
+**Repères de revue :** SERA.6001, .9001(b), .9005 et .8015 selon l''affirmation ; ATS.TR.105 et .110. Éditions EASA SERA août 2025 et ATM/ANS mars 2025 consultées. GM1 SERA.9005(b)(2) explique les limites de l''information : guidance, pas règle supplémentaire. Horaires réels, intégration française et conseil de trajectoire ne sont pas confirmés comme règles nationales dans cette revue ; les recommandations pratiques sont pédagogiques.', 'This statement is true.
 
 A unit reports nearby traffic. Look for it while maintaining your flight path and respond using the appropriate phraseology. Ask for clarification if the information is not understood. Before entering airspace requiring a clearance, confirm that explicit authorisation has been received; receiving a flight information service does not replace this step.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "quiz-15-extension", "true-false"]')
+![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)
+
+**Review references:** SERA.6001, .9001(b), .9005 and .8015 as relevant; ATS.TR.105 and .110. EASA SERA August 2025 and ATM/ANS March 2025 editions consulted. GM1 SERA.9005(b)(2) explains information limitations: guidance, not an additional rule. Actual hours, French joining procedures and flight-path advice are not confirmed as national rules in this review; practical recommendations are pedagogical.', '["LAPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -1995,11 +2179,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Un organisme signale un trafic proche. Rechercher le trafic tout en conservant la trajectoire et répondre conformément à la phraséologie. Si l''information n''est pas comprise, demander précision. Avant d''entrer dans un espace exigeant une clairance, vérifier qu''une autorisation explicite a été reçue ; le fait d''être suivi par un service d''information ne remplace pas cette étape.
 
-![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)', 'This statement is false.
+![Le contrôle fournit les clairances et services prévus, l’information de vol apporte des renseignements, l’alerte participe à l’assistance.](/illustrations/lapl-airlaw-008.svg)
+
+**Repères de revue :** SERA.6001, .9001(b), .9005 et .8015 selon l''affirmation ; ATS.TR.105 et .110. Éditions EASA SERA août 2025 et ATM/ANS mars 2025 consultées. GM1 SERA.9005(b)(2) explique les limites de l''information : guidance, pas règle supplémentaire. Horaires réels, intégration française et conseil de trajectoire ne sont pas confirmés comme règles nationales dans cette revue ; les recommandations pratiques sont pédagogiques.', 'This statement is false.
 
 A unit reports nearby traffic. Look for it while maintaining your flight path and respond using the appropriate phraseology. Ask for clarification if the information is not understood. Before entering airspace requiring a clearance, confirm that explicit authorisation has been received; receiving a flight information service does not replace this step.
 
-![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)', '["LAPL", "quiz-15-extension", "true-false"]')
+![Diagram: Air Traffic Services (ATC)](/illustrations/en/lapl-airlaw-008.svg)
+
+**Review references:** SERA.6001, .9001(b), .9005 and .8015 as relevant; ATS.TR.105 and .110. EASA SERA August 2025 and ATM/ANS March 2025 editions consulted. GM1 SERA.9005(b)(2) explains information limitations: guidance, not an additional rule. Actual hours, French joining procedures and flight-path advice are not confirmed as national rules in this review; practical recommendations are pedagogical.', '["LAPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
