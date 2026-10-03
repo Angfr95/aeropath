@@ -2551,7 +2551,7 @@ Edition read: EASA SERA, August 2025. The retained original definition also refl
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
-('621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Documents de bord et licences', 'Onboard Documents and Licenses', '**Objectif :** À la fin de cette leçon, savoir expliquer et appliquer : vérifier les privilèges du pilote; vérifier l''appareil et les documents; exemple de contrôle.
+('621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Contrôle documentaire : croiser pièces, dates et exigences', 'Document checks: cross-check evidence, dates and requirements', '**Objectif :** À partir d’un dossier de vol daté, rapprocher identité, configuration, validité, privilèges et forme des pièces ; identifier la preuve manquante et limiter la conclusion à ce que le dossier établit.
 
 ## Vérifier les privilèges du pilote
 
@@ -2559,21 +2559,80 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 
 Une licence ne suffit pas seule à autoriser n''importe quel vol. Vérifier qualification de classe ou de type, aptitude médicale, expérience récente et éventuelles qualifications supplémentaires. Les conditions peuvent dépendre du vol envisagé, notamment transport de passagers ou vol de nuit. Les échéances se gèrent avant le jour du départ.
 
+**Éditions consultées :** EASA Aircrew, novembre 2025 ; EASA Air Operations, révision 24 de mars 2026. Ces indications nomment les textes lus. La consolidation EUR-Lex applicable n’est pas confirmée dans cette revue ; aucune procédure nationale ni date d’entrée en vigueur actuelle n’est ajoutée.
+
+**Trois contrôles distincts.** FCL.040 conditionne l’exercice des privilèges à la validité des qualifications contenues dans la licence, si applicables, et du certificat médical adapté aux privilèges exercés. Une pièce simplement présente ne démontre ni son actualité ni son adéquation au vol. FCL.045(a) demande d’emporter licence et certificat médical valides ; (b) demande aussi un document d’identité avec photo. Le carnet pilote n’est pas le carnet de route de l’avion : FCL.050 demande un relevé fiable des vols ; FCL.045(c) prévoit sa présentation sans retard indu sur demande du représentant habilité de l’autorité. Aucun nombre d’heures ou de jours n’est déduit de cette expression.
+
+**Expérience récente pour les passagers, cas étudié.** Dans le cas général étudié d’un vol de jour non commercial en avion monopilote, FCL.060(b)(1) demande, dans les 90 jours précédents, au moins trois décollages, approches et atterrissages comme pilote aux commandes, sur le même type ou la même classe, ou dans un FFS représentant ce type ou cette classe ; l’exploitation monopilote ou multipilote doit correspondre aux privilèges détenus. Cette vérification n’établit pas les autres conditions du vol. Le vol de nuit relève aussi du contrôle distinct de FCL.060(b)(2) ; aucun scénario de nuit ni seuil spécifique de nuit n’est évalué ici.
+
+**Différence LAPL/PPL à conserver.** Pour un dossier PPL avec qualification de classe applicable, le contrôle de validité de FCL.040 reste celui de cette qualification. Il ne faut pas transformer une date de qualification PPL fournie dans un exercice en échéance de licence LAPL. FCL.140.A(a) prévoit, pour le LAPL(A), sur les deux dernières années, soit au moins 12 heures comme commandant de bord, en double commande ou en solo supervisé, comprenant 12 décollages et atterrissages et une remise à niveau d’au moins une heure avec un instructeur et à sa satisfaction, soit un contrôle de compétences LAPL(A) avec un examinateur. Le cas étudié est une seule classe et une variante déjà autorisée ; les conditions supplémentaires des autres paragraphes ne sont pas réputées remplies. Les deux vérifications sont distinctes ; une condition de maintien des privilèges LAPL ne remplace pas celle de FCL.060 pour les passagers.
+
+**Lire les dates, sans inventer les durées.** La date « valable jusqu’au… inclus » d’une pièce d’exercice est une donnée écrite du dossier. Comparer cette date avec le vol et vérifier à qui et à quoi la pièce s’applique. Aucun intervalle légal de renouvellement de qualification ou de médical n’est calculé dans ce chapitre. Une attestation datée récemment peut porter une autre identité ou un autre champ d’application.
+
+**Exemple résolu fictif :** vol PPL le 14 novembre 2026 ; la pièce de qualification applicable ne couvre que jusqu’au 13 novembre inclus. Licence et médical sont donnés valides. Cette pièce n’établit donc pas la qualification pour le 14 ; rechercher une preuve couvrant le vol, sans supposer une prolongation ou affirmer qu’aucune pièce nouvelle n’existe. Cet exemple ne valide pas le reste du départ.
+
+References: [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [FCL.045(a)](https://www.easa.europa.eu/en/downloads/115485/en#page=89) ; [FCL.060(b)(1)](https://www.easa.europa.eu/en/downloads/115485/en#page=109) ; [FCL.140.A(a)](https://www.easa.europa.eu/en/downloads/115485/en#page=141)
+
+**Explication conservée / Retained explanation :** Qualifications, aptitude et conditions d''exercice doivent aussi être satisfaites.
+
+**Explication conservée / Retained explanation :** Les privilèges dépendent de plusieurs conditions, dont les qualifications pertinentes. Posséder matériellement une licence ne remplace pas leur validité.
+
 ## Vérifier l''appareil et les documents
 
 L''identité de l''avion, son statut de navigabilité, son assurance et ses documents de bord doivent être cohérents avec l''opération prévue. Le manuel et ses suppléments doivent correspondre à l''équipement réel. Les exigences d''emport et les éventuelles exceptions se recherchent dans les textes applicables, notamment Part-NCO, plutôt que dans une liste mnémotechnique étrangère.
+
+**Éditions consultées :** EASA Aircrew, novembre 2025 ; EASA Air Operations, révision 24 de mars 2026. Ces indications nomment les textes lus. La consolidation EUR-Lex applicable n’est pas confirmée dans cette revue ; aucune procédure nationale ni date d’entrée en vigueur actuelle n’est ajoutée.
+
+**Méthode pédagogique commune avec 003.** Vérifier séparément identité de l’avion, configuration, suivi de navigabilité, présence des pièces, forme exigée, date et champ d’application. L’exigence d’emport et la validité sont deux questions distinctes. Les paragraphes suivants reprennent exactement les formulations de 003 et ses références NCO.GEN.135(a) et (b).
+
+**Documents Part-NCO :** NCO.GEN.135(a) prévoit des originaux ou copies sauf précision contraire : l’immatriculation et le CdN sont demandés en original. La liste comprend notamment manuel de vol ou équivalent, certificat acoustique et agréments particuliers si applicables, licence radio si applicable, assurance responsabilité civile, carnet de route ou équivalent, détails du plan de vol déposé si applicable, cartes à jour adaptées, procédures et signaux d’interception, MEL/CDL si applicable et autres documents pertinents ou requis par les États concernés. Cette liste ne nomme pas le certificat de type ; son dernier point (a)(13) impose aussi de vérifier les autres documents pertinents ou requis par les États concernés.
+
+**Exception à lire précisément :** si le vol prévoit départ et arrivée sur le même aérodrome/site, ou reste dans une distance/zone définie par l’autorité compétente, les documents (a)(2) à (a)(8) peuvent rester sur l’aérodrome/site : immatriculation, CdN, bruit, agréments particuliers, licence radio, assurance et carnet de route. Le manuel et les cartes ne font pas partie de cet allègement. Un vol simplement qualifié de « court » n’établit pas l’exception ; emporter les documents ne dispense jamais de leur validité. L’exigence d’emport ne signifie pas automatiquement affichage dans le cockpit.
+**Manuel applicable, même vérification que 003.** NCO.GEN.105(a)(4)(i) et (vi) vise les vérifications du commandant de bord : aéronef navigable et limites du manuel respectées. Une édition récente destinée à une autre configuration ne remplace pas le manuel et les suppléments applicables. La vérification d’identité relève aussi de NCO.GEN.105(a)(4)(ii). La présence du CdN original ne suffit pas, à elle seule, à démontrer la situation de navigabilité du jour. Aucun régime de délivrance ou de durée du CdN n’est redéfini ici.
+
+**Présentation à l’autorité.** NCO.GEN.135(c) demande de rendre disponibles les documents à emporter dans un délai raisonnable après la demande de l’autorité. Ce délai n’est pas chiffré dans le passage lu ; aucun délai numérique de substitution n’est proposé.
+
+**Exemple résolu fictif :** l’appareil a une configuration avec équipement K. Le manuel daté du 2 juin 2026 vise la configuration de base sans K ; le dossier indique qu’un supplément K est applicable mais ce supplément n’est pas fourni. La date du manuel ne comble pas ce manque. L’exemple est une lecture de configuration, pas une décision générale sur l’aptitude au vol.
+
+References: [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657) ; [NCO.GEN.135(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657) ; [NCO.GEN.105(a)(4)(vi)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13573#ERULES-1963177438-13573)
+
+**Explication conservée / Retained explanation :** Les variantes et suppléments peuvent modifier les limitations et procédures.
+
+**Explication conservée / Retained explanation :** Le manuel et ses suppléments doivent correspondre à l''installation réelle. Une modification peut entraîner des limitations ou procédures documentées spécifiques.
 
 ## Exemple de contrôle
 
 Un pilote possède une licence, mais sa qualification n''est plus valide pour l''avion prévu. La présence d''une licence dans le portefeuille ne résout pas cette situation. De même, une nouvelle radio ou une modification de l''avion peut entraîner une mise à jour documentaire. Préparer une liste de vérification datée avec l''organisme de formation et la documentation officielle.
 
+**Éditions consultées :** EASA Aircrew, novembre 2025 ; EASA Air Operations, révision 24 de mars 2026. Ces indications nomment les textes lus. La consolidation EUR-Lex applicable n’est pas confirmée dans cette revue ; aucune procédure nationale ni date d’entrée en vigueur actuelle n’est ajoutée.
+
+**Décider avec les pièces disponibles :** relever pour chaque pièce aéronef concerné, version, échéance et champ d’application. Une pièce absente appelle une vérification ; une pièce expirée démontre seulement que cette pièce ne couvre plus la date du vol. Il faut rechercher la pièce actuelle sans inventer une prolongation ni affirmer, sur ce seul extrait, qu’aucune nouvelle pièce n’existe.
+
+**Construire une conclusion limitée.** Dans un dossier partiel, indiquer la pièce à rechercher ou la condition à établir. Ne pas remplacer une attestation par une demande de renouvellement, une validité par une date récente, ou une applicabilité par le nom commun du modèle. Une comparaison de dates n’accorde aucune tolérance ni prolongation. Les dates de contrat d’assurance des exercices sont celles explicitement fournies, pas une durée européenne générale de couverture.
+
+**Méthode pédagogique de contrôle :** pour chaque ligne, noter la référence, la pièce concernée, sa date de lecture et le résultat : établi, manque à résoudre ou non confirmé. Vérifier avant le vol est une recommandation de préparation, pas un délai légal nouveau. La checklist datée avec l’organisme de formation de Q14 reste un conseil pédagogique non confirmé comme obligation réglementaire.
+
+**Syllabus commun.** AMC1 FCL.210; FCL.215 présente le syllabus PPL ; AMC1 FCL.115; FCL.120(b) renvoie aux syllabi PPL pour la théorie LAPL. Ces AMC sont des moyens acceptables de conformité, pas des règles. Ce renvoi ne transfère ni privilèges ni durées de validité. Le chapitre n’ajoute pas de GM présenté comme règle.
+
+References: [AMC1 FCL.115; FCL.120(b)](https://www.easa.europa.eu/en/downloads/115485/en#page=133) ; [AMC1 FCL.210; FCL.215](https://www.easa.europa.eu/en/downloads/115485/en#page=170)
+
+**Explication conservée / Retained explanation :** Une condition de validité manquante peut empêcher le vol prévu.
+
 ## Références
 
-- [EASA — SERA, règles de l’air](https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air)
-- [EASA — Aircrew, Part-FCL](https://www.easa.europa.eu/en/downloads/115485/en)
-- [SIA — informations aéronautiques françaises](https://www.sia.aviation-civile.gouv.fr/)
+- [NCO.GEN.135(a) — EASA Air Operations revision 24, mars 2026 ; Regulation (EU) 2018/1975](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)
+- [NCO.GEN.105(a)(4)(vi) — EASA Air Operations revision 24, mars 2026 ; Regulation (EU) 2018/1975](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13573#ERULES-1963177438-13573)
+- [FCL.040 — EASA Aircrew novembre 2025 ; Regulation (EU) 2019/1747](https://www.easa.europa.eu/en/downloads/115485/en#page=88)
+- [FCL.040 — EASA Aircrew novembre 2025 ; Regulation (EU) 2019/1747](https://www.easa.europa.eu/en/downloads/115485/en#page=88)
+- [FCL.045(a) — EASA Aircrew novembre 2025 ; Regulation (EU) 2024/2076](https://www.easa.europa.eu/en/downloads/115485/en#page=89)
+- [FCL.060(b)(1) — EASA Aircrew novembre 2025 ; Regulation (EU) 2025/134](https://www.easa.europa.eu/en/downloads/115485/en#page=109)
+- [FCL.060(b)(1) — EASA Aircrew novembre 2025 ; Regulation (EU) 2025/134](https://www.easa.europa.eu/en/downloads/115485/en#page=109)
+- [FCL.060(b)(1) — EASA Aircrew novembre 2025 ; Regulation (EU) 2025/134](https://www.easa.europa.eu/en/downloads/115485/en#page=109)
+- [FCL.140.A(a) — EASA Aircrew novembre 2025 ; Regulation (EU) 2024/2076](https://www.easa.europa.eu/en/downloads/115485/en#page=141)
+- [AMC1 FCL.115; FCL.120(b) — EASA Aircrew novembre 2025 ; ED Decision 2025/002/R](https://www.easa.europa.eu/en/downloads/115485/en#page=133)
+- [AMC1 FCL.210; FCL.215 — EASA Aircrew novembre 2025 ; ED Decision 2020/005/R](https://www.easa.europa.eu/en/downloads/115485/en#page=170)
 
-**Support de révision PPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** By the end of this lesson, be able to explain and apply: checking pilot privileges; checking the aircraft and documents; a checking example.
+**Support de révision PPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Given a dated flight file, cross-check identity, configuration, validity, privileges and document form; identify missing evidence and limit conclusions to what the file establishes.
 
 ## Checking pilot privileges
 
@@ -2581,61 +2640,138 @@ Un pilote possède une licence, mais sa qualification n''est plus valide pour l'
 
 A licence alone does not authorise every flight. Check class or type ratings, medical fitness, recent experience and any additional qualifications. Conditions can depend on the intended flight, including carrying passengers or flying at night. Manage expiry dates before the day of departure.
 
+**Editions consulted:** EASA Aircrew, November 2025; EASA Air Operations, revision 24 dated March 2026. These identify the texts read. The applicable EUR-Lex consolidation is not confirmed in this review; no national procedure or current entry-into-force date is added.
+
+**Three separate checks.** FCL.040 makes exercise of privileges depend on the validity of ratings contained in the licence, if applicable, and of the medical certificate appropriate to the privileges exercised. Mere possession establishes neither currency nor suitability for the flight. FCL.045(a) requires carriage of valid licence and medical certificate; (b) also requires photo identification. The pilot logbook is not the aircraft journey log: FCL.050 requires a reliable record of flights; FCL.045(c) requires presentation without undue delay when requested by an authorised representative of the authority. No numerical deadline is inferred from that expression.
+
+**Passenger recency, case studied.** In the general case studied of a non-commercial daytime flight in a single-pilot aeroplane, FCL.060(b)(1) requires at least three take-offs, approaches and landings as pilot flying in the preceding 90 days in the same type or class, or an FFS representing it; single-pilot or multi-pilot operations must correspond to the privileges held. This does not establish the other conditions of the flight. Night flying also involves the separate check in FCL.060(b)(2); no night case or night-specific numerical threshold is assessed here.
+
+**Keep the LAPL/PPL distinction.** For a PPL case with an applicable class rating, FCL.040 checks the validity of that rating. Do not turn a PPL rating date supplied in an exercise into a LAPL licence expiry date. Under FCL.140.A(a), in the last two years LAPL(A) holders must either have completed at least 12 hours as PIC, dual or supervised solo, including 12 take-offs and landings and at least one hour of refresher training with and to the satisfaction of an instructor, or have passed a LAPL(A) proficiency check with an examiner. The case studied is one class and an already authorised variant; additional conditions in other paragraphs are not presumed satisfied. These checks differ; LAPL privilege-maintenance conditions do not replace FCL.060 passenger requirements.
+
+**Read dates without inventing periods.** An exercise document’s “valid until… inclusive” date is written case data. Compare it with the flight and check whom and what the document covers. No statutory rating or medical renewal interval is calculated in this chapter. A recently dated certificate can still concern another identity or scope.
+
+**Fictional worked example:** PPL flight on 14 November 2026; the applicable rating document covers only through 13 November inclusive. Licence and medical are stated valid. This document does not establish rating validity for the 14th; seek evidence covering the flight, without assuming an extension or claiming no newer evidence exists. This example does not validate the rest of the departure.
+
+References: [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [FCL.045(a)](https://www.easa.europa.eu/en/downloads/115485/en#page=89) ; [FCL.060(b)(1)](https://www.easa.europa.eu/en/downloads/115485/en#page=109) ; [FCL.140.A(a)](https://www.easa.europa.eu/en/downloads/115485/en#page=141)
+
+**Explication conservée / Retained explanation :** Ratings, fitness and conditions for exercising privileges must also be met.
+
+**Explication conservée / Retained explanation :** Privileges depend on several conditions, including the relevant ratings. Physically possessing a licence does not replace their validity.
+
 ## Checking the aircraft and documents
 
 The aircraft''s identity, airworthiness status, insurance and onboard documents must be consistent with the planned operation. The manual and supplements must match the actual equipment. Find carriage requirements and any exceptions in applicable texts, including Part-NCO, rather than using a foreign mnemonic checklist.
+
+**Editions consulted:** EASA Aircrew, November 2025; EASA Air Operations, revision 24 dated March 2026. These identify the texts read. The applicable EUR-Lex consolidation is not confirmed in this review; no national procedure or current entry-into-force date is added.
+
+**Part-NCO documents:** NCO.GEN.135(a) allows originals or copies unless otherwise specified: registration and airworthiness certificates are required as originals. The list includes the flight manual or equivalent, noise certificate and specific approvals where applicable, radio licence where applicable, third-party liability insurance, journey log or equivalent, filed flight-plan details where applicable, current suitable charts, interception procedures and signals, MEL/CDL where applicable and other relevant documents or those required by the States concerned. This list does not name the type certificate; its final item (a)(13) also requires checking other relevant documents or those required by the States concerned.
+
+**Read the exception precisely:** where departure and arrival are planned at the same aerodrome/site, or the flight remains within a distance/area determined by the competent authority, items (a)(2) to (a)(8) may remain at the aerodrome/site: registration, CofA, noise, specific approvals, radio licence, insurance and journey log. The manual and charts are outside this relief. Calling a flight “short” does not establish the exception; carrying documents never removes their validity requirements. Carriage does not automatically mean cockpit display.
+**Applicable manual, same check as 003.** NCO.GEN.105(a)(4)(i) and (vi) addresses the pilot-in-command’s checks: aircraft airworthiness and compliance with flight-manual limitations. A recent edition for another configuration does not replace the applicable manual and supplements. Identity is also checked under NCO.GEN.105(a)(4)(ii). Possession of an original CofA alone does not establish today’s airworthiness status. No CofA issue or duration regime is redefined here.
+
+**Presentation to the authority.** NCO.GEN.135(c) requires making documents required on board available within a reasonable time after the authority’s request. The passage read supplies no number; no substitute numerical deadline is offered.
+
+**Fictional worked example:** the aircraft has equipment K. The manual dated 2 June 2026 concerns a basic configuration without K; the case states that supplement K applies, but it is absent. The manual’s date does not fill that gap. This is a configuration check, not an overall fitness-to-fly decision.
+
+References: [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657) ; [NCO.GEN.135(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657) ; [NCO.GEN.105(a)(4)(vi)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13573#ERULES-1963177438-13573)
+
+**Explication conservée / Retained explanation :** Variants and supplements can change limitations and procedures.
+
+**Explication conservée / Retained explanation :** The manual and supplements must match the real installation. A modification may introduce specific documented limitations or procedures.
 
 ## A checking example
 
 A pilot holds a licence, but the rating is no longer valid for the intended aircraft. Having the licence in a wallet does not resolve this. Similarly, a new radio or aircraft modification may require updated documentation. Prepare a dated checklist with the training organisation and official documentation.
 
+**Editions consulted:** EASA Aircrew, November 2025; EASA Air Operations, revision 24 dated March 2026. These identify the texts read. The applicable EUR-Lex consolidation is not confirmed in this review; no national procedure or current entry-into-force date is added.
+
+**Decide from available evidence:** for each document identify aircraft, version, expiry and scope. A missing document calls for verification; an expired document establishes only that this document no longer covers the flight date. Seek current evidence without inventing an extension or claiming that no newer document exists merely because it is absent from this extract.
+
+**Limit the conclusion.** In a partial file, identify evidence to seek or a condition still to establish. Do not replace a certificate with a renewal request, validity with a recent date, or applicability with a common model name. Date comparison grants no tolerance or extension. Insurance contract dates in exercises are the dates supplied, not a general European coverage duration.
+
+**Teaching review method:** record each reference, document, reading date and result: established, gap to resolve or unconfirmed. Checking before flight is preparation advice, not a new legal deadline. Q14’s dated checklist with the training organisation remains teaching advice not confirmed as a regulatory obligation.
+
+**Common syllabus.** AMC1 FCL.210; FCL.215 presents the PPL syllabus; AMC1 FCL.115; FCL.120(b) refers to PPL syllabi for LAPL theory. These AMC are acceptable means of compliance, not rules. That reference transfers neither privileges nor validity periods. No GM is added as a rule.
+
+References: [AMC1 FCL.115; FCL.120(b)](https://www.easa.europa.eu/en/downloads/115485/en#page=133) ; [AMC1 FCL.210; FCL.215](https://www.easa.europa.eu/en/downloads/115485/en#page=170)
+
+**Explication conservée / Retained explanation :** A missing validity condition can prevent the planned flight.
+
 ## References
 
-- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air)
-- [Reference 2](https://www.easa.europa.eu/en/downloads/115485/en)
-- [Reference 3](https://www.sia.aviation-civile.gouv.fr/)
+- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)
+- [Reference 2](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13573#ERULES-1963177438-13573)
+- [Reference 3](https://www.easa.europa.eu/en/downloads/115485/en#page=88)
+- [Reference 4](https://www.easa.europa.eu/en/downloads/115485/en#page=88)
+- [Reference 5](https://www.easa.europa.eu/en/downloads/115485/en#page=89)
+- [Reference 6](https://www.easa.europa.eu/en/downloads/115485/en#page=109)
+- [Reference 7](https://www.easa.europa.eu/en/downloads/115485/en#page=109)
+- [Reference 8](https://www.easa.europa.eu/en/downloads/115485/en#page=109)
+- [Reference 9](https://www.easa.europa.eu/en/downloads/115485/en#page=141)
+- [Reference 10](https://www.easa.europa.eu/en/downloads/115485/en#page=133)
+- [Reference 11](https://www.easa.europa.eu/en/downloads/115485/en#page=170)
 
-**PPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 1, 10, 1, 10, '["documents", "licenses", "logbook", "certificates"]', '["À la fin de cette leçon, savoir expliquer et appliquer : vérifier les privilèges du pilote; vérifier l''appareil et les documents; exemple de contrôle."]')
+**PPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 1, 10, 1, 25, '["documents", "licenses", "logbook", "certificates"]', '["À partir d’un dossier de vol daté, rapprocher identité, configuration, validité, privilèges et forme des pièces ; identifier la preuve manquante et limiter la conclusion à ce que le dossier établit."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0eae0819-0000-4000-8000-00000eae0819', '621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Vérifier les privilèges du pilote', 1, 1, 'Une licence seule autorise-t-elle tous les vols ?', 'Does a licence alone authorise every flight?', '["Oui de jour", "Non", "Oui", "Oui sur avion léger"]', '["Yes, by day", "No", "Yes", "Yes, in light aircraft"]', 'Non', 'Qualifications, aptitude et conditions d''exercice doivent aussi être satisfaites.
+('0eae0819-0000-4000-8000-00000eae0819', '621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Vérifier les privilèges du pilote', 1, 1, 'Dossier fictif PPL(A), vol du 19 novembre 2026. Licence et médical sont donnés valides ; la pièce de qualification SEP applicable indique « valable jusqu’au 18 novembre 2026 inclus ». Aucune pièce nouvelle ni prolongation n’est fournie. Selon FCL.040, que peut-on établir ?', 'Fictional PPL(A) case, flight on 19 November 2026. Licence and medical are stated valid; the applicable SEP rating document states “valid until 18 November 2026 inclusive”. No newer evidence or extension is provided. Under FCL.040, what is established?', '["La pièce fournie ne couvre pas la date du vol ; la qualification applicable reste à établir.", "La validité du médical prolonge la qualification jusqu’à sa propre échéance.", "La licence présente dans le dossier suffit malgré la date de qualification.", "La pièce ancienne prouve qu’aucune qualification actuelle ne peut exister."]', '["The supplied evidence does not cover the flight date; the applicable rating remains to be established.", "Medical validity extends the rating to its own expiry.", "Possession of the licence suffices despite the rating date.", "The old document proves that no current rating can exist."]', 'La pièce fournie ne couvre pas la date du vol ; la qualification applicable reste à établir.', 'Le 19 est après le 18 inclus. FCL.040 exige la validité de la qualification si applicable et du médical adapté ; une condition ne prolonge pas l’autre. Chercher la pièce actuelle sans affirmer qu’elle n’existe pas. Ce dossier PPL n’établit aucune échéance de licence LAPL.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'Ratings, fitness and conditions for exercising privileges must also be met.
+![Dossier fictif sans réponse / Fictional case without answer](/illustrations/ppl-airlaw-010-exercise.svg)
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["documents", "licenses", "logbook", "certificates", "exam-mcq", "exam-subject:airlaw"]')
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'The 19th is after the 18th inclusive. FCL.040 requires validity of the rating if applicable and of the appropriate medical; one condition does not extend the other. Seek current evidence without claiming none exists. This PPL case establishes no LAPL licence expiry.
+
+![Dossier fictif sans réponse / Fictional case without answer](/illustrations/en/ppl-airlaw-010-exercise.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["documents", "licenses", "logbook", "certificates", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0eae0bdb-0000-4000-8000-00000eae0bdb', '621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Vérifier l''appareil et les documents', 1, 1, 'À quoi doit correspondre le manuel de vol ?', 'What must the flight manual match?', '["À l''avion et à sa configuration réelle", "À n''importe quel avion PPL", "Au seul aérodrome", "À la langue de la radio"]', '["The aircraft and its actual configuration", "Any PPL aircraft", "Only the aerodrome", "The language used on the radio"]', 'À l''avion et à sa configuration réelle', 'Les variantes et suppléments peuvent modifier les limitations et procédures.
+('0eae0bdb-0000-4000-8000-00000eae0bdb', '621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Vérifier l''appareil et les documents', 1, 1, 'Dossier fictif Part-NCO, trajet de A vers B le 22 novembre 2026, hors exceptions de NCO.GEN.135(b). Une photocopie papier d’immatriculation datée récemment est disponible ; le CdN original est à bord. Aucun original d’immatriculation n’est fourni. Quelle pièce faut-il rechercher ?', 'Fictional Part-NCO case, A-to-B flight on 22 November 2026, outside NCO.GEN.135(b) exceptions. A recently dated paper registration photocopy is available; the original CofA is on board. No original registration certificate is supplied. Which evidence is needed?', '["Le CdN original, puisqu’il prouve aussi l’immatriculation.", "L’original du certificat d’immatriculation exigé par NCO.GEN.135(a)(2).", "Un certificat de type, substituable à l’original pour un trajet court.", "La copie récente suffit si les deux certificats concernent le même avion."]', '["The original CofA, because it also proves registration.", "The original registration certificate required by NCO.GEN.135(a)(2).", "A type certificate, substituting for the original on a short flight.", "The recent copy suffices if both certificates concern the same aircraft."]', 'L’original du certificat d’immatriculation exigé par NCO.GEN.135(a)(2).', 'NCO.GEN.135(a)(2) précise l’original. Affichage et originalité sont distincts ; le type ne remplace pas l’identité au registre ; « court » ne constitue pas ici l’exception exclue par l’énoncé. Le CdN original ne couvre qu’une autre ligne. La date récente ne change pas la forme exigée.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'Variants and supplements can change limitations and procedures.
+![Dossier fictif sans réponse / Fictional case without answer](/illustrations/ppl-airlaw-010-exercise.svg)
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["documents", "licenses", "logbook", "certificates", "exam-mcq", "exam-subject:airlaw"]')
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'NCO.GEN.135(a)(2) specifies the original. Display and originality differ; the type certificate does not replace registry identity; “short” does not establish the exception excluded by the question. The original CofA satisfies another item. A recent date does not change the required form.
+
+![Dossier fictif sans réponse / Fictional case without answer](/illustrations/en/ppl-airlaw-010-exercise.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["documents", "licenses", "logbook", "certificates", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0eae0f9d-0000-4000-8000-00000eae0f9d', '621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Exemple de contrôle', 1, 1, 'Quand vérifier les échéances du pilote ?', 'When should the pilot''s validity dates be checked?', '["Après le premier passager", "Uniquement à l''examen", "Après l''atterrissage", "Avant le vol"]', '["After the first passenger boards", "Only at the examination", "After landing", "Before flight"]', 'Avant le vol', 'Une condition de validité manquante peut empêcher le vol prévu.
+('0eae0f9d-0000-4000-8000-00000eae0f9d', '621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Exemple de contrôle', 1, 1, 'Dossier fictif Part-NCO, départ et arrivée prévus à A le 28 novembre 2026, relevant de NCO.GEN.135(b)(1), sans exigence additionnelle. Toutes les pièces sont données valides et applicables. Quel couple peut rester à A au titre de cet allègement ?', 'Fictional Part-NCO case, departure and arrival planned at A on 28 November 2026, under NCO.GEN.135(b)(1), with no additional requirement. All documents are stated valid and applicable. Which pair may remain at A under this relief?', '["Manuel de vol et attestation d’assurance.", "Cartes et carnet de route.", "Attestation d’assurance et carnet de route.", "Informations d’interception et attestation d’assurance."]', '["Flight manual and insurance certificate.", "Charts and journey log.", "Insurance certificate and journey log.", "Interception information and insurance certificate."]', 'Attestation d’assurance et carnet de route.', 'L’allègement vise (a)(2) à (a)(8), donc assurance (7) et carnet de route (8). Manuel (1), cartes (10) et interception (11) n’y figurent pas : chaque autre couple contient un document hors de l’allègement. Leur validité reste nécessaire même s’ils restent au sol, comme expliqué en 003.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'A missing validity condition can prevent the planned flight.
+![Dossier fictif sans réponse / Fictional case without answer](/illustrations/ppl-airlaw-010-exercise.svg)
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["documents", "licenses", "logbook", "certificates", "exam-mcq", "exam-subject:airlaw"]')
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'Relief covers (a)(2) through (a)(8), including insurance (7) and journey log (8). Manual (1), charts (10) and interception (11) are outside it: each other pair contains an excluded document. Their validity remains necessary even on the ground, as explained in 003.
+
+![Dossier fictif sans réponse / Fictional case without answer](/illustrations/en/ppl-airlaw-010-exercise.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["documents", "licenses", "logbook", "certificates", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0eae081c-0000-4000-8000-00000eae081c', '621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Vérifier les privilèges du pilote', 2, 2, 'Une licence est présente, mais la qualification nécessaire à l''avion n''est plus valide. Quelle conclusion retenir ?', 'A licence is present, but the rating required for the aircraft is no longer valid. What follows?', '["L''accord d''un passager remplace la qualification", "La présence du manuel de vol rend la qualification inutile", "Il faut résoudre la situation avant d''exercer les privilèges concernés", "La licence seule suffit si le vol est court"]', '["A passenger''s agreement replaces the rating", "The flight manual makes the rating unnecessary", "Resolve the situation before exercising the relevant privileges", "The licence alone is enough for a short flight"]', 'Il faut résoudre la situation avant d''exercer les privilèges concernés', 'Les privilèges dépendent de plusieurs conditions, dont les qualifications pertinentes. Posséder matériellement une licence ne remplace pas leur validité.
+('0eae081c-0000-4000-8000-00000eae081c', '621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Vérifier les privilèges du pilote', 2, 2, 'Dossier fictif : vol le 30 novembre 2026 en variante train rentrant. Deux manuels sont fournis : édition du 17 septembre 2026 pour la variante train fixe, édition du 9 avril 2026 et suppléments donnés applicables à la variante train rentrant. Quel rapprochement documentaire est pertinent, selon NCO.GEN.105(a)(4)(vi) ?', 'Fictional case: flight on 30 November 2026 in a retractable-gear variant. Two manuals are supplied: 17 September 2026 edition for the fixed-gear variant, and 9 April 2026 edition with supplements stated applicable to the retractable-gear variant. Which comparison is appropriate under NCO.GEN.105(a)(4)(vi)?', '["Retenir l’édition de septembre parce que sa date est la plus récente.", "Retenir les limitations du même modèle sans distinguer les variantes.", "La concordance de la licence pilote suffit à choisir le manuel.", "Rapprocher la configuration réelle avec le manuel et les suppléments donnés applicables."]', '["Choose September because it is the most recent date.", "Use the model’s limitations without distinguishing variants.", "The pilot licence match suffices to choose the manual.", "Match the actual configuration with the manual and supplements stated applicable."]', 'Rapprocher la configuration réelle avec le manuel et les suppléments donnés applicables.', 'Le manuel et ses suppléments doivent correspondre à l’installation réelle. Une modification peut entraîner des limitations ou procédures documentées spécifiques. La date récente d’un autre manuel ne prouve pas son applicabilité ; les limites AFM de la configuration concernée restent à respecter. Cette comparaison ne valide pas tout le vol.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'Privileges depend on several conditions, including the relevant ratings. Physically possessing a licence does not replace their validity.
+![Dossier fictif sans réponse / Fictional case without answer](/illustrations/ppl-airlaw-010-exercise.svg)
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["documents", "licenses", "logbook", "certificates", "exam-mcq", "exam-subject:airlaw"]')
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'The manual and supplements must match the actual installation. A modification can entail specific documented limitations or procedures. A newer date on another manual does not establish applicability; applicable AFM limitations remain to be respected. This comparison does not validate the whole flight.
+
+![Dossier fictif sans réponse / Fictional case without answer](/illustrations/en/ppl-airlaw-010-exercise.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["documents", "licenses", "logbook", "certificates", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0eae0bde-0000-4000-8000-00000eae0bde', '621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Vérifier l''appareil et les documents', 2, 2, 'Un équipement de l''avion vient d''être modifié. Quel contrôle documentaire est pertinent ?', 'An aircraft item has just been modified. Which documentary check is relevant?', '["Supposer que seule l''immatriculation compte", "Vérifier les suppléments et documents correspondant à la configuration réelle", "Utiliser n''importe quel manuel du même constructeur", "Conserver uniquement la fiche publicitaire du nouvel équipement"]', '["Assume only registration matters", "Check supplements and documents for the actual configuration", "Use any manual from the same manufacturer", "Keep only the equipment brochure"]', 'Vérifier les suppléments et documents correspondant à la configuration réelle', 'Le manuel et ses suppléments doivent correspondre à l''installation réelle. Une modification peut entraîner des limitations ou procédures documentées spécifiques.
+('0eae0bde-0000-4000-8000-00000eae0bde', '621491d1-0000-4000-8000-0000621491d1', 'PPL', 'airlaw', 'airlaw', 'Vérifier l''appareil et les documents', 2, 2, 'Dossier fictif Part-NCO : vol le 4 décembre 2026. L’attestation d’assurance RC concerne le bon avion mais sa couverture fournie finit le 3 décembre inclus ; un courriel du 2 décembre indique « renouvellement demandé ». Aucune autre preuve n’est au dossier. Que peut-on conclure ?', 'Fictional Part-NCO case: flight on 4 December 2026. The liability certificate concerns the correct aircraft but its stated coverage ends on 3 December inclusive; a 2 December email says “renewal requested”. No other evidence is supplied. What is established?', '["Une attestation couvrant effectivement le 4 reste à rechercher ; le dossier ne prouve pas l’absence de tout contrat.", "Le courriel de demande établit la couverture jusqu’à la réponse de l’assureur.", "La bonne identité de l’avion permet d’ignorer la date de couverture.", "L’ancienne attestation prouve qu’aucune assurance ne peut couvrir ce vol."]', '["Evidence actually covering the 4th is still needed; the file does not prove no contract exists.", "The renewal request establishes coverage until the insurer replies.", "Correct aircraft identity permits ignoring the coverage date.", "The old certificate proves no insurance can cover this flight."]', 'Une attestation couvrant effectivement le 4 reste à rechercher ; le dossier ne prouve pas l’absence de tout contrat.', 'La pièce couvre jusqu’au 3, pas le vol du 4. Demander n’est pas obtenir ; aucune tolérance n’est fournie. L’absence de nouvelle pièce dans ce dossier ne prouve pas l’absence de tout contrat. Chercher une attestation couvrant effectivement le vol. NCO.GEN.135(a)(7) demande l’attestation RC ; aucune durée européenne unique n’est inventée.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'The manual and supplements must match the real installation. A modification may introduce specific documented limitations or procedures.
+![Dossier fictif sans réponse / Fictional case without answer](/illustrations/ppl-airlaw-010-exercise.svg)
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["documents", "licenses", "logbook", "certificates", "exam-mcq", "exam-subject:airlaw"]')
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'The document covers through the 3rd, not the flight on the 4th. Requesting is not obtaining; no tolerance is supplied. Missing newer evidence in this file does not prove no contract exists. Seek a certificate actually covering the flight. NCO.GEN.135(a)(7) requires the liability certificate; no universal European duration is invented.
+
+![Dossier fictif sans réponse / Fictional case without answer](/illustrations/en/ppl-airlaw-010-exercise.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["documents", "licenses", "logbook", "certificates", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -2643,11 +2779,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Une licence ne suffit pas seule à autoriser n''importe quel vol. Vérifier qualification de classe ou de type, aptitude médicale, expérience récente et éventuelles qualifications supplémentaires. Les conditions peuvent dépendre du vol envisagé, notamment transport de passagers ou vol de nuit. Les échéances se gèrent avant le jour du départ.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'This statement is true.
+![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)
+
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'This statement is true.
 
 A licence alone does not authorise every flight. Check class or type ratings, medical fitness, recent experience and any additional qualifications. Conditions can depend on the intended flight, including carrying passengers or flying at night. Manage expiry dates before the day of departure.
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -2655,11 +2795,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Une licence ne suffit pas seule à autoriser n''importe quel vol. Vérifier qualification de classe ou de type, aptitude médicale, expérience récente et éventuelles qualifications supplémentaires. Les conditions peuvent dépendre du vol envisagé, notamment transport de passagers ou vol de nuit. Les échéances se gèrent avant le jour du départ.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'This statement is false.
+![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)
+
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'This statement is false.
 
 A licence alone does not authorise every flight. Check class or type ratings, medical fitness, recent experience and any additional qualifications. Conditions can depend on the intended flight, including carrying passengers or flying at night. Manage expiry dates before the day of departure.
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -2667,11 +2811,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Une licence ne suffit pas seule à autoriser n''importe quel vol. Vérifier qualification de classe ou de type, aptitude médicale, expérience récente et éventuelles qualifications supplémentaires. Les conditions peuvent dépendre du vol envisagé, notamment transport de passagers ou vol de nuit. Les échéances se gèrent avant le jour du départ.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'This statement is true.
+![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)
+
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'This statement is true.
 
 A licence alone does not authorise every flight. Check class or type ratings, medical fitness, recent experience and any additional qualifications. Conditions can depend on the intended flight, including carrying passengers or flying at night. Manage expiry dates before the day of departure.
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -2679,11 +2827,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 L''identité de l''avion, son statut de navigabilité, son assurance et ses documents de bord doivent être cohérents avec l''opération prévue. Le manuel et ses suppléments doivent correspondre à l''équipement réel. Les exigences d''emport et les éventuelles exceptions se recherchent dans les textes applicables, notamment Part-NCO, plutôt que dans une liste mnémotechnique étrangère.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'This statement is false.
+![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)
+
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'This statement is false.
 
 The aircraft''s identity, airworthiness status, insurance and onboard documents must be consistent with the planned operation. The manual and supplements must match the actual equipment. Find carriage requirements and any exceptions in applicable texts, including Part-NCO, rather than using a foreign mnemonic checklist.
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -2691,11 +2843,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 L''identité de l''avion, son statut de navigabilité, son assurance et ses documents de bord doivent être cohérents avec l''opération prévue. Le manuel et ses suppléments doivent correspondre à l''équipement réel. Les exigences d''emport et les éventuelles exceptions se recherchent dans les textes applicables, notamment Part-NCO, plutôt que dans une liste mnémotechnique étrangère.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'This statement is true.
+![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)
+
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'This statement is true.
 
 The aircraft''s identity, airworthiness status, insurance and onboard documents must be consistent with the planned operation. The manual and supplements must match the actual equipment. Find carriage requirements and any exceptions in applicable texts, including Part-NCO, rather than using a foreign mnemonic checklist.
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -2703,11 +2859,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 L''identité de l''avion, son statut de navigabilité, son assurance et ses documents de bord doivent être cohérents avec l''opération prévue. Le manuel et ses suppléments doivent correspondre à l''équipement réel. Les exigences d''emport et les éventuelles exceptions se recherchent dans les textes applicables, notamment Part-NCO, plutôt que dans une liste mnémotechnique étrangère.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'This statement is false.
+![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)
+
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'This statement is false.
 
 The aircraft''s identity, airworthiness status, insurance and onboard documents must be consistent with the planned operation. The manual and supplements must match the actual equipment. Find carriage requirements and any exceptions in applicable texts, including Part-NCO, rather than using a foreign mnemonic checklist.
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -2715,11 +2875,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Un pilote possède une licence, mais sa qualification n''est plus valide pour l''avion prévu. La présence d''une licence dans le portefeuille ne résout pas cette situation. De même, une nouvelle radio ou une modification de l''avion peut entraîner une mise à jour documentaire. Préparer une liste de vérification datée avec l''organisme de formation et la documentation officielle.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'This statement is true.
+![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)
+
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'This statement is true.
 
 A pilot holds a licence, but the rating is no longer valid for the intended aircraft. Having the licence in a wallet does not resolve this. Similarly, a new radio or aircraft modification may require updated documentation. Prepare a dated checklist with the training organisation and official documentation.
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -2727,11 +2891,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Un pilote possède une licence, mais sa qualification n''est plus valide pour l''avion prévu. La présence d''une licence dans le portefeuille ne résout pas cette situation. De même, une nouvelle radio ou une modification de l''avion peut entraîner une mise à jour documentaire. Préparer une liste de vérification datée avec l''organisme de formation et la documentation officielle.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'This statement is false.
+![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)
+
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'This statement is false.
 
 A pilot holds a licence, but the rating is no longer valid for the intended aircraft. Having the licence in a wallet does not resolve this. Similarly, a new radio or aircraft modification may require updated documentation. Prepare a dated checklist with the training organisation and official documentation.
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -2739,11 +2907,19 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Un pilote possède une licence, mais sa qualification n''est plus valide pour l''avion prévu. La présence d''une licence dans le portefeuille ne résout pas cette situation. De même, une nouvelle radio ou une modification de l''avion peut entraîner une mise à jour documentaire. Préparer une liste de vérification datée avec l''organisme de formation et la documentation officielle.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'This statement is true.
+![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)
+
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)
+
+Bonne pratique pédagogique : préparer cette checklist avec l’organisme de formation est un conseil, non confirmé comme obligation réglementaire.', 'This statement is true.
 
 A pilot holds a licence, but the rating is no longer valid for the intended aircraft. Having the licence in a wallet does not resolve this. Similarly, a new radio or aircraft modification may require updated documentation. Prepare a dated checklist with the training organisation and official documentation.
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)
+
+Teaching good practice: preparing this checklist with the training organisation is advice, not confirmed as a regulatory obligation.', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
@@ -2751,11 +2927,15 @@ INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, diffic
 
 Un pilote possède une licence, mais sa qualification n''est plus valide pour l''avion prévu. La présence d''une licence dans le portefeuille ne résout pas cette situation. De même, une nouvelle radio ou une modification de l''avion peut entraîner une mise à jour documentaire. Préparer une liste de vérification datée avec l''organisme de formation et la documentation officielle.
 
-![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)', 'This statement is false.
+![Vérifier les privilèges du pilote, les documents de l’avion et les informations nécessaires pour le vol prévu.](/illustrations/ppl-airlaw-010.svg)
+
+Éditions lues : Aircrew novembre 2025 ; Air Operations mars 2026. Les conditions PPL/LAPL restent distinctes. Contrôle des dates, checklist et conclusions de dossier : méthodes pédagogiques, pas délais légaux supplémentaires. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', 'This statement is false.
 
 A pilot holds a licence, but the rating is no longer valid for the intended aircraft. Having the licence in a wallet does not resolve this. Similarly, a new radio or aircraft modification may require updated documentation. Prepare a dated checklist with the training organisation and official documentation.
 
-![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)', '["PPL", "quiz-15-extension", "true-false"]')
+![Diagram: Onboard Documents and Licenses](/illustrations/en/ppl-airlaw-010.svg)
+
+Editions read: Aircrew November 2025; Air Operations March 2026. PPL/LAPL conditions remain distinct. Date checks, checklists and case conclusions are teaching methods, not additional legal deadlines. [FCL.040](https://www.easa.europa.eu/en/downloads/115485/en#page=88) ; [NCO.GEN.135(a)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13657#ERULES-1963177438-13657)', '["PPL", "quiz-15-extension", "true-false"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
