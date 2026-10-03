@@ -73,7 +73,7 @@ class LicenceContent(unittest.TestCase):
         self.assertEqual(answer('CPL_033_001',10),f'{180/100*40:.0f} L')
         self.assertEqual(answer('ATPL_022_001',1),f'{253.5+6:.1f} / {253.5+6-7.5:.1f} / {(253.5+6-7.5)/math.sqrt(.49):.1f} kt'.replace('.',','))
         self.assertEqual(answer('ATPL_061_001',3),f'{60*3.5*.6157:.1f} NM'.replace('.',','))
-        self.assertEqual(answer('IR_062_002',8),f'{120/60*318:.0f} ft/min')
+        self.assertEqual(answer('IR_062_002',8),f'{132/60*340:.0f} ft/min')
         self.assertEqual(answer('IR_022_001',1),f'+{10*27} ft')
         self.assertEqual(answer('ATPL_021_002',1),f'+{81-37} kPa, vers l’extérieur')
         self.assertEqual(answer('ATPL_021_002',8),'A/B/C passent ; D échoue sur la pression cabine')
@@ -104,7 +104,7 @@ class LicenceContent(unittest.TestCase):
         self.assertEqual(answer('ATPL_033_001',8),f'{1485/(297/198+330/264):.0f} NM')
         self.assertAlmostEqual(etp/180,(600-etp)/120)
         self.assertAlmostEqual(psr/120+psr/180,4)
-        self.assertEqual(answer('IR_062_001',1),f'{math.hypot(3,4):.0f} NM')
+        self.assertEqual(answer('IR_062_001',1),f'{math.sqrt(2.6**2-((6876-800)/6076)**2):.1f} NM'.replace('.',','))
         self.assertEqual(answer('IR_062_001',9),f'{math.sqrt(5**2-3**2):.0f} NM')
 
     def test_ppl_ids_and_scope_remain_separate(self):
