@@ -3253,7 +3253,7 @@ Edition consulted: EASA SERA August 2025. [SERA.5005(c), périmètre distinct](h
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
-('621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Priorités et prévention des collisions', 'Right of way and collision avoidance', '**Objectif :** Expliquer et appliquer : face-à-face et convergence, exceptions et dépassement, approche et atterrissage, roulage, piste et barre d’arrêt.
+('621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Priorités et prévention des collisions', 'Right of way and collision avoidance', '**Objectif :** Sur un dossier de rencontre ou de roulage, identifier la géométrie et les exceptions, citer le paragraphe SERA applicable et expliquer l’obligation sans déduire une trajectoire non fournie.
 
 ## Face-à-face et convergence
 
@@ -3261,23 +3261,42 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 
 Objectif : reconnaître la géométrie de rencontre avant de choisir une action. En rapprochement de face avec risque de collision, chacun vire à sa droite. En convergence à peu près au même niveau entre deux avions motorisés ordinaires, celui qui voit l’autre à sa droite cède le passage. L’avion prioritaire maintient normalement cap et vitesse, mais la responsabilité d’éviter une collision demeure pour les deux pilotes. Celui qui cède évite de passer devant, au-dessus ou au-dessous, sauf en restant largement à l’écart et en tenant compte du sillage. Exemple : vous volez vers le nord, un avion vient de l’est vers votre trajectoire : il est à votre droite, vous cédez.
 
+**Méthode pédagogique.** Séparer face à face, convergence et dépassement, puis vérifier catégorie, remorquage visible, manœuvrabilité dégradée connue et situation d’atterrissage. La règle indique qui cède ; le dossier ne fournit pas nécessairement un cap d’évitement ni une distance sûre. Lire SERA.3210(a) avec SERA.3201 et .3205 : une priorité ne dispense pas d’éviter la collision.
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
+
 ## Exceptions et dépassement
 
 En convergence, un avion motorisé cède aux dirigeables, planeurs et ballons ; un dirigeable cède aux planeurs et ballons ; un planeur cède aux ballons. Un aéronef motorisé cède aussi à un aéronef vu remorquant un autre aéronef ou un objet. Céder également à un aéronef dont on sait la manœuvrabilité dégradée. Le dépassement est une autre situation : l’aéronef rattrapé est prioritaire. Un avion qui le dépasse modifie son cap à droite et reste responsable de l’écartement jusqu’à être entièrement passé et dégagé, même si les positions relatives évoluent. Un planeur dépassant un autre planeur peut passer à droite ou à gauche : ne pas généraliser cette exception aux avions.
+
+**Reconnaître le dépassement avant de l’évaluer.** SERA.3210(c)(3) décrit l’approche arrière sur une ligne faisant un angle inférieur à 70 degrés avec le plan de symétrie de l’aéronef rattrapé. Ne pas appliquer la convergence uniquement parce que l’on voit maintenant l’autre sur le côté. L’exception du planeur dépassant un planeur est au (c)(3)(i).
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
 
 ## Approche et atterrissage
 
 Les aéronefs en vol ou au sol cèdent à ceux qui atterrissent ou sont en finale. Entre deux aéronefs plus lourds que l’air en approche, le plus haut cède au plus bas ; ce dernier ne peut pas utiliser cette règle pour couper devant un aéronef en finale ou le dépasser. Les avions motorisés cèdent aux planeurs. Un aéronef connu en atterrissage forcé reçoit la priorité. Ces règles ne dispensent jamais de surveiller ni de respecter les instructions applicables : une priorité ne justifie pas une trajectoire dangereuse.
 
+**En approche.** Identifier la finale et la situation connue d’atterrissage forcé avant de déduire une priorité du seul niveau relatif. Le texte ne donne pas ici une distance chiffrée de sécurité à ajouter ; toute marge employée dans un entraînement est une convention pédagogique, pas un minimum légal de cette leçon.
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
+
 ## Roulage, piste et barre d’arrêt
 
 Au roulage, céder aux aéronefs au décollage ou sur le point de décoller. En convergence au sol, céder à celui qui vient de droite. Face à face, s’arrêter ou, si possible, tourner à droite en restant largement à l’écart. Sur un aérodrome contrôlé, s’arrêter aux points d’attente de piste sauf clairance explicite d’entrée ou de traversée. Une barre d’arrêt allumée impose l’arrêt : une clairance radio seule ne suffit pas à la franchir. Il faut son extinction et la clairance requise. En cas de contradiction, rester arrêté et demander une clarification ; les procédures de panne sont gérées par l’organisme compétent.
 
+**Barres d’arrêt et portée du GM.** Les obligations sont SERA.3210(d)(2) et (d)(3). GM1 SERA.3210(d)(3), décision 2020/007/R, donne des indications sur des mesures de contingence, pas une règle autorisant le pilote à improviser un franchissement. Les AMC proposent des moyens acceptables de conformité ; les GM sont des indications, pas des règles supplémentaires. Demander une clarification en Q14 est une bonne pratique pédagogique non confirmée comme obligation autonome.
+
+Édition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.
+
 ## Références
 
-- [Référence du chapitre](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9807)
+- [SERA.3210(d)(3) — EASA SERA août 2025 ; Regulation (EU) 2020/469](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+- [SERA.3201 — EASA SERA août 2025 ; Regulation (EU) No 923/2012](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846)
+- [SERA.3205 — EASA SERA août 2025 ; Regulation (EU) No 923/2012](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9850#ERULES-1963177438-9850)
+- [GM1 SERA.3210(d)(3) — EASA SERA août 2025 ; ED Decision 2020/007/R](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-17896#ERULES-1963177438-17896)
 
-**Support de révision PPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** Explain and apply: head-on and converging traffic, exceptions and overtaking, approach and landing, taxiing, runway and stop bar.
+**Support de révision PPL(A).** À faire valider par votre instructeur. Pour un vol réel, utiliser le manuel de l’avion et les publications en vigueur. Les exemples chiffrés sont pédagogiques.', '**Objective:** For an encounter or taxi case, identify geometry and exceptions, cite the applicable SERA paragraph and explain the obligation without inferring an unspecified trajectory.
 
 ## Head-on and converging traffic
 
@@ -3285,143 +3304,282 @@ Au roulage, céder aux aéronefs au décollage ou sur le point de décoller. En 
 
 Objective: identify encounter geometry before selecting an action. In a head-on encounter with collision risk, both aircraft turn to their own right. When two ordinary powered aeroplanes converge at approximately the same level, the pilot with the other aircraft on the right gives way. The aircraft with priority normally maintains heading and speed, but both pilots remain responsible for avoiding collision. The yielding aircraft avoids passing ahead, above or below unless well clear and accounting for wake turbulence. Example: you fly north and an aircraft approaches your track from the east: it is on your right, so you give way.
 
+**Teaching method.** Separate head-on, convergence and overtaking, then check category, visible towing, known impaired manoeuvrability and landing situation. The rule says who gives way; the case does not necessarily provide an avoidance heading or safe distance. Read SERA.3210(a) with SERA.3201 and .3205: right of way does not remove collision-avoidance responsibility.
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
+
 ## Exceptions and overtaking
 
 When converging, a powered aeroplane gives way to airships, sailplanes and balloons; an airship gives way to sailplanes and balloons; a sailplane gives way to balloons. A powered aircraft also gives way to an aircraft seen towing another aircraft or object. Give way to an aircraft known to have impaired manoeuvrability. Overtaking is a different encounter: the overtaken aircraft has priority. An overtaking aeroplane alters heading to the right and remains responsible for keeping clear until entirely past and clear, even if relative positions change. A sailplane overtaking another sailplane may pass on either side; this exception does not apply to aeroplanes.
+
+**Identify overtaking before assessing it.** SERA.3210(c)(3) describes approach from the rear on a line forming less than 70 degrees with the overtaken aircraft’s plane of symmetry. Do not apply convergence solely because the other aircraft is now to the side. The sailplane-overtaking-sailplane exception is at (c)(3)(i).
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
 
 ## Approach and landing
 
 Aircraft in flight or on the surface give way to aircraft landing or on final approach. Between two heavier-than-air aircraft approaching to land, the higher gives way to the lower; the lower aircraft must not use this rule to cut ahead of or overtake an aircraft on final. Powered aeroplanes give way to sailplanes. Give priority to an aircraft known to be making a forced landing. These rules never remove the need for lookout or compliance with applicable instructions: priority does not justify a hazardous flight path.
 
+**On approach.** Identify final approach and a known forced-landing situation before inferring priority from relative level alone. The text gives no numerical safety distance to add here; any margin used in training is a teaching convention, not a legal minimum taught in this lesson.
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
+
 ## Taxiing, runway and stop bar
 
 When taxiing, give way to aircraft taking off or about to take off. For converging surface traffic, give way to the aircraft on your right. Head-on, stop or, where practicable, turn right while keeping well clear. At a controlled aerodrome, stop at runway holding positions unless explicitly cleared to enter or cross. A lighted stop bar requires a stop: a radio clearance alone does not authorise crossing it. It must be extinguished and the required clearance obtained. If indications conflict, remain stopped and request clarification; equipment failure contingencies are managed by the responsible unit.
 
+**Stop bars and GM status.** The obligations are SERA.3210(d)(2) and (d)(3). GM1 SERA.3210(d)(3), Decision 2020/007/R, gives guidance on contingency measures, not a rule allowing a pilot to improvise a crossing. AMC provide acceptable means of compliance; GM are guidance, not additional rules. Requesting clarification in Q14 is teaching good practice, not confirmed as a separate obligation.
+
+Edition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.
+
 ## References
 
-- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9807)
+- [Reference 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+- [Reference 2](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846)
+- [Reference 3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9850#ERULES-1963177438-9850)
+- [Reference 4](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-17896#ERULES-1963177438-17896)
 
-**PPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 12, 1, 25, '["PPL", "air_law"]', '["Expliquer et appliquer : face-à-face et convergence, exceptions et dépassement, approche et atterrissage, roulage, piste et barre d’arrêt."]')
+**PPL(A) revision material.** To be reviewed by your instructor. For an actual flight, use the aircraft manual and current publications. Numerical examples are for training.', 2, 12, 1, 25, '["PPL", "air_law"]', '["Sur un dossier de rencontre ou de roulage, identifier la géométrie et les exceptions, citer le paragraphe SERA applicable et expliquer l’obligation sans déduire une trajectoire non fournie."]')
 ON CONFLICT (id) DO UPDATE SET license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, title_fr = EXCLUDED.title_fr, title_en = EXCLUDED.title_en, content_fr = EXCLUDED.content_fr, content_en = EXCLUDED.content_en, difficulty = EXCLUDED.difficulty, order_index = EXCLUDED.order_index, level = EXCLUDED.level, duration_minutes = EXCLUDED.duration_minutes, tags = EXCLUDED.tags, learning_objectives = EXCLUDED.learning_objectives;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0585f3d9-0000-4000-8000-00000585f3d9', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Face-à-face et convergence', 2, 2, 'Deux avions se rapprochent de face avec risque de collision. Quelle action est prévue ?', 'Two aeroplanes approach head-on with collision risk. What action is prescribed?', '["Chacun vire à sa droite", "Chacun vire à sa gauche", "Seul le plus rapide vire", "Chacun monte"]', '["Both turn to their own right", "Both turn to their own left", "Only the faster turns", "Both climb"]', 'Chacun vire à sa droite', 'SERA.3210(c)(1) prescrit une modification de cap à droite pour chacun.
+('0585f3d9-0000-4000-8000-00000585f3d9', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Face-à-face et convergence', 2, 2, 'Deux avions se rapprochent de face avec risque de collision. Quelle action est prévue ?', 'Two aeroplanes approach head-on with collision risk. What action is prescribed?', '["Chacun vire à sa droite", "Chacun vire à sa gauche", "Seul celui qui voit l’autre à droite vire", "Seul le plus rapide vire"]', '["Each turns right", "Each turns left", "Only the one seeing the other on its right turns", "Only the faster aircraft turns"]', 'Chacun vire à sa droite', 'SERA.3210(c)(1) prescrit une modification de cap à droite pour chacun.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'SERA.3210(c)(1) prescribes a heading change to the right for both.
+Le danger de collision en rencontre de face est écrit dans l’énoncé : chacun modifie son cap à droite. La règle de convergence ou une initiative du seul avion rapide ne s’y substitue pas.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'SERA.3210(c)(1) prescribes a heading change to the right for both.
+
+The head-on collision danger is stated: each changes heading to the right. The convergence rule or action by the faster aircraft alone does not replace it.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0585f3da-0000-4000-8000-00000585f3da', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Face-à-face et convergence', 2, 2, 'Vous volez vers le nord. Un avion motorisé ordinaire converge depuis l’est au même niveau, sans autre exception. Qui cède ?', 'You fly north. An ordinary powered aeroplane converges from the east at the same level, with no other exception. Who gives way?', '["L’autre, car vous êtes à sa gauche", "Celui dont le cap est le plus petit", "Celui qui vole vers l’ouest", "Vous, car il est à votre droite"]', '["The other, because you are on its left", "The aircraft with the smaller heading", "The aircraft flying west", "You, because it is on your right"]', 'Vous, car il est à votre droite', 'Identifier droite et gauche depuis le cockpit : le trafic venant de l’est est à droite du pilote orienté au nord.
+('0585f3da-0000-4000-8000-00000585f3da', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Face-à-face et convergence', 2, 2, 'Dossier SERA : votre avion vole vers l’est. Un avion motorisé ordinaire vient du sud vers votre trajectoire, approximativement au même niveau. Pas de remorquage, de manœuvrabilité dégradée ni de situation d’atterrissage. Qui cède ?', 'SERA case: your aeroplane flies east. An ordinary powered aeroplane comes from the south toward your path, at approximately the same level. No towing, impaired manoeuvrability or landing situation. Who gives way?', '["L’autre, car vous êtes à sa gauche", "Celui dont le cap est le plus petit", "Le plus rapide", "Vous, car il est à votre droite"]', '["The other, because you are on its left", "The one with the lower numerical heading", "The faster aircraft", "You, because it is on your right"]', 'Vous, car il est à votre droite', 'Identifier droite et gauche depuis votre cockpit.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'Identify sides from the cockpit: traffic from the east is on the right of a northbound pilot.
+Orienté vers l’est, le sud est à votre droite. L’autre vient du sud : vous cédez. Ni l’ordre des caps ni la vitesse ne détermine cette priorité.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'Identify right and left from your cockpit.
+
+Facing east, south is to your right. The other aircraft comes from the south: you give way. Heading order and speed do not determine this priority.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0585f3db-0000-4000-8000-00000585f3db', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Face-à-face et convergence', 2, 2, 'Vous êtes prioritaire mais la collision devient imminente. Que faire ?', 'You have right of way but collision becomes imminent. What should you do?', '["Attendre obligatoirement une clairance", "Fermer la radio pour se concentrer", "Agir pour éviter la collision", "Maintenir la trajectoire quoi qu’il arrive"]', '["Always wait for a clearance", "Switch off the radio to concentrate", "Act to avoid collision", "Maintain the flight path regardless"]', 'Agir pour éviter la collision', 'SERA.3201 maintient la responsabilité d’éviter une collision même lorsqu’on est prioritaire.
+('0585f3db-0000-4000-8000-00000585f3db', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Face-à-face et convergence', 2, 2, 'Vous êtes prioritaire mais la collision devient imminente. Que faire ?', 'You have right of way but collision becomes imminent. What should you do?', '["Maintenir la priorité malgré le danger", "Attendre un accord radio avant toute action", "Agir pour éviter la collision", "Monter selon une règle de priorité verticale"]', '["Maintain priority despite the danger", "Wait for radio agreement before any action", "Act to avoid collision", "Climb under a vertical priority rule"]', 'Agir pour éviter la collision', 'SERA.3201 maintient la responsabilité d’éviter une collision même lorsqu’on est prioritaire.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'SERA.3201 retains collision avoidance responsibility even with right of way.
+La priorité n’efface pas la responsabilité anticollision. Le dossier ne permet pas de prescrire une montée, une descente ou un angle de virage : identifier l’action nécessaire selon la situation réelle.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3201](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'SERA.3201 retains collision avoidance responsibility even with right of way.
+
+Right of way does not remove collision-avoidance responsibility. The case cannot prescribe a climb, descent or turn angle: identify the necessary action for the actual situation.
+
+Edition consulted: EASA SERA August 2025. [SERA.3201](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9846#ERULES-1963177438-9846)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0585f3dc-0000-4000-8000-00000585f3dc', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Face-à-face et convergence', 2, 2, 'En convergence, vous devez céder. Passer juste devant l’autre avion est-il approprié ?', 'You must give way in a converging encounter. Is passing just ahead appropriate?', '["Oui, si vos vitesses sont égales", "Non, il faut rester largement à l’écart", "Oui, si votre avion est prioritaire au roulage", "Oui, si vous annoncez votre intention"]', '["Yes, if speeds are equal", "No, remain well clear", "Yes, if your aircraft has taxi priority", "Yes, if you announce your intention"]', 'Non, il faut rester largement à l’écart', 'Céder exige un écart suffisant, en tenant compte du sillage ; une annonce ne remplace pas cette obligation.
+('0585f3dc-0000-4000-8000-00000585f3dc', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Face-à-face et convergence', 2, 2, 'En convergence, vous devez céder. Passer juste devant l’autre avion est-il approprié ?', 'You must give way in a converging encounter. Is passing just ahead appropriate?', '["Oui, après une annonce radio", "Non, il faut rester largement à l’écart", "Oui, si vous êtes prioritaire au roulage", "Oui, en passant juste au-dessus plutôt que devant"]', '["Yes, after a radio announcement", "No, remain well clear", "Yes, if you have right of way when taxiing", "Yes, by passing just above instead of ahead"]', 'Non, il faut rester largement à l’écart', 'Céder exige un écart suffisant, en tenant compte du sillage ; une annonce ne remplace pas cette obligation.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'Giving way requires sufficient clearance, accounting for wake; an announcement does not replace this duty.
+Une annonce ou un contact radio ne change pas la condition de large écartement et de prise en compte du sillage. Passer juste au-dessus n’est pas une alternative dispensant de céder.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'Giving way requires sufficient clearance, accounting for wake; an announcement does not replace this duty.
+
+An announcement or radio contact does not change the requirement to pass well clear and account for wake. Passing just above is not an alternative to giving way.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0585f79e-0000-4000-8000-00000585f79e', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Exceptions et dépassement', 2, 2, 'Votre avion motorisé converge avec un planeur au même niveau. Le planeur est à gauche. Qui cède ?', 'Your powered aeroplane converges with a sailplane at the same level. The sailplane is on the left. Who gives way?', '["Votre avion", "Le planeur, toujours", "Celui qui descend uniquement", "Celui dont la radio est éteinte"]', '["Your aeroplane", "The sailplane, always", "Only the descending aircraft", "The aircraft with its radio off"]', 'Votre avion', 'L’exception en faveur du planeur prime sur la règle générale de convergence.
+('0585f79e-0000-4000-8000-00000585f79e', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Exceptions et dépassement', 2, 2, 'Votre avion motorisé converge avec un planeur au même niveau. Le planeur est à gauche. Qui cède ?', 'Your powered aeroplane converges with a sailplane at the same level. The sailplane is on the left. Who gives way?', '["Votre avion", "Le planeur parce qu’il est à gauche", "Celui qui descend", "Celui qui monte"]', '["Your aeroplane", "The sailplane because it is on the left", "The descending aircraft", "The climbing aircraft"]', 'Votre avion', 'L’exception en faveur du planeur prime sur la règle générale de convergence.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'The sailplane exception takes precedence over the general convergence rule.
+L’exception par catégorie prime sur la position à droite. Le motorisé cède au planeur ; ne pas appliquer la règle générale entre deux avions motorisés ordinaires.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)(2)(i)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'The sailplane exception takes precedence over the general convergence rule.
+
+The category exception takes priority over position on the right. The powered aircraft gives way to the sailplane; do not apply the ordinary powered-aircraft convergence rule.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)(2)(i)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0585f79f-0000-4000-8000-00000585f79f', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Exceptions et dépassement', 2, 2, 'Vous voyez un avion remorquer un planeur sur une trajectoire convergente. Quelle règle appliquer ?', 'You see an aircraft towing a sailplane on a converging track. Which rule applies?', '["Le remorqueur cède toujours", "Le plus lent cède", "La priorité dépend du nombre de passagers", "Votre avion motorisé lui cède"]', '["The tug always gives way", "The slower aircraft gives way", "Priority depends on passenger count", "Your powered aeroplane gives way"]', 'Votre avion motorisé lui cède', 'SERA.3210 prévoit la priorité de l’aéronef vu en remorquage sur l’aéronef motorisé concerné.
+('0585f79f-0000-4000-8000-00000585f79f', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Exceptions et dépassement', 2, 2, 'Vous voyez un avion remorquer un planeur sur une trajectoire convergente. Quelle règle appliquer ?', 'You see an aircraft towing a sailplane on a converging track. Which rule applies?', '["Le remorqueur, si vous êtes à sa droite", "Celui qui voit l’autre à droite, sans autre distinction", "Le plus rapide", "Votre avion motorisé lui cède"]', '["The towing aircraft if you are on its right", "The one seeing the other on its right, with no other distinction", "The faster aircraft", "Your powered aircraft gives way"]', 'Votre avion motorisé lui cède', 'SERA.3210 prévoit la priorité de l’aéronef vu en remorquage sur l’aéronef motorisé concerné.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'SERA.3210 requires the powered aircraft to give way to an aircraft seen towing.
+Le remorquage est vu, condition explicite du texte. Le motorisé concerné cède : ni le côté seul ni les vitesses ne remplacent cette exception.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)(2)(iv)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'SERA.3210 requires the powered aircraft to give way to an aircraft seen towing.
+
+Towing is seen, an explicit condition of the text. The powered aircraft gives way: side alone and speeds do not replace this exception.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)(2)(iv)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0585f7a0-0000-4000-8000-00000585f7a0', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Exceptions et dépassement', 2, 2, 'Votre avion rattrape un autre avion par l’arrière. De quel côté le dépasser ?', 'Your aeroplane overtakes another from behind. On which side should you pass?', '["Du côté de votre choix sans restriction", "Juste au-dessus", "À droite en restant à l’écart", "À gauche obligatoirement"]', '["Either side without restriction", "Just above", "On the right while keeping clear", "Always on the left"]', 'À droite en restant à l’écart', 'Pour un avion, le dépassement s’effectue par modification de cap à droite.
+('0585f7a0-0000-4000-8000-00000585f7a0', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Exceptions et dépassement', 2, 2, 'Dossier SERA : votre avion approche un autre avion par l’arrière, sur une ligne faisant 25° avec son plan de symétrie. Vous gagnez sur lui ; les deux sont en vol horizontal. De quel côté modifier le cap pour le dépasser ?', 'SERA case: your aeroplane approaches another from behind on a line 25° from its plane of symmetry. You are gaining on it; both are level. Which side should you change heading toward to overtake?', '["Du côté de votre choix, comme entre planeurs", "À gauche, en restant à l’écart", "À droite en restant à l’écart", "Juste au-dessus, sans modifier le cap"]', '["Either side, as between sailplanes", "Left, remaining clear", "Right, remaining clear", "Just above without changing heading"]', 'À droite en restant à l’écart', 'Pour un avion, le dépassement s’effectue par modification de cap à droite.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'An overtaking aeroplane alters heading to the right.
+L’approche arrière à 25° vérifie la définition lue : moins de 70°. Pour un avion, modifier à droite ; le libre choix droite/gauche concerne seulement le planeur dépassant un planeur.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'An overtaking aeroplane alters heading to the right.
+
+The rear approach at 25° meets the definition read: less than 70°. An aeroplane changes heading right; free choice of right or left concerns only a sailplane overtaking a sailplane.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
 ('0585f7a1-0000-4000-8000-00000585f7a1', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Exceptions et dépassement', 2, 2, 'Pendant votre dépassement, l’avion rattrapé change légèrement de direction. Quand votre obligation de rester à l’écart prend-elle fin ?', 'During overtaking, the overtaken aircraft changes direction slightly. When does your duty to keep clear end?', '["Dès que vous le voyez sous l’aile", "Une fois entièrement passé et dégagé", "Dès que vous êtes à sa droite", "Dès qu’il change de cap"]', '["As soon as you see it below the wing", "When entirely past and clear", "As soon as you are on its right", "As soon as it changes heading"]', 'Une fois entièrement passé et dégagé', 'L’évolution des positions relatives ne supprime pas l’obligation du pilote qui dépasse.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'Changing relative positions does not remove the overtaking pilot’s obligation.
+Une position désormais sur le côté ne suffit pas. Le texte maintient l’obligation jusqu’à ce que le dépasseur soit entièrement passé et dégagé, malgré le changement des positions relatives.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'Changing relative positions does not remove the overtaking pilot’s obligation.
+
+A position now to the side is not enough. The text keeps the obligation until the overtaking aircraft is entirely past and clear, despite changing relative positions.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
 ('0585fb63-0000-4000-8000-00000585fb63', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Approche et atterrissage', 2, 2, 'Un avion roule et un autre est en finale pour atterrir. Lequel a priorité ?', 'One aircraft is taxiing and another is on final to land. Which has priority?', '["Celui en finale", "Celui au sol", "Celui dont la masse est supérieure", "Celui qui appelle en premier"]', '["The aircraft on final", "The aircraft on the ground", "The heavier aircraft", "The first to call"]', 'Celui en finale', 'La priorité à l’atterrissage concerne aussi les aéronefs au sol.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'Landing priority also applies to aircraft on the surface.
+Le texte inclut les aéronefs opérant au sol : l’avion au roulage cède à celui en finale. La priorité de convergence au roulage n’est pas le bon cas.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'Landing priority also applies to aircraft on the surface.
+
+The text includes aircraft operating on the ground: the taxiing aircraft gives way to the one on final. Taxi convergence priority is not the applicable case.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('0585fb64-0000-4000-8000-00000585fb64', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Approche et atterrissage', 2, 2, 'Vous êtes plus bas qu’un avion déjà établi en finale. Pouvez-vous couper devant lui pour atterrir ?', 'You are lower than an aircraft already on final. May you cut ahead to land?', '["Oui, la hauteur donne une priorité absolue", "Oui, si vous êtes plus lent", "Oui, si vous réduisez la radio", "Non"]', '["Yes, height gives absolute priority", "Yes, if you are slower", "Yes, if you reduce radio use", "No"]', 'Non', 'La règle du plus bas n’autorise ni à couper devant un aéronef en finale ni à le dépasser.
+('0585fb64-0000-4000-8000-00000585fb64', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Approche et atterrissage', 2, 2, 'Vous êtes plus bas qu’un avion déjà établi en finale. Pouvez-vous couper devant lui pour atterrir ?', 'You are lower than an aircraft already on final. May you cut ahead to land?', '["Oui, la hauteur suffit à donner priorité", "Oui, si vous êtes plus lent", "Oui, après avoir annoncé votre intention", "Non"]', '["Yes, height is enough to give priority", "Yes, if you are slower", "Yes, after announcing your intention", "No"]', 'Non', 'La règle du plus bas n’autorise ni à couper devant un aéronef en finale ni à le dépasser.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'The lower-aircraft rule does not permit cutting ahead of or overtaking an aircraft on final.
+La réserve du texte empêche le plus bas de couper devant une finale. La seule hauteur relative ne remplace pas cette réserve.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)(4)(i)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'The lower-aircraft rule does not permit cutting ahead of or overtaking an aircraft on final.
+
+The text’s qualification prevents the lower aircraft cutting ahead of final approach. Relative height alone does not replace that qualification.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)(4)(i)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2b397054-0000-4000-8000-00002b397054', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Approche et atterrissage', 2, 2, 'Vous savez qu’un aéronef doit effectuer un atterrissage forcé. Quelle conduite adopter ?', 'You know an aircraft must make a forced landing. What should you do?', '["Appliquer uniquement la priorité à droite", "Lui demander de monter avant de décider", "Lui céder le passage", "Exiger qu’il attende votre atterrissage"]', '["Apply only the right-hand rule", "Ask it to climb before deciding", "Give way to it", "Require it to wait for your landing"]', 'Lui céder le passage', 'La situation d’atterrissage forcé impose de lui céder.
+('2b397054-0000-4000-8000-00002b397054', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Approche et atterrissage', 2, 2, 'Vous savez qu’un aéronef doit effectuer un atterrissage forcé. Quelle conduite adopter ?', 'You know an aircraft must make a forced landing. What should you do?', '["Appliquer uniquement la priorité à droite", "Appliquer uniquement la priorité entre catégories", "Lui céder le passage", "Conserver la priorité de votre approche normale"]', '["Apply only right-side priority", "Apply only category priority", "Give way to it", "Retain priority for your normal approach"]', 'Lui céder le passage', 'La situation d’atterrissage forcé impose de lui céder.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'Give way to an aircraft known to be making a forced landing.
+Le dossier dit que l’atterrissage forcé est connu. Il faut céder, sans exiger le côté droit ni une catégorie particulière. Aucune trajectoire d’évitement précise n’est déduite de ces seules données.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)(4)(ii)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'Give way to an aircraft known to be making a forced landing.
+
+The case states the forced landing is known. Give way, without requiring a position on the right or a particular category. These data alone do not determine a precise avoidance trajectory.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)(4)(ii)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2b39e4b4-0000-4000-8000-00002b39e4b4', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Roulage, piste et barre d’arrêt', 2, 2, 'Au roulage, votre trajectoire croise celle d’un avion sur le point de décoller. Qui cède ?', 'While taxiing, your path conflicts with an aircraft about to take off. Who gives way?', '["Celui qui a le moins de carburant", "Vous", "L’avion au départ", "Celui à gauche, sans autre règle"]', '["The aircraft with less fuel", "You", "The departing aircraft", "The aircraft on the left, with no other rule"]', 'Vous', 'Un aéronef au roulage cède à celui qui décolle ou va décoller.
+('2b39e4b4-0000-4000-8000-00002b39e4b4', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Roulage, piste et barre d’arrêt', 2, 2, 'Au roulage, votre trajectoire croise celle d’un avion sur le point de décoller. Qui cède ?', 'While taxiing, your path conflicts with an aircraft about to take off. Who gives way?', '["Celui qui voit l’autre à droite", "Vous", "L’avion au départ", "L’autre, si votre roulage est autorisé"]', '["The one seeing the other on its right", "You", "The departing aircraft", "The other, if your taxi is cleared"]', 'Vous', 'Un aéronef au roulage cède à celui qui décolle ou va décoller.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'A taxiing aircraft gives way to one taking off or about to take off.
+La situation de décollage est prioritaire sur la simple convergence au sol. L’avion qui roule cède ; une autorisation de roulage ne transfère pas cette priorité.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(c)(5)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'A taxiing aircraft gives way to one taking off or about to take off.
+
+The take-off situation takes priority over ordinary ground convergence. The taxiing aircraft gives way; taxi clearance does not transfer that priority.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(c)(5)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
 ('2b39e4b5-0000-4000-8000-00002b39e4b5', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Roulage, piste et barre d’arrêt', 2, 2, 'Sur un aérodrome contrôlé, vous atteignez un point d’attente sans clairance d’entrée ni de traversée. Que faire ?', 'At a controlled aerodrome, you reach a runway holding position without entry or crossing clearance. What should you do?', '["Vous arrêter avant le point d’attente", "Traverser si la piste paraît vide", "Suivre l’avion précédent sans autre échange", "Traverser après une annonce unilatérale"]', '["Stop before the holding position", "Cross if the runway looks empty", "Follow the preceding aircraft without further exchange", "Cross after a one-way announcement"]', 'Vous arrêter avant le point d’attente', 'Une clairance explicite est nécessaire ; voir une piste libre ne suffit pas.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'Explicit clearance is required; seeing an empty runway is insufficient.
+Le point d’attente est celui d’un aérodrome contrôlé. Une piste visuellement libre, le passage du précédent ou une annonce ne sont pas une clairance explicite d’entrée ou de traversée.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(d)(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'Explicit clearance is required; seeing an empty runway is insufficient.
+
+This is a holding position at a controlled aerodrome. A visibly clear runway, the preceding aircraft’s movement or an announcement is not explicit entry or crossing clearance.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(d)(2)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2b39e4b6-0000-4000-8000-00002b39e4b6', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Roulage, piste et barre d’arrêt', 2, 2, 'Vous recevez une clairance de traversée mais la barre d’arrêt reste rouge. Quelle action ?', 'You receive crossing clearance but the stop bar remains red. What should you do?', '["Traverser grâce à la clairance seule", "Traverser si personne ne vient", "Éteindre vos feux et avancer", "Rester arrêté et demander clarification"]', '["Cross on the clearance alone", "Cross if no one is approaching", "Switch off your lights and proceed", "Remain stopped and request clarification"]', 'Rester arrêté et demander clarification', 'La clairance ne permet pas à elle seule de franchir une barre d’arrêt allumée.
+('2b39e4b6-0000-4000-8000-00002b39e4b6', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Roulage, piste et barre d’arrêt', 2, 2, 'Vous recevez une clairance de traversée mais la barre d’arrêt reste rouge. Quelle action ?', 'You receive crossing clearance but the stop bar remains red. What should you do?', '["Traverser grâce à la clairance seule", "Traverser si la piste est libre", "Appliquer vous-même une procédure de panne supposée", "Rester arrêté et demander clarification"]', '["Cross on the clearance alone", "Cross if the runway is clear", "Apply an assumed failure procedure yourself", "Remain stopped and request clarification"]', 'Rester arrêté et demander clarification', 'La clairance ne permet pas à elle seule de franchir une barre d’arrêt allumée.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'Clearance alone does not permit crossing a lighted stop bar.
+La barre est encore allumée : rester arrêté. Demander clarification est la bonne pratique pédagogique ; le dossier ne permet ni d’inventer une panne ni d’appliquer soi-même une mesure de dépannage.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(d)(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'Clearance alone does not permit crossing a lighted stop bar.
+
+The bar is still lit: remain stopped. Requesting clarification is teaching good practice; the case cannot establish a failure or allow a pilot to apply a contingency measure independently.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(d)(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO questions (id, lesson_id, license, category, theme, subtopic, difficulty, level, question_fr, question_en, options, options_en, answer_key, explanation_fr, explanation_en, tags) VALUES
-('2b39e4b7-0000-4000-8000-00002b39e4b7', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Roulage, piste et barre d’arrêt', 2, 2, 'La barre d’arrêt s’éteint mais vous n’avez pas reçu la clairance requise de traversée. Pouvez-vous traverser ?', 'The stop bar goes out but you have not received the required crossing clearance. May you cross?', '["Oui, après dix secondes", "Oui, avec le transpondeur en marche", "Non, obtenir aussi la clairance", "Oui, l’extinction suffit toujours"]', '["Yes, after ten seconds", "Yes, with the transponder on", "No, obtain clearance as well", "Yes, extinction is always sufficient"]', 'Non, obtenir aussi la clairance', 'Extinction et clairance requise sont deux conditions distinctes.
+('2b39e4b7-0000-4000-8000-00002b39e4b7', '621491d3-0000-4000-8000-0000621491d3', 'PPL', 'airlaw', 'airlaw', 'Roulage, piste et barre d’arrêt', 2, 2, 'La barre d’arrêt s’éteint mais vous n’avez pas reçu la clairance requise de traversée. Pouvez-vous traverser ?', 'The stop bar goes out but you have not received the required crossing clearance. May you cross?', '["Oui, l’extinction remplace la clairance", "Oui, l’autorisation de roulage suffit", "Non, obtenir aussi la clairance", "Oui, si aucun trafic n’est visible"]', '["Yes, extinction replaces clearance", "Yes, taxi clearance is sufficient", "No, obtain clearance as well", "Yes, if no traffic is visible"]', 'Non, obtenir aussi la clairance', 'Extinction et clairance requise sont deux conditions distinctes.
 
-![Priorités et prévention des collisions](/illustrations/ppl-airlaw-012.svg)', 'An extinguished bar and the required clearance are separate conditions.
+L’extinction n’est pas la clairance d’entrée ou de traversée. Le dossier précise que celle-ci manque : il faut l’obtenir. L’absence de trafic ou l’autorisation générale de roulage ne la remplace pas.
 
-![PPL_AIRLAW_012](/illustrations/en/ppl-airlaw-012.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
+Édition consultée : EASA SERA août 2025. [SERA.3210(d)(2)–(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/ppl-airlaw-012-exercise.svg)', 'An extinguished bar and the required clearance are separate conditions.
+
+Switching off the bar is not entry or crossing clearance. The case states that clearance is missing: obtain it. No visible traffic or general taxi clearance replaces it.
+
+Edition consulted: EASA SERA August 2025. [SERA.3210(d)(2)–(3)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9860#ERULES-1963177438-9860)
+
+![Dossier 012](/illustrations/en/ppl-airlaw-012-exercise.svg)', '["PPL", "alignment-2026-09", "exam-mcq", "exam-subject:airlaw"]')
 ON CONFLICT (id) DO UPDATE SET lesson_id = EXCLUDED.lesson_id, license = EXCLUDED.license, category = EXCLUDED.category, theme = EXCLUDED.theme, subtopic = EXCLUDED.subtopic, difficulty = EXCLUDED.difficulty, level = EXCLUDED.level, question_fr = EXCLUDED.question_fr, question_en = EXCLUDED.question_en, options = EXCLUDED.options, options_en = EXCLUDED.options_en, answer_key = EXCLUDED.answer_key, explanation_fr = EXCLUDED.explanation_fr, explanation_en = EXCLUDED.explanation_en, tags = EXCLUDED.tags;
 
 INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_fr, content_en, difficulty, order_index, level, duration_minutes, tags, learning_objectives) VALUES
