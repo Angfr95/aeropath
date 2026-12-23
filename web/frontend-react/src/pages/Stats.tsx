@@ -56,27 +56,25 @@ export default function Stats() {
               <p className="text-slate-400">Non disponible</p>
             )}
           </div>
-          <div className="bg-slate-800 rounded-xl p-4">
-            <h3 className="text-white font-medium mb-3">🌍 Global</h3>
-            {adminStats ? (
+          {adminStats && (
+            <div className="bg-slate-800 rounded-xl p-4">
+              <h3 className="text-white font-medium mb-3">🌍 Global</h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-slate-400">Étudiants</span>
-                  <span className="text-white">{adminStats.total_students ?? 0}</span>
+                  <span className="text-white">{adminStats.students ?? 0}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Questions</span>
-                  <span className="text-white">{adminStats.total_questions ?? 0}</span>
+                  <span className="text-white">{adminStats.questions ?? 0}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Réponses</span>
-                  <span className="text-white">{adminStats.total_answers ?? 0}</span>
+                  <span className="text-white">{adminStats.answers ?? 0}</span>
                 </div>
               </div>
-            ) : (
-              <p className="text-slate-400">Non disponible</p>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

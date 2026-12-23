@@ -50,3 +50,32 @@ test('source links allow HTTPS without enabling executable URLs or attributes', 
     '[unsafe](https://example.com/" onclick="alert(1))',
   ]) assert.doesNotMatch(renderMarkdown(input), /<a\b/);
 });
+
+test('data tables render as scrollable tables with column headers', () => {
+  const html = renderMarkdown('Données du manuel :\n\n| Masse | Distance |\n|---|---:|\n| 900 kg | 480 m |\n| 1 000 kg | **560 m** |\n\nAprès.');
+  assert.match(html, /<div class="overflow-x-auto[^"]*"><table/);
+  assert.deepEqual([...html.matchAll(/<th scope="col"[^>]*>([^<]*)<\/th>/g)].map((m) => m[1]), ['Masse', 'Distance']);
+  assert.equal((html.match(/<tr>/g) ?? []).length, 3);
+  assert.match(html, /<td[^>]*>1 000 kg<\/td><td[^>]*><strong[^>]*>560 m<\/strong><\/td>/);
+  assert.doesNotMatch(html, /\|/);
+  assert.doesNotMatch(html, /<p[^>]*>\s*<div class="overflow-x-auto/);
+  assert.match(html, /Après\./);
+});
+
+test('a table at the end of a question keeps its last row', () => {
+  const html = renderMarkdown('Quelle distance ?\n\n| Masse | Distance |\n|---|---|\n| 900 kg | 480 m |');
+  assert.match(html, /<td[^>]*>480 m<\/td><\/tr><\/tbody>/);
+});
+
+test('table cells stay escaped and keep reviewed links', () => {
+  const html = renderMarkdown('| A | B |\n|---|---|\n| <img src=x onerror=alert(1)> | [Ref](https://example.com/a) |');
+  assert.doesNotMatch(html, /<img\b/);
+  assert.match(html, /<td[^>]*>&lt;img/);
+  assert.match(html, /<td[^>]*><a href="https:\/\/example\.com\/a"/);
+});
+
+test('pipes without a separator row remain ordinary text', () => {
+  const html = renderMarkdown('| pas un tableau |\n| non plus |');
+  assert.doesNotMatch(html, /<table/);
+  assert.match(html, /\| pas un tableau \|/);
+});

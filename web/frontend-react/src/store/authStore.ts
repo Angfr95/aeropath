@@ -10,6 +10,8 @@ interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  /** true once the cookie session has been checked (or a login/logout settled it) */
+  sessionChecked: boolean;
 
   // actions
   login: (payload: LoginPayload) => Promise<void>;
@@ -26,6 +28,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
   user: null,
   isAuthenticated: false,
   isLoading: false,
+  sessionChecked: false,
 
   // ---- login ---------------------------------------------------------------
   login: async (payload) => {
@@ -34,9 +37,9 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
       await apiClient.post("/auth/login", payload);
       // Le cookie httpOnly est posé, on charge les données utilisateur
       const res = await apiClient.get<{ user: User }>("/api/me");
-      set({ user: res.data.user, isAuthenticated: true, isLoading: false });
+      set({ user: res.data.user, isAuthenticated: true, isLoading: false, sessionChecked: true });
     } catch {
-      set({ isLoading: false, user: null, isAuthenticated: false });
+      set({ isLoading: false, user: null, isAuthenticated: false, sessionChecked: true });
       throw new Error("Échec de connexion");
     }
   },
@@ -48,9 +51,9 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
       await apiClient.post("/auth/register", payload);
       // Le cookie httpOnly est posé, on charge les données utilisateur
       const res = await apiClient.get<{ user: User }>("/api/me");
-      set({ user: res.data.user, isAuthenticated: true, isLoading: false });
+      set({ user: res.data.user, isAuthenticated: true, isLoading: false, sessionChecked: true });
     } catch {
-      set({ isLoading: false, user: null, isAuthenticated: false });
+      set({ isLoading: false, user: null, isAuthenticated: false, sessionChecked: true });
       throw new Error("Échec d'inscription");
     }
   },
@@ -60,7 +63,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
     try {
       await apiClient.post("/auth/logout");
     } finally {
-      set({ user: null, isAuthenticated: false, isLoading: false });
+      set({ user: null, isAuthenticated: false, isLoading: false, sessionChecked: true });
     }
   },
 
@@ -72,10 +75,10 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
     set({ isLoading: true });
     try {
       const res = await apiClient.get<{ user: User }>("/api/me");
-      set({ user: res.data.user, isAuthenticated: true, isLoading: false });
+      set({ user: res.data.user, isAuthenticated: true, isLoading: false, sessionChecked: true });
     } catch {
       // non authentifié – on nettoie
-      set({ user: null, isAuthenticated: false, isLoading: false });
+      set({ user: null, isAuthenticated: false, isLoading: false, sessionChecked: true });
     }
   },
 

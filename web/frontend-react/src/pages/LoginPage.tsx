@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
+import { returnPath } from "@/router/routeAccess";
 import { useUIStore } from "@/store/uiStore";
 
 /** Page de connexion / inscription (renderLogin) */
@@ -19,12 +20,12 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Redirige si déjà connecté vers le dashboard
+  // Une fois connecté, retour à la page demandée (ou au dashboard)
   useEffect(() => {
     if (isAuthenticated) {
-      navigate("/dashboard", { replace: true });
+      navigate(returnPath(location.state), { replace: true });
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, navigate, location.state]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -41,7 +42,7 @@ export default function LoginPage() {
         await register({ email, password });
         addToast("Compte créé !", "success");
       }
-      navigate("/dashboard", { replace: true });
+      navigate(returnPath(location.state), { replace: true });
     } catch {
       addToast(tab === "login" ? "Erreur de connexion" : "Erreur d'inscription", "error");
     } finally {

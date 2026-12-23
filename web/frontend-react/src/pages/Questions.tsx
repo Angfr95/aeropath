@@ -7,6 +7,7 @@ import { useQuizStore } from "@/store/quizStore";
 import { LICENSES } from "@/constants/licenses";
 import type { Question } from "@/types";
 import Navbar from "@/components/Navbar";
+import { EXAM_LICENSES } from "@/store/pplExamStore";
 
 /** renderQuestions + loadQuestions */
 export default function Questions() {
@@ -38,7 +39,7 @@ export default function Questions() {
           </button>
         </div>
 
-        <Link to="/ppl-exam" className="block bg-blue-800 rounded-xl p-4 mb-6">{text("Examen blanc PPL(A) — 9 matières, format français", "PPL(A) practice exam — 9 subjects, French format")}</Link>
+        <Link to="/ppl-exam" className="block bg-blue-800 rounded-xl p-4 mb-6">{text(`Examens blancs ${EXAM_LICENSES.join(", ")} (avion) — format officiel, matière par matière`, `${EXAM_LICENSES.join(", ")} practice exams (aeroplane) — official format, subject by subject`)}</Link>
         <h2 className="text-lg font-semibold text-slate-300 mb-3">{label("Choisis une licence")}</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
           {LICENSES.map((l) => (

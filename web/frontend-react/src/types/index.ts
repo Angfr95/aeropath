@@ -63,6 +63,7 @@ export interface QuestionOption {
 
 export interface Question {
   id: string;
+  lesson_id?: string;
   question_fr: string;
   question_en: string;
   question_es?: string;
@@ -132,24 +133,19 @@ export interface HistoryEntry {
 
 // ---------- Statistiques ----------
 export interface UserStats {
-  total_answers: number;
+  // JSON de GET /api/stats (domain.StudentStats)
+  total_questions: number; // questions répondues
   correct_answers: number;
-  accuracy: number;
-  questions_by_license: Record<License, number>;
-  questions_by_category: Record<string, number>;
-  streak_days: number;
-  last_activity: string;
+  wrong_answers: number;
+  success_rate: number;
+  current_level: number;
 }
 
 export interface AdminStats {
-  total_questions: number;
-  total_lessons: number;
-  total_students: number;
-  total_answers: number;
-  correct_answers: number;
-  global_accuracy: number;
-  questions_by_license: Record<string, number>;
-  questions_by_category: Record<string, number>;
+  // JSON de GET /api/admin/stats (AdminStatsHandler)
+  students: number;
+  questions: number;
+  answers: number;
 }
 
 // ---------- Recommandations ----------

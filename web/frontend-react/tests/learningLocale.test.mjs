@@ -20,6 +20,9 @@ test('language switching preserves choice positions and canonical answers', () =
   assert.equal(localizedText('en', 'fallback', ''), 'fallback');
 });
 
+// Floor of a chapter; the exact total is checked at the end, so a lost question is still noticed.
+const MINIMUM_QUESTIONS = 15;
+
 test('all PPL lessons and quizzes have English content and English SVGs', () => {
   const root = new URL('../../../content/fr/ppl/', import.meta.url);
   let lessons = 0, questions = 0;
@@ -32,7 +35,7 @@ test('all PPL lessons and quizzes have English content and English SVGs', () => 
   for (const file of readdirSync(root, { recursive: true }).filter((name) => name.endsWith('.json'))) {
     const data = JSON.parse(readFileSync(new URL(file.replaceAll('\\', '/'), root), 'utf8'));
     lessons++;
-    assert.equal(data.questions.length, 15);
+    assert.ok(data.questions.length >= MINIMUM_QUESTIONS, `${data.metadata.module_id}: ${data.questions.length} questions`);
     assert.ok(data.metadata.chapter_title_en);
     for (const concept of data.concepts) {
       assert.ok(concept.title_en && concept.content_en);
@@ -50,5 +53,5 @@ test('all PPL lessons and quizzes have English content and English SVGs', () => 
       checkImages(question.question_en); checkImages(question.explanation_en);
     }
   }
-  assert.equal(lessons, 63); assert.equal(questions, 945);
+  assert.equal(lessons, 123); assert.equal(questions, 2034);
 });

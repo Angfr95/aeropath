@@ -1,5 +1,6 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
+import { routeAccess } from "./routeAccess";
 
 /**
  * Wraps authenticated routes.
@@ -10,9 +11,12 @@ import { useAuthStore } from "@/store/authStore";
 export default function ProtectedRoute() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const isLoading = useAuthStore((s) => s.isLoading);
+  const sessionChecked = useAuthStore((s) => s.sessionChecked);
+  const location = useLocation();
+  const access = routeAccess({ isAuthenticated, isLoading, sessionChecked });
 
-  // Premier montage : on attend que loadUser() ait fini
-  if (isLoading) {
+  // Tant que la session (cookie) n'a pas été vérifiée, on attend au lieu de rediriger
+  if (access === "wait") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-900">
         <div className="text-center animate-pulse">
@@ -24,8 +28,8 @@ export default function ProtectedRoute() {
     );
   }
 
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+  if (access === "redirect") {
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   }
 
   return <Outlet />;

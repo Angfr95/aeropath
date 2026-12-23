@@ -1,3 +1,22 @@
+const PARAGRAPH = '<p class="text-slate-300 mb-3 leading-relaxed">';
+
+// Header row, separator row, then at least one data row, each between pipes.
+const TABLE = /\n*^(\|.+\|)[ \t]*\n(\|(?:[ \t]*:?-+:?[ \t]*\|)+)[ \t]*((?:\n\|.+\|[ \t]*)+)$\n*/gm;
+
+const tableCells = (row: string) => row.trim().slice(1, -1).split("|").map((cell) => cell.trim());
+
+/** Builds a data table; cells arrive already escaped and formatted. */
+function renderTable(header: string, separator: string, rows: string): string {
+  const alignments = tableCells(separator).map((cell) => (cell.endsWith(":") ? "text-right" : "text-left"));
+  const cell = (tag: string, kind: string, value: string, column: number) =>
+    `<${tag} class="${alignments[column] ?? "text-left"} ${kind}">${value}</${tag.split(" ")[0]}>`;
+  const headings = tableCells(header)
+    .map((value, column) => cell('th scope="col"', "px-3 py-2 font-bold text-white border-b border-slate-600", value, column)).join("");
+  const body = rows.trim().split("\n")
+    .map((row) => `<tr>${tableCells(row).map((value, column) => cell("td", "px-3 py-2 text-slate-300 border-b border-slate-700", value, column)).join("")}</tr>`).join("");
+  return `<div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
 export function renderMarkdown(text: string): string {
   if (!text) return "";
   let html = text
@@ -24,7 +43,15 @@ export function renderMarkdown(text: string): string {
   html = html.replace(/\*(.+?)\*/g, '<em class="text-slate-200 italic">$1</em>');
   html = html.replace(/^- (.+)$/gm, '<li class="text-slate-300 ml-4 list-disc">$1</li>');
   html = html.replace(/^\d+\. (.+)$/gm, '<li class="text-slate-300 ml-4 list-decimal">$1</li>');
-  html = html.replace(/\n\n/g, '</p><p class="text-slate-300 mb-3 leading-relaxed">');
-  html = '<p class="text-slate-300 mb-3 leading-relaxed">' + html + '</p>';
+  // A table cannot live inside a paragraph: it stands alone, then loses its wrapper.
+  const tables: string[] = [];
+  html = html.replace(TABLE, (match: string, header: string, separator: string, rows: string, offset: number, whole: string) => {
+    tables.push(renderTable(header, separator, rows));
+    const before = offset > 0 ? "\n\n" : "";
+    const after = offset + match.length < whole.length ? "\n\n" : "";
+    return `${before}%AEROPATH_TABLE_${tables.length - 1}%${after}`;
+  });
+  html = PARAGRAPH + html.replace(/\n\n/g, `</p>${PARAGRAPH}`) + "</p>";
+  html = html.replace(/<p class="[^"]*">%AEROPATH_TABLE_(\d+)%<\/p>/g, (token, index: string) => tables[Number(index)] ?? token);
   return html.replace(/%AEROPATH_EMBED_(\d+)%/g, (token, index: string) => embeds[Number(index)] ?? token);
 }

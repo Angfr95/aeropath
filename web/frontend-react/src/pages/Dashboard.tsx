@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
 import { useQuizStore } from "@/store/quizStore";
 import { questionsApi } from "@/api/questions";
 import { lessonsApi } from "@/api/lessons";
 import { statsApi } from "@/api/stats";
 import { recommendationsApi } from "@/api/recommendations";
-import type { AdminStats, Recommendations } from "@/types";
+import type { UserStats, Recommendations } from "@/types";
 import Navbar from "@/components/Navbar";
 
 /** Dashboard authentifié — renderDashboard + loadDashboardData */
@@ -15,22 +15,23 @@ export default function Dashboard() {
   const startRandom = useQuizStore((s) => s.startRandom);
   const [qCount, setQCount] = useState<number | null>(null);
   const [lCount, setLCount] = useState<number | null>(null);
-  const [adminStats, setAdminStats] = useState<AdminStats | null>(null);
+  const [userStats, setUserStats] = useState<UserStats | null>(null);
+  const navigate = useNavigate();
   const [recs, setRecs] = useState<Recommendations | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     (async () => {
       try {
-        const [qC, lC, aS, r] = await Promise.all([
+        const [qC, lC, uS, r] = await Promise.all([
           questionsApi.count().catch(() => null),
           lessonsApi.count().catch(() => null),
-          statsApi.admin().catch(() => null),
+          statsApi.user().catch(() => null),
           recommendationsApi.get().catch(() => null),
         ]);
         if (qC) setQCount(qC.data.count);
         if (lC) setLCount(lC.data.count);
-        if (aS) setAdminStats(aS.data);
+        if (uS) setUserStats(uS.data);
         if (r) setRecs(r.data);
       } finally {
         setLoading(false);
@@ -73,7 +74,7 @@ export default function Dashboard() {
             </div>
             <div className="bg-slate-800 rounded-xl p-4">
               <div className="text-3xl mb-2">✅</div>
-              <div className="text-2xl font-bold text-white">{adminStats?.total_answers ?? "-"}</div>
+              <div className="text-2xl font-bold text-white">{userStats?.total_questions ?? "-"}</div>
               <div className="text-sm text-slate-400">Réponses</div>
             </div>
           </div>
@@ -85,7 +86,7 @@ export default function Dashboard() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <Link
               to="/quiz"
-              onClick={(e) => { e.preventDefault(); handleRandomQuiz().then(() => { window.location.href = "/quiz"; }); }}
+              onClick={(e) => { e.preventDefault(); handleRandomQuiz().then(() => navigate("/quiz")); }}
               className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg p-3 text-center transition"
             >
               <div className="text-2xl mb-1">🧠</div>

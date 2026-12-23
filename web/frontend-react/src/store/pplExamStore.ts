@@ -4,9 +4,13 @@ import { questionsApi } from "@/api/questions";
 import type { Question, AnswerResult } from "@/types";
 
 export interface PPLPaper { id: string; title_fr: string; title_en: string; count: number; minutes: number }
+export type ExamLicense = "PPL" | "LAPL" | "IR" | "CPL" | "ATPL";
+/** Licences whose question bank can fill every paper. Add one here once its bank is imported. */
+export const EXAM_LICENSES: ExamLicense[] = ["PPL", "LAPL", "IR", "CPL", "ATPL"];
 type Result = AnswerResult & { selected: string };
 interface ExamState {
   phase: "idle" | "active" | "grading" | "finished";
+  license: ExamLicense;
   paper: PPLPaper | null;
   questions: Question[];
   answers: Record<string, string>;
@@ -15,29 +19,36 @@ interface ExamState {
   deadline: number;
   busy: boolean;
   error: string | null;
+  setLicense: (license: ExamLicense) => void;
   start: (id: string) => Promise<void>;
   choose: (id: string, letter: string) => void;
   finish: () => Promise<void>;
   close: () => void;
 }
 const key = "aeropath_ppl_exam_v1";
+/** A LAPL result never stands for the PPL paper of the same subject. PPL keeps its stored key. */
+export const resultKey = (license: ExamLicense, id: string) => license === "PPL" ? id : `${license}:${id}`;
+/** Page of the lesson a question comes from; the question API leaves the lesson out when there is none. */
+export const lessonPath = (q: Pick<Question, "license" | "category" | "lesson_id">) => q.lesson_id ? `/lessons/${q.license}/${q.category}/${q.lesson_id}` : null;
 const blank = { phase: "idle" as const, paper: null, questions: [] as Question[], answers: {}, results: {}, deadline: 0 };
 function restored() {
   try {
     const value = JSON.parse(sessionStorage.getItem(key) || "null");
     if (value && ["idle", "active", "grading", "finished"].includes(value.phase) &&
         Array.isArray(value.questions) && value.answers && value.results && value.completed &&
-        (value.phase === "idle" || (value.paper?.count === value.questions.length && Number.isFinite(value.deadline)))) return value;
+        (value.phase === "idle" || (value.paper?.count === value.questions.length && Number.isFinite(value.deadline))))
+      return { ...value, license: EXAM_LICENSES.includes(value.license) ? value.license : "PPL" };
   } catch { /* Practice also works when browser storage is unavailable. */ }
-  return { ...blank, completed: {} };
+  return { ...blank, license: "PPL", completed: {} };
 }
 export const usePPLExamStore = create<ExamState>()((set, get) => ({
   ...restored(), busy: false, error: null,
+  setLicense: (license) => { if (!get().busy && get().phase === "idle") set({ license, error: null }); },
   start: async (id) => {
     if (get().busy || get().phase === "active" || get().phase === "grading") return;
     set({ busy: true, error: null });
     try {
-      const { data } = await apiClient.get<{ paper: PPLPaper; questions: Question[] }>(`/api/ppl/exam-papers/${id}`);
+      const { data } = await apiClient.get<{ paper: PPLPaper; questions: Question[] }>(`/api/${get().license.toLowerCase()}/exam-papers/${id}`);
       if (data.questions.length !== data.paper.count || data.questions.some(q => q.options.length !== 4)) throw new Error("Invalid paper");
       set({ ...blank, ...data, phase: "active", deadline: Date.now() + data.paper.minutes * 60_000, busy: false });
     } catch { set({ busy: false, error: "Impossible de charger cette épreuve. Réessayez." }); }
@@ -63,14 +74,14 @@ export const usePPLExamStore = create<ExamState>()((set, get) => ({
       }
       const correct = s.questions.filter(q => get().results[q.id].correct).length;
       set({ phase: "finished", busy: false, completed: { ...get().completed,
-        [s.paper.id]: { correct, total: s.paper.count, passed: correct * 100 >= s.paper.count * 75 } } });
+        [resultKey(s.license, s.paper.id)]: { correct, total: s.paper.count, passed: correct * 100 >= s.paper.count * 75 } } });
     } catch { set({ busy: false, error: "Correction interrompue. Réessayez ; vos réponses sont conservées." }); }
   },
   close: () => { if (!get().busy && get().phase === "finished") set({ ...blank, error: null }); },
 }));
 usePPLExamStore.subscribe((state) => {
   try {
-    const { phase, paper, questions, answers, results, completed, deadline } = state;
-    sessionStorage.setItem(key, JSON.stringify({ phase, paper, questions, answers, results, completed, deadline }));
+    const { phase, license, paper, questions, answers, results, completed, deadline } = state;
+    sessionStorage.setItem(key, JSON.stringify({ phase, license, paper, questions, answers, results, completed, deadline }));
   } catch { /* Storage is optional; never interrupt an answer. */ }
 });
