@@ -2903,7 +2903,7 @@ Oublier la clôture peut déclencher des recherches inutiles.
 | **VFR spécial** | toujours |
 | **Circulation d’aérodrome** | aérodrome contrôlé |
 
-On la demande **avant** le vol contrôlé ou la partie contrôlée, en **soumettant un plan de vol**, complet ou réduit à la partie concernée. Une demande par radio pour traverser une TMA est déjà un plan de vol réduit. Une demande de priorité peut entraîner un rapport justificatif.
+On la demande **avant** le vol contrôlé ou la partie contrôlée, en **soumettant un plan de vol**, complet ou réduit à la partie concernée. Une demande par radio pour traverser une TMA (région de contrôle terminale) est déjà un plan de vol réduit. Une demande de priorité peut entraîner un rapport justificatif.
 
 Si la clairance **ne convient pas**, le commandant de bord le dit et demande une clairance modifiée. Le contrôle la donne si c’est possible. On ne part pas avec une clairance que l’on sait ne pas pouvoir suivre.
 
@@ -3145,7 +3145,7 @@ Forgetting to close may start needless searches.
 | **Special VFR** | always |
 | **Aerodrome traffic** | controlled aerodrome |
 
-Request it **before** the controlled flight or the controlled part, by **submitting a flight plan**, complete or reduced to the part concerned. A radio request to cross a TMA is already a reduced flight plan. A request for priority may lead to a report explaining it.
+Request it **before** the controlled flight or the controlled part, by **submitting a flight plan**, complete or reduced to the part concerned. A radio request to cross a TMA (terminal control area) is already a reduced flight plan. A request for priority may lead to a report explaining it.
 
 If the clearance is **not suitable**, the pilot-in-command says so and requests an amended clearance. Control gives it if practicable. Do not depart with a clearance you know you cannot follow.
 
@@ -3425,7 +3425,7 @@ L’article **3 bis** de la Convention de Chicago demande aux États de s’abst
 2. **Prévenir**, si possible, l’organisme de la circulation aérienne.
 3. **Appeler** l’intercepteur ou son contrôle : appel général sur **121,5 MHz**, avec son identité et la nature du vol. Sans réponse, et si possible, répéter sur 243 MHz.
 4. **Transpondeur : mode A, code 7700**, sauf instruction contraire de l’organisme de la circulation aérienne.
-5. ADS-B ou ADS-C : choisir la fonction d’urgence, si elle existe.
+5. ADS-B (surveillance automatique diffusée par l’avion) ou ADS-C : choisir la fonction d’urgence, si elle existe.
 
 Le code 7500 dit autre chose : intervention illicite. Le code 7600 dit : panne de radio.
 
@@ -3599,7 +3599,7 @@ Article **3 bis** of the Chicago Convention asks States to refrain from using we
 2. **Notify**, if possible, the air traffic services unit.
 3. **Call** the interceptor or its control unit: general call on **121.5 MHz**, with your identity and the nature of the flight. Without a reply, and if practicable, repeat on 243 MHz.
 4. **Transponder: Mode A, code 7700**, unless otherwise instructed by the air traffic services unit.
-5. ADS-B or ADS-C: select the emergency function, if available.
+5. ADS-B (surveillance broadcast automatically by the aircraft) or ADS-C: select the emergency function, if available.
 
 Code 7500 says something else: unlawful interference. Code 7600 says: radio failure.
 
@@ -3809,7 +3809,7 @@ Le **Doc 8168** de l’**OACI**, l’Organisation de l’aviation civile interna
 - **Virage de base** : éloignement sur une route, puis virage vers une trajectoire de rapprochement qui n’est **pas l’opposée exacte** de la première.
 - **Hippodrome** : circuit en forme de piste de course, pour perdre de l’altitude ou s’aligner.
 - **Approche 2D** : guidage latéral seulement. **Approche 3D** : guidage latéral et vertical.
-- **SID** et **STAR** : départ et arrivée normalisés aux instruments.
+- **SID** (départ normalisé aux instruments) et **STAR** : départ et arrivée normalisés aux instruments.
 
 ### Les sigles de la carte
 
@@ -6288,7 +6288,7 @@ Plus les pistes sont proches, plus le radar doit être précis et rapide. Un avi
 
 ### L’effet de la météo
 
-Le cisaillement de vent, la turbulence, les rabattants, un fort vent traversier ou un orage augmentent les écarts des avions par rapport à l’axe. Quand les axes sont espacés de **moins de 1 525 m**, les approches indépendantes doivent alors être **suspendues**. Le radar fonctionne toujours, mais les alertes deviendraient trop nombreuses.
+Le cisaillement de vent, la turbulence, les rabattants, un fort vent traversier ou un orage augmentent les écarts des avions par rapport à l’axe. Quand les axes sont espacés de **moins de 1 525 m**, les approches indépendantes doivent alors être **suspendues**. Le radar fonctionne toujours, mais les alertes deviendraient trop nombreuses. Le cisaillement est un changement brusque de la vitesse ou de la direction du vent sur une courte distance ; un rabattant est un courant d’air descendant.
 
 Piège : la NTZ se trouve entre les pistes, pas autour de chaque axe.
 
@@ -6471,7 +6471,7 @@ The closer the runways, the more accurate and the faster the radar must be. An a
 
 ### The effect of weather
 
-Wind shear, turbulence, downdraughts, strong crosswind or a thunderstorm increase the deviations of aircraft from the centreline. When the centrelines are **less than 1,525 m** apart, independent approaches should then be **suspended**. The radar still works, but there would be too many alerts.
+Wind shear, turbulence, downdraughts, strong crosswind or a thunderstorm increase the deviations of aircraft from the centreline. When the centrelines are **less than 1,525 m** apart, independent approaches should then be **suspended**. The radar still works, but there would be too many alerts. Wind shear is a sudden change of wind speed or direction over a short distance; a downdraught is a descending air current.
 
 Pitfall: the NTZ is between the runways, not around each centreline.
 
@@ -14354,7 +14354,7 @@ Un accident ou un incident grave est aussi un **événement** au sens du règlem
 Un **événement** (occurrence) est tout fait lié à la sécurité qui met en danger, ou pourrait mettre en danger s’il n’était pas corrigé, un aéronef, ses occupants ou toute autre personne.
 
 ### Obligatoire ou volontaire ?
-**Obligatoire** : les événements qui peuvent présenter un **risque important**. Le règlement (UE) 2015/1018 en donne la liste. Pour l’équipage, on y trouve : avis de résolution **ACAS**, **impact d’oiseau**, rencontre de **turbulence de sillage**, incursion sur piste, foudroiement avec dégâts, **fatigue** qui affecte ou pourrait affecter le service. Une liste plus courte vaut pour les avions légers, non complexes.
+**Obligatoire** : les événements qui peuvent présenter un **risque important**. Le règlement (UE) 2015/1018 en donne la liste. Pour l’équipage, on y trouve : avis de résolution **ACAS** (système anticollision embarqué), **impact d’oiseau**, rencontre de **turbulence de sillage**, incursion sur piste, foudroiement avec dégâts, **fatigue** qui affecte ou pourrait affecter le service. Une liste plus courte vaut pour les avions légers, non complexes.
 
 Le **commandant de bord** rend compte. S’il ne le peut pas, le membre d’équipage qui le suit dans la chaîne de commandement le fait. Mécaniciens, contrôleurs, agents d’aérodrome et d’assistance en escale ont la même obligation.
 
@@ -14601,7 +14601,7 @@ An accident or serious incident is also an **occurrence** within the meaning of 
 An **occurrence** is any safety-related event that endangers, or could endanger if not corrected, an aircraft, its occupants or any other person.
 
 ### Mandatory or voluntary?
-**Mandatory**: occurrences that may represent a **significant risk**. Regulation (EU) 2015/1018 lists them. For the crew, they include: **ACAS** resolution advisory, **bird strike**, **wake turbulence** encounter, runway incursion, lightning strike with damage, **fatigue** affecting or potentially affecting duty. A shorter list applies to light, non-complex aircraft.
+**Mandatory**: occurrences that may represent a **significant risk**. Regulation (EU) 2015/1018 lists them. For the crew, they include: **ACAS** (airborne collision avoidance system) resolution advisory, **bird strike**, **wake turbulence** encounter, runway incursion, lightning strike with damage, **fatigue** affecting or potentially affecting duty. A shorter list applies to light, non-complex aircraft.
 
 The **pilot-in-command** reports. If unable to, the next crew member in the chain of command does it. Engineers, controllers, aerodrome and ground handling staff have the same duty.
 
@@ -15793,7 +15793,7 @@ Une aile est une poutre encastrée dans le fuselage. En vol, l’air la pousse v
 
 ### Les pièces de l’aile
 - **Longeron** (spar) : la poutre principale. Ses **semelles** (caps, girders), en haut et en bas, prennent la **flexion** en traction et en compression. Son **âme** (web), entre elles, prend le **cisaillement**.
-- **Nervure** (rib) : donne le profil, transmet les efforts du revêtement aux longerons et limite le flambage des lisses.
+- **Nervure** (rib) : donne le profil, transmet les efforts du revêtement aux longerons et limite le flambage des lisses. Le flambage est le pli soudain d’une pièce longue et mince que l’on comprime, comme une règle en plastique poussée par les deux bouts.
 - **Lisse** (stringer) : raidit le revêtement dans le sens de l’envergure et porte une part de la flexion.
 - **Revêtement** (skin) : reçoit la pression de l’air et travaille en cisaillement.
 - **Caisson de torsion** (torsion box) : longerons et revêtements forment une boîte fermée, très raide en **torsion**. Elle sert souvent de réservoir.
@@ -15825,7 +15825,7 @@ La **vitesse de manœuvre VA** ne protège pas de cela. Elle garantit la structu
 
 ### Flottement et résonance
 - **Résonance** : une structure excitée à sa **fréquence propre** vibre de plus en plus fort.
-- **Flottement** (flutter) : oscillation où **flexion et torsion** de l’aile (ou une gouverne) se renforcent l’une l’autre en puisant leur énergie **dans l’écoulement**. Au-delà d’une vitesse critique, l’amplitude croît en quelques secondes jusqu’à la rupture. Respecter VMO et MMO en éloigne l’avion.
+- **Flottement** (flutter) : oscillation où **flexion et torsion** de l’aile (ou une gouverne) se renforcent l’une l’autre en puisant leur énergie **dans l’écoulement**. Au-delà d’une vitesse critique, l’amplitude croît en quelques secondes jusqu’à la rupture. Respecter VMO et MMO (nombre de Mach maximal en exploitation) en éloigne l’avion.
 
 À ne pas confondre avec le **tremblement** (buffet), dû à un écoulement décollé.
 
@@ -16005,7 +16005,7 @@ A wing is a beam fixed into the fuselage. In flight, the air pushes it up; on th
 
 ### The parts of the wing
 - **Spar**: the main beam. Its **caps** (or girders), top and bottom, take the **bending** in tension and compression. Its **web**, between them, takes the **shear**.
-- **Rib**: gives the aerofoil shape, passes the loads from the skin to the spars and limits buckling of the stringers.
+- **Rib**: gives the aerofoil shape, passes the loads from the skin to the spars and limits buckling of the stringers. Buckling is the sudden folding of a long thin part under compression, like a plastic ruler pushed at both ends.
 - **Stringer**: stiffens the skin in the spanwise direction and carries part of the bending.
 - **Skin**: receives the air pressure and works in shear.
 - **Torsion box**: spars and skins form a closed box, very stiff in **torsion**. It is often used as a fuel tank.
@@ -16037,7 +16037,7 @@ The **manoeuvring speed VA** does not protect against this. It guarantees the st
 
 ### Flutter and resonance
 - **Resonance**: a structure excited at its **natural frequency** vibrates more and more strongly.
-- **Flutter**: an oscillation in which **bending and torsion** of the wing (or a control surface) reinforce each other by drawing their energy **from the airflow**. Beyond a critical speed, the amplitude grows within a few seconds until failure. Respecting VMO and MMO keeps the aeroplane away from it.
+- **Flutter**: an oscillation in which **bending and torsion** of the wing (or a control surface) reinforce each other by drawing their energy **from the airflow**. Beyond a critical speed, the amplitude grows within a few seconds until failure. Respecting VMO and MMO (maximum operating Mach number) keeps the aeroplane away from it.
 
 Not to be confused with **buffet**, caused by separated airflow.
 
@@ -17802,7 +17802,7 @@ Un **clapet antiretour** l’empêche de se vider vers la pompe arrêtée. Un ma
 Il **maintient la pression** sur les freins sans personne aux pédales, pour immobiliser l’avion. La pression baisse peu à peu par les fuites internes : pour un long arrêt, on met des **cales**. Sur des freins très chauds, on évite de le serrer longtemps, car les disques serrés refroidissent mal.
 
 ### Le freinage des roues en vol
-Après le décollage, les roues tournent encore très vite. Le système de **freinage en vol** (in-flight braking) les **arrête à la rentrée du train** : il supprime les **efforts gyroscopiques** sur la jambe qui pivote, les vibrations, et le risque qu’un pneu abîmé fouette les tuyaux du logement. Les roues avant, sans frein, frottent souvent contre des patins.
+Après le décollage, les roues tournent encore très vite. Le système de **freinage en vol** (in-flight braking) les **arrête à la rentrée du train** : il supprime les **efforts gyroscopiques** sur la jambe qui pivote, les vibrations, et le risque qu’un pneu abîmé fouette les tuyaux du logement. Les roues avant, sans frein, frottent souvent contre des patins. Une roue qui tourne vite résiste quand on veut incliner son axe : c’est cela, un effort gyroscopique.
 
 La figure montre un circuit en fonctionnement normal. Suivez chaque ligne depuis son réservoir : le chemin normal passe par la valve antipatinage, l’autre non.
 
@@ -17834,7 +17834,7 @@ Une sonde mesure la vitesse de **chaque roue**. Le calculateur la compare à une
 - **Freinage optimal** : garder le glissement près du maximum d’adhérence.
 - **Roue bloquée** (locked wheel) : une roue bien plus lente que les autres voit son frein **relâché complètement**.
 - **Protection au toucher** (touchdown protection) : pas de pression tant que les roues n’ont pas **pris leur vitesse** ou que l’avion n’est pas posé, même si le pilote appuie. Sans elle, l’avion toucherait roues bloquées.
-- **Protection contre l’hydroplanage** : sur une nappe d’eau, une roue ralentit alors que l’avion va vite ; la comparaison avec la référence fait relâcher le frein jusqu’à ce que la roue retouche la piste.
+- **Protection contre l’hydroplanage** : sur une nappe d’eau, une roue ralentit alors que l’avion va vite ; la comparaison avec la référence fait relâcher le frein jusqu’à ce que la roue retouche la piste. L’hydroplanage, ou aquaplanage, est le moment où le pneu flotte sur l’eau et ne touche plus la piste.
 
 À très basse vitesse, le système se coupe, sinon l’avion ne pourrait pas s’arrêter tout à fait.
 
@@ -18015,7 +18015,7 @@ A **check valve** prevents it from emptying towards the stopped pump. A gauge sh
 It **maintains pressure** on the brakes with nobody on the pedals, to hold the aircraft still. The pressure falls little by little through internal leaks: for a long stop, **chocks** are used. On very hot brakes, avoid leaving it set for long, because discs that are squeezed together cool poorly.
 
 ### Braking the wheels in flight
-After take-off, the wheels are still turning very fast. The **in-flight braking** system **stops them as the gear retracts**: it removes the **gyroscopic loads** on the pivoting leg, the vibration, and the risk of a damaged tyre lashing the pipes in the bay. The nose wheels, which have no brakes, often rub against pads.
+After take-off, the wheels are still turning very fast. The **in-flight braking** system **stops them as the gear retracts**: it removes the **gyroscopic loads** on the pivoting leg, the vibration, and the risk of a damaged tyre lashing the pipes in the bay. The nose wheels, which have no brakes, often rub against pads. A fast-spinning wheel resists when its axle is tilted: that is a gyroscopic force.
 
 The figure shows a system in normal operation. Follow each line from its reservoir: the normal path goes through the anti-skid valve, the other does not.
 
@@ -18047,7 +18047,7 @@ A probe measures the speed of **each wheel**. The computer compares it with an a
 - **Optimum braking**: keep the slip close to maximum grip.
 - **Locked wheel**: a wheel much slower than the others has its brake **fully released**.
 - **Touchdown protection**: no pressure until the wheels have **spun up** or the aircraft is on the ground, even if the pilot is pressing. Without it, the aircraft would touch down with locked wheels.
-- **Hydroplane protection**: on a sheet of water, a wheel slows while the aircraft is fast; the comparison with the reference releases the brake until the wheel touches the runway again.
+- **Hydroplane protection**: on a sheet of water, a wheel slows while the aircraft is fast; the comparison with the reference releases the brake until the wheel touches the runway again. Aquaplaning, or hydroplaning, is when the tyre floats on the water and no longer touches the runway.
 
 At very low speed, the system cuts out, otherwise the aircraft could not come to a complete stop.
 
@@ -18397,7 +18397,7 @@ Conséquence : sans aucune pression, le pilote **ne peut plus braquer** la gouve
 ### Pourquoi une sensation artificielle
 Puisque rien ne remonte, le manche serait aussi léger à 300 kt qu’au parking. Le pilote pourrait braquer trop fort et **dépasser les charges** permises. Un **système de sensation artificielle** (artificial feel) crée donc un effort qui augmente :
 - avec le **déplacement** du manche : un **ressort** ;
-- avec la **vitesse** : un dispositif nourri par la pression dynamique (**q-feel**) durcit le ressort.
+- avec la **vitesse** : un dispositif nourri par la pression dynamique (**q-feel**) durcit le ressort. La pression dynamique est celle que crée la vitesse de l’air : on la sent en sortant la main par la fenêtre d’une voiture.
 
 En panne, ce système peut rester sur un réglage de basse vitesse : à grande vitesse, le manche devient **trop léger** et l’on pilote à petits gestes.
 
@@ -18595,7 +18595,7 @@ Consequence: with no pressure at all, the pilot **can no longer deflect** the co
 ### Why artificial feel is needed
 Since nothing travels back, the column would be as light at 300 kt as on the stand. The pilot could deflect too much and **exceed the permitted loads**. An **artificial feel** system therefore creates a force that increases:
 - with the **movement** of the column: a **spring**;
-- with **speed**: a device fed with dynamic pressure (**q-feel**) stiffens the spring.
+- with **speed**: a device fed with dynamic pressure (**q-feel**) stiffens the spring. Dynamic pressure is the pressure created by the speed of the air: you feel it when you put your hand out of a car window.
 
 If it fails, this system may stay at a low-speed setting: at high speed, the column becomes **too light** and the aircraft is flown with small movements.
 
@@ -21387,7 +21387,7 @@ Réservoirs **au niveau du moteur ou plus bas** : il faut une pompe. L’avion l
 
 Des **clapets de pression** protègent les conduites : ils laissent retourner le carburant au réservoir quand la pression est trop forte, par exemple quand il se dilate dans un tuyau fermé.
 
-Pourquoi gaver la pompe HP ? Elle aspire fort. Sans pression à son entrée, le carburant y forme des bulles de vapeur, surtout en altitude.
+Pourquoi gaver la pompe HP ? Elle aspire fort. Sans pression à son entrée, le carburant y forme des bulles de vapeur, surtout en altitude. Un liquide bout d’autant plus facilement que la pression est faible : en haute montagne, l’eau bout avant 100 °C.
 
 **À retenir**
 
@@ -21593,7 +21593,7 @@ Tanks **level with the engine or lower**: a pump is needed. A light low-wing aer
 
 **Pressure valves** protect the lines: they let fuel return to the tank when the pressure is too high, for example when it expands in a closed pipe.
 
-Why feed the HP pump under pressure? Its suction is strong. Without pressure at its inlet, the fuel forms vapour bubbles there, especially at altitude.
+Why feed the HP pump under pressure? Its suction is strong. Without pressure at its inlet, the fuel forms vapour bubbles there, especially at altitude. A liquid boils more easily when the pressure is low: high in the mountains, water boils below 100 °C.
 
 **Key points**
 
@@ -22013,7 +22013,7 @@ Un équipement muet n’a pas forcément grillé : souvent, le courant n’a plu
 
 ### Tension et courant
 - **Tension** (voltage, symbole U) : la différence de potentiel qui pousse les charges, c’est-à-dire l’énergie donnée à chaque charge. Unité : le **volt** (V). Elle existe **entre deux points**.
-- **Courant** ou intensité (current, symbole I) : la quantité de charges qui passe chaque seconde. Unité : l’**ampère** (A). Il circule **à travers** un organe.
+- **Courant** ou intensité (current, symbole I) : la quantité de charges qui passe chaque seconde. Unité : l’**ampère** (A). Il circule **à travers** un organe. Image utile : la tension est comme la pression de l’eau dans un tuyau, le courant comme son débit.
 
 Le **courant continu** (DC, direct current) circule toujours dans le même sens, par convention du **+** vers le **−** hors de la source.
 
@@ -22054,7 +22054,7 @@ Un interrupteur est placé sous un **cache** (guard) quand son action est **grav
 Un seul calcul répond à deux questions du pilote : combien d’ampères ajoute cet équipement, et combien de chaleur dégage-t-il ?
 
 ### La loi d’Ohm
-La **résistance** (R, en ohms, Ω) mesure l’opposition au courant.
+La **résistance** (R, en ohms, Ω) mesure l’opposition au courant. Dans l’image de l’eau, c’est un tuyau étroit, qui freine le débit.
 
 **U = R × I**, donc I = U ÷ R.
 
@@ -22102,7 +22102,7 @@ Exemple : une résistance de 7 Ω sous 28 V laisse passer 4 A et dissipe 28 × 4
 Les gros avions produisent de l’alternatif et en convertissent une partie en continu. Quatre mots suffisent pour suivre : fréquence, phase, triphasé, déphasage.
 
 ### Un courant qui change de sens
-Le **courant alternatif** (AC, alternating current) change de sens régulièrement. Sa tension monte, redescend, s’annule, s’inverse et recommence : c’est une sinusoïde. Elle vient d’un aimant qui tourne devant une bobine.
+Le **courant alternatif** (AC, alternating current) change de sens régulièrement. Sa tension monte, redescend, s’annule, s’inverse et recommence : c’est une sinusoïde. Elle vient d’un aimant qui tourne devant une bobine. Une sinusoïde est une courbe en vagues régulières.
 
 - Un **cycle** est une alternance positive suivie d’une alternance négative.
 - La **période** est la durée d’un cycle.
@@ -22119,7 +22119,7 @@ La **phase** d’une grandeur alternative dit **où elle en est dans son cycle**
 Un avion peut utiliser les deux : la production et les gros moteurs sont en triphasé ; un petit équipement se branche sur une seule phase, à 115 V.
 
 ### Le déphasage
-Le **déphasage** (phase shift) est le décalage dans le temps entre deux grandeurs de même fréquence, par exemple la tension et le courant d’un circuit.
+Le **déphasage** (phase shift) est le décalage dans le temps entre deux grandeurs de même fréquence, par exemple la tension et le courant d’un circuit. Image : deux coureurs vont à la même allure, mais l’un est parti un peu après l’autre.
 - **Résistance seule** : tension et courant passent ensemble par leur maximum, en phase.
 - **Bobine** (moteur, transformateur) : le courant est **en retard** sur la tension.
 - **Condensateur** : le courant est **en avance**.
@@ -22197,7 +22197,7 @@ Equipment that does not work has not necessarily burnt out: often, the current n
 
 ### Voltage and current
 - **Voltage** (symbol U): the potential difference that pushes the charges, that is, the energy given to each charge. Unit: the **volt** (V). It exists **between two points**.
-- **Current** (symbol I): the quantity of charge passing each second. Unit: the **ampere** (A). It flows **through** a component.
+- **Current** (symbol I): the quantity of charge passing each second. Unit: the **ampere** (A). It flows **through** a component. A useful picture: voltage is like the water pressure in a pipe, current is like the flow.
 
 **Direct current** (DC) always flows in the same direction, by convention from **+** to **−** outside the source.
 
@@ -22238,7 +22238,7 @@ A switch is placed under a **guard** when its action is **serious or irreversibl
 A single calculation answers two pilot questions: how many amperes does this equipment add, and how much heat does it give off?
 
 ### Ohm’s law
-**Resistance** (R, in ohms, Ω) measures the opposition to current.
+**Resistance** (R, in ohms, Ω) measures the opposition to current. In the water picture, it is a narrow pipe that holds back the flow.
 
 **U = R × I**, so I = U ÷ R.
 
@@ -22286,7 +22286,7 @@ For the same power, a higher voltage requires less current, hence thinner cables
 Large aeroplanes generate AC and convert part of it into DC. Four words are enough to follow: frequency, phase, three-phase, phase shift.
 
 ### A current that changes direction
-**Alternating current** (AC) changes direction regularly. Its voltage rises, falls, passes through zero, reverses and starts again: it is a sine wave. It comes from a magnet rotating in front of a coil.
+**Alternating current** (AC) changes direction regularly. Its voltage rises, falls, passes through zero, reverses and starts again: it is a sine wave. It comes from a magnet rotating in front of a coil. A sine wave is a curve made of regular waves.
 
 - A **cycle** is a positive half-wave followed by a negative half-wave.
 - The **period** is the duration of one cycle.
@@ -22303,7 +22303,7 @@ The **phase** of an alternating quantity tells **where it is in its cycle**, in 
 An aeroplane can use both: generation and large motors are three-phase; a small item of equipment is connected to one phase only, at 115 V.
 
 ### Phase shift
-**Phase shift** is the difference in time between two quantities of the same frequency, for example the voltage and the current of a circuit.
+**Phase shift** is the difference in time between two quantities of the same frequency, for example the voltage and the current of a circuit. Picture two runners at the same pace, one of whom started slightly later.
 - **Resistance alone**: voltage and current reach their maximum together, in phase.
 - **Coil** (motor, transformer): the current **lags** the voltage.
 - **Capacitor**: the current **leads** the voltage.
@@ -22620,7 +22620,7 @@ Diodes, transistors et circuits intégrés sont faits de **semi-conducteurs**. Q
 D’où la ventilation des soutes électroniques. Un ventilateur en panne est un problème de calculateurs, pas de confort.
 
 ### Les cinq fonctions
-Chaque entrée et chaque sortie vaut **1** (vrai, présent) ou **0** (faux, absent).
+Chaque entrée et chaque sortie vaut **1** (vrai, présent) ou **0** (faux, absent). Exemples de tous les jours : un four à micro-ondes démarre si la porte est fermée ET si l’on presse le bouton ; une sonnette à deux boutons sonne si l’on presse l’un OU l’autre.
 
 | Fonction | La sortie vaut 1 quand | Forme du symbole ANSI |
 |---|---|---|
@@ -22798,7 +22798,7 @@ Diodes, transistors and integrated circuits are made of **semiconductors**. When
 Hence the ventilation of electronic bays. A failed fan is a computer problem, not a comfort problem.
 
 ### The five functions
-Each input and each output is **1** (true, present) or **0** (false, absent).
+Each input and each output is **1** (true, present) or **0** (false, absent). Everyday examples: a microwave oven starts if the door is closed AND the button is pressed; a doorbell with two buttons rings if one OR the other is pressed.
 
 | Function | The output is 1 when | Shape of the ANSI symbol |
 |---|---|---|
@@ -23020,7 +23020,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Quand toutes les génératrices s’arrêtent, il reste la batterie. Deux nombres disent ce qu’elle vaut : ses volts et ses ampères-heures.
 
 ### À quoi elle sert
-- **Avant la mise en route** : alimenter les premiers circuits et démarrer l’APU, ou un moteur s’il est petit.
+- **Avant la mise en route** : alimenter les premiers circuits et démarrer l’APU (groupe auxiliaire de puissance), ou un moteur s’il est petit.
 - **En vol normal** : elle se recharge et **amortit les variations** de tension de la barre.
 - **En secours** : fournir les équipements essentiels, pendant un temps limité.
 
@@ -23198,7 +23198,7 @@ Après un essai manqué, respecter le temps de repos du démarreur donné par le
 When all the generators stop, the battery is left. Two numbers tell what it is worth: its volts and its ampere-hours.
 
 ### What it is for
-- **Before starting**: supplying the first circuits and starting the APU, or an engine if it is small.
+- **Before starting**: supplying the first circuits and starting the APU (auxiliary power unit), or an engine if it is small.
 - **In normal flight**: it recharges and **smooths the variations** of busbar voltage.
 - **In an emergency**: supplying the essential equipment, for a limited time.
 
@@ -23606,7 +23606,7 @@ Pièges : compter les pôles au lieu des paires, ou oublier de passer des minute
 Un alternateur relié directement au moteur, sans organe qui stabilise sa vitesse, est dit **à fréquence variable** (frequency wild generator). Sa tension reste réglée, mais sa fréquence **suit le régime du moteur**.
 - Il convient aux charges **résistives**, comme le dégivrage électrique : une résistance chauffe de la même façon quelle que soit la fréquence.
 - Il peut aussi nourrir des redresseurs, qui donnent du continu.
-- Il ne convient ni aux moteurs synchrones, ni aux appareils prévus pour 400 Hz. On ne couple pas deux de ces alternateurs.
+- Il ne convient ni aux moteurs synchrones, ni aux appareils prévus pour 400 Hz. On ne couple pas deux de ces alternateurs. Un moteur synchrone tourne à une vitesse fixée par la fréquence : si elle change, il change de vitesse.
 
 Des avions récents ont adopté cette solution, avec des équipements conçus pour une large plage de fréquences.
 
@@ -23777,7 +23777,7 @@ Traps: counting poles instead of pairs, or forgetting to go from minutes to seco
 A generator driven directly by the engine, with nothing to stabilise its speed, is called a **frequency wild generator**. Its voltage is still regulated, but its frequency **follows engine rpm**.
 - It suits **resistive** loads, such as electrical de-icing: a resistance heats in the same way whatever the frequency.
 - It can also feed rectifiers, which give DC.
-- It suits neither synchronous motors nor equipment designed for 400 Hz. Two such generators are not paralleled.
+- It suits neither synchronous motors nor equipment designed for 400 Hz. Two such generators are not paralleled. A synchronous motor turns at a speed set by the frequency: if the frequency changes, so does its speed.
 
 Some recent aeroplanes have adopted this solution, with equipment designed for a wide frequency range.
 
@@ -24049,7 +24049,7 @@ Autre conséquence : un fil positif dénudé qui touche la structure est aussit�
 
 ### Qui consomme quoi ?
 - **Alternatif** : les fortes puissances et les moteurs. Pompes hydrauliques électriques, pompes de gavage, ventilateurs, fours des offices, réchauffage des glaces.
-- **Continu** : les faibles puissances et la commande. Relais et solénoïdes, radios VHF, calculateurs, éclairage de secours, allumage de l’APU, recharge de la batterie.
+- **Continu** : les faibles puissances et la commande. Relais et solénoïdes, radios VHF, calculateurs, éclairage de secours, allumage de l’APU (groupe auxiliaire de puissance), recharge de la batterie. Un relais est un interrupteur commandé par un petit courant ; un solénoïde est une bobine qui, sous tension, tire une tige de métal.
 
 **À retenir**
 
@@ -24170,7 +24170,7 @@ En alternatif, le courant peut être décalé par rapport à la tension, à caus
 - la **puissance apparente** : tension × courant, en **voltampères** (VA, kVA). C’est la puissance totale appelée ;
 - la **puissance active** : celle qui travaille, en **watts** (W, kW). Active = apparente × **facteur de puissance**, un nombre de 0 à 1.
 
-Un alternateur se dimensionne en **kVA** : ses bobinages chauffent selon tout le courant, utile ou non.
+Un alternateur se dimensionne en **kVA** : ses bobinages chauffent selon tout le courant, utile ou non. Image : un verre de soda contient du liquide et de la mousse. Le verre entier est la puissance apparente, le liquide est la puissance active. Il faut un verre assez grand pour les deux.
 
 Exemple : une phase à 115 V débite 200 A avec un facteur de puissance de 0,9. Apparente : 23 kVA. Active : 23 × 0,9 = 20,7 kW.
 
@@ -24300,7 +24300,7 @@ Another consequence: a bare positive wire that touches the structure is immediat
 
 ### Who uses what?
 - **AC**: high powers and motors. Electric hydraulic pumps, fuel boost pumps, fans, galley ovens, window heating.
-- **DC**: low powers and control. Relays and solenoids, VHF radios, computers, emergency lighting, APU ignition, battery charging.
+- **DC**: low powers and control. Relays and solenoids, VHF radios, computers, emergency lighting, APU (auxiliary power unit) ignition, battery charging. A relay is a switch operated by a small current; a solenoid is a coil that pulls a metal rod when energised.
 
 **Remember**
 
@@ -24421,7 +24421,7 @@ In AC the current can be out of step with the voltage, because of motors and tra
 - **apparent power**: voltage × current, in **volt-amperes** (VA, kVA). This is the total power drawn;
 - **active power**: the part that does work, in **watts** (W, kW). Active = apparent × **power factor**, a number from 0 to 1.
 
-A generator is rated in **kVA**: its windings heat up with all the current, useful or not.
+A generator is rated in **kVA**: its windings heat up with all the current, useful or not. Picture a glass of soda with liquid and foam. The whole glass is the apparent power, the liquid is the active power. The glass must be big enough for both.
 
 Example: one phase at 115 V delivers 200 A with a power factor of 0.9. Apparent: 23 kVA. Active: 23 × 0.9 = 20.7 kW.
 
@@ -24778,7 +24778,7 @@ Exemple : 1 260 cm³ balayés et 180 cm³ de volume mort. Le total est 1 440 cm�
 
 ### Ce que le moteur délivre
 - **Régime** (rpm) : tours de vilebrequin par minute.
-- **Couple** (torque) : effort de rotation sur l’arbre, en newtons-mètres (N·m).
+- **Couple** (torque) : effort de rotation sur l’arbre, en newtons-mètres (N·m). C’est ce que l’on exerce avec une clé sur un écrou : plus on force, ou plus la clé est longue, plus le couple est grand.
 - **Puissance** (power output) : couple × vitesse de rotation. Même couple, régime plus haut : plus de puissance.
 - **Pression d’admission** (manifold absolute pressure, MAP) : pression **absolue** dans la tubulure, après le papillon des gaz. Moteur arrêté, l’instrument affiche la pression ambiante. Au ralenti, elle est basse, car le papillon freine l’air.
 
@@ -24955,7 +24955,7 @@ Example: 1,260 cm³ swept and 180 cm³ of clearance volume. The total is 1,440 c
 
 ### What the engine delivers
 - **Rpm**: crankshaft turns per minute.
-- **Torque**: turning effort on the shaft, in newton-metres (N·m).
+- **Torque**: turning effort on the shaft, in newton-metres (N·m). It is what you apply to a nut with a spanner: the harder you pull, or the longer the spanner, the greater the torque.
 - **Power output**: torque × rotational speed. Same torque, higher rpm: more power.
 - **Manifold absolute pressure** (MAP): **absolute** pressure in the intake pipe, after the throttle valve. With the engine stopped, the instrument shows ambient pressure. At idle it is low, because the throttle valve holds back the air.
 
@@ -26461,7 +26461,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 
 ![Deux positions de la commande d’hélice et le calage de pale correspondant](/illustrations/pro-021-122.svg)
 
-Avec une **hélice à vitesse constante** (constant-speed propeller), le pilote choisit un **régime**, et un **régulateur** (governor) change le pas pour le garder. Il tourne avec le moteur et agit en une fraction de seconde.
+Avec une **hélice à vitesse constante** (constant-speed propeller), le pilote choisit un **régime**, et un **régulateur** (governor) change le pas pour le garder. Il tourne avec le moteur et agit en une fraction de seconde. Le pas est l’angle des pales. Au petit pas, elles sont presque à plat dans le plan de rotation : l’hélice tourne facilement, comme un vélo sur un petit développement. Au grand pas, elles avancent davantage à chaque tour, comme sur un grand développement.
 
 ### Dans le régulateur
 - Une **pompe** à engrenages prend l’huile du moteur et élève sa pression.
@@ -26652,7 +26652,7 @@ Leur action est limitée à une petite plage, pour qu’une panne d’un moteur 
 
 ![Two propeller lever positions and the corresponding blade angle](/illustrations/en/pro-021-122.svg)
 
-With a **constant-speed propeller**, the pilot chooses an **rpm**, and a **governor** changes the pitch to hold it. It turns with the engine and acts within a fraction of a second.
+With a **constant-speed propeller**, the pilot chooses an **rpm**, and a **governor** changes the pitch to hold it. It turns with the engine and acts within a fraction of a second. Pitch is the blade angle. In fine pitch the blades lie almost flat in the plane of rotation: the propeller turns easily, like a bicycle in low gear. In coarse pitch they move further forward on each turn, as in high gear.
 
 ### Inside the governor
 - A gear **pump** takes engine oil and raises its pressure.
@@ -28260,7 +28260,7 @@ Les étages avant, aux longues aubes, doivent tourner moins vite que les étages
 Une aube doit frôler le carter sans le toucher, être tenue sans être serrée, et rester mince sans vibrer.
 
 ### Un cliquetis au parking
-Quand le vent fait tourner lentement un moteur arrêté, on entend un **cliquetis**. C’est normal. Les aubes sont montées **avec un peu de jeu** dans les rainures du disque (attache en queue d’aronde ou en sapin). À très bas régime, chacune **bascule** dans son logement à chaque tour. En marche, la **force centrifuge** les plaque et les immobilise. Ce jeu facilite le montage, laisse la place à la dilatation et réduit les efforts au pied de l’aube.
+Quand le vent fait tourner lentement un moteur arrêté, on entend un **cliquetis**. C’est normal. Les aubes sont montées **avec un peu de jeu** dans les rainures du disque (attache en queue d’aronde ou en sapin). À très bas régime, chacune **bascule** dans son logement à chaque tour. En marche, la **force centrifuge** les plaque et les immobilise. Ce jeu facilite le montage, laisse la place à la dilatation et réduit les efforts au pied de l’aube. Ces formes s’emboîtent comme deux pièces de puzzle : on peut faire glisser l’aube dans sa rainure, pas l’arracher vers l’extérieur.
 
 ### Les pertes en bout d’aube
 La pression est plus forte sous l’aube (intrados) que dessus (extrados). Par le petit **jeu** entre le bout et le carter, de l’air passe d’une face à l’autre et **revient vers l’avant**. Ce sont les **pertes en bout d’aube** (tip losses). Conséquences : moins de pression, rendement plus bas, consommation plus forte, et marge réduite avant le décrochage. Un même jeu coûte plus cher aux **derniers étages** : il y représente une plus grande part de la hauteur d’aubes courtes.
@@ -28283,7 +28283,7 @@ Les aubes longues et minces de la **soufflante** et des premiers étages plient 
 
 ## Décrochage et pompage
 
-Une détonation sourde au décollage, une secousse, l’EGT qui grimpe : l’équipage doit comprendre en quelques secondes ce que fait l’air dans le moteur.
+Une détonation sourde au décollage, une secousse, l’EGT (température des gaz d’échappement) qui grimpe : l’équipage doit comprendre en quelques secondes ce que fait l’air dans le moteur.
 
 ### L’angle d’attaque d’une aube
 L’air arrive sur le rotor avec une vitesse **axiale**, pendant que l’aube se déplace **tangentiellement**. L’angle d’attaque dépend du rapport des deux :
@@ -28294,7 +28294,7 @@ Trop grand, l’air décolle de l’aube, comme sur une aile.
 
 ### Deux mots, deux ampleurs
 - **Décrochage du compresseur** (compressor stall) : l’air décolle sur **quelques aubes ou un étage**. Phénomène **local**, parfois passager, parfois discret.
-- **Pompage** (engine surge) : le décrochage gagne tous les étages et **l’écoulement entier** s’effondre. L’air comprimé de la chambre **repart vers l’avant**, puis l’écoulement reprend, et ainsi de suite, plusieurs fois par seconde.
+- **Pompage** (engine surge) : le décrochage gagne tous les étages et **l’écoulement entier** s’effondre. L’air comprimé de la chambre **repart vers l’avant**, puis l’écoulement reprend, et ainsi de suite, plusieurs fois par seconde. Chaque inversion s’entend comme une détonation.
 
 ### Ce qui les provoque
 
@@ -28472,7 +28472,7 @@ The front stages, with long blades, must turn more slowly than the rear stages, 
 A blade must skim the casing without touching it, be held without being clamped, and stay thin without vibrating.
 
 ### Clicking on the stand
-When the wind slowly turns a stopped engine, a **clicking** is heard. This is normal. The blades are fitted **with a little play** in the slots of the disc (dovetail or fir-tree root). At very low rpm, each one **rocks** in its slot at every turn. When the engine runs, **centrifugal force** seats them and holds them still. This play makes assembly easier, leaves room for expansion and reduces the loads at the blade root.
+When the wind slowly turns a stopped engine, a **clicking** is heard. This is normal. The blades are fitted **with a little play** in the slots of the disc (dovetail or fir-tree root). At very low rpm, each one **rocks** in its slot at every turn. When the engine runs, **centrifugal force** seats them and holds them still. This play makes assembly easier, leaves room for expansion and reduces the loads at the blade root. These shapes fit together like two puzzle pieces: the blade can slide along its slot but cannot be pulled outwards.
 
 ### Tip losses
 Pressure is higher on the lower face of the blade than on the upper face. Through the small **clearance** between tip and casing, air passes from one face to the other and **returns forward**. These are **tip losses**. Consequences: less pressure, lower efficiency, higher fuel consumption, and a reduced margin before stall. The same clearance costs more in the **last stages**: there it is a larger share of the height of short blades.
@@ -28495,7 +28495,7 @@ The long, thin blades of the **fan** and of the first stages bend under the load
 
 ## Stall and surge
 
-A dull bang on take-off, a jolt, EGT climbing: within seconds the crew must understand what the air is doing in the engine.
+A dull bang on take-off, a jolt, EGT (exhaust gas temperature) climbing: within seconds the crew must understand what the air is doing in the engine.
 
 ### The angle of attack of a blade
 The air reaches the rotor with an **axial** velocity, while the blade moves **tangentially**. The angle of attack depends on the ratio of the two:
@@ -28506,7 +28506,7 @@ If it is too large, the air separates from the blade, as on a wing.
 
 ### Two words, two scales
 - **Compressor stall**: the air separates on **a few blades or one stage**. A **local** event, sometimes brief, sometimes unnoticed.
-- **Engine surge**: the stall spreads to all stages and **the whole flow** breaks down. The compressed air of the chamber **goes back forward**, then the flow resumes, and so on, several times per second.
+- **Engine surge**: the stall spreads to all stages and **the whole flow** breaks down. The compressed air of the chamber **goes back forward**, then the flow resumes, and so on, several times per second. Each reversal is heard as a bang.
 
 ### What causes them
 
@@ -28861,7 +28861,7 @@ C’est l’ordre **inverse** de celui du compresseur, où le rotor précède le
 ### Trois façons de pousser l’aube
 - **À action** (impulse) : toute la **chute de pression** a lieu dans le **distributeur**, dont les passages convergent. Le jet frappe l’aube en forme d’auget, qui le dévie. Entre les aubes du rotor, la section est constante : la **pression n’y change pas**.
 - **À réaction** (reaction) : dans la définition simple, celle que l’on retient pour l’examen, le distributeur **dirige** les gaz sans changer leur pression. Les passages du **rotor** convergent : les gaz s’y détendent, y accélèrent, et leur réaction pousse l’aube. C’est un modèle : dans un moteur réel, le distributeur détend toujours une partie des gaz.
-- **À action et réaction** (impulse-reaction) : la chute de pression est **partagée**. C’est la solution courante. L’aube est vrillée : plutôt à action au **pied**, plutôt à réaction au **bout**. Le travail et la vitesse de sortie sont ainsi réguliers sur toute la hauteur.
+- **À action et réaction** (impulse-reaction) : la chute de pression est **partagée**. C’est la solution courante. L’aube est vrillée : plutôt à action au **pied**, plutôt à réaction au **bout**. Le travail et la vitesse de sortie sont ainsi réguliers sur toute la hauteur. Image : l’action est le jet d’eau qui pousse la roue d’un moulin ; la réaction est le tourniquet d’arrosage, poussé par l’eau qu’il rejette.
 
 ### Ce qui change dans un étage à action et réaction
 
@@ -28881,7 +28881,7 @@ Sur l’étage entier, pression et température baissent, et la vitesse absolue 
 
 ## Chaleur, contraintes et jeux : les limites de la turbine
 
-Le premier étage de turbine décide de la poussée maximale et de la durée de vie du moteur. C’est pour lui que l’équipage surveille l’EGT.
+Le premier étage de turbine décide de la poussée maximale et de la durée de vie du moteur. C’est pour lui que l’équipage surveille l’EGT (température des gaz d’échappement).
 
 ### La température limite la poussée
 Plus de poussée demande plus de carburant, donc des gaz plus chauds à l’entrée de la turbine. Or le métal des aubes perd sa résistance à chaud. La **température d’entrée turbine** (turbine inlet temperature, TIT) est donc la **limite principale** : l’air ne manque pas pour brûler davantage de carburant, mais la turbine ne le supporterait pas. Trop chaude pour être mesurée directement en général, elle est surveillée par l’**EGT**, prise plus en arrière.
@@ -28938,7 +28938,7 @@ Cette notion ne concerne pas les turbopropulseurs : leurs gaz sortent lentement.
 
 ### Le bruit du jet
 Le bruit naît **derrière** le moteur, là où le jet rapide se **mélange** brutalement à l’air calme. Il augmente très vite avec l’**écart de vitesse**. On le réduit ainsi :
-- **jet plus lent** : grand taux de dilution, le moyen le plus efficace ;
+- **jet plus lent** : grand taux de dilution (beaucoup d’air contourne le cœur du moteur), le moyen le plus efficace ;
 - **mélange mieux réparti** : tuyère à lobes ou bord en dents (chevrons), qui augmente la surface de contact entre le jet et l’air ; l’écart de vitesse s’efface plus près de la tuyère, sans grands tourbillons ;
 - **panneaux absorbants** dans les conduits, contre le bruit de la soufflante et de la turbine.
 
@@ -29052,7 +29052,7 @@ This is the **reverse** order of the compressor, where the rotor comes before th
 ### Three ways of pushing the blade
 - **Impulse**: the whole **pressure drop** takes place in the **guide vanes**, whose passages converge. The jet strikes the bucket-shaped blade, which turns it. Between the rotor blades, the area is constant: the **pressure does not change there**.
 - **Reaction**: in the simple definition, the one to remember for the exam, the guide vanes **direct** the gases without changing their pressure. The passages of the **rotor** converge: the gases expand and accelerate there, and their reaction pushes the blade. This is a model: in a real engine, the guide vanes always expand some of the gases.
-- **Impulse-reaction**: the pressure drop is **shared**. This is the common solution. The blade is twisted: more impulse at the **root**, more reaction at the **tip**. Work and outlet velocity are thus uniform over the whole height.
+- **Impulse-reaction**: the pressure drop is **shared**. This is the common solution. The blade is twisted: more impulse at the **root**, more reaction at the **tip**. Work and outlet velocity are thus uniform over the whole height. Picture this: impulse is the water jet pushing a mill wheel; reaction is the garden sprinkler, driven by the water it throws out.
 
 ### What changes in an impulse-reaction stage
 
@@ -29072,7 +29072,7 @@ Over the whole stage, pressure and temperature fall, and absolute velocity retur
 
 ## Heat, stress and clearances: the limits of the turbine
 
-The first turbine stage decides the maximum thrust and the life of the engine. It is for its sake that the crew monitors EGT.
+The first turbine stage decides the maximum thrust and the life of the engine. It is for its sake that the crew monitors EGT (exhaust gas temperature).
 
 ### Temperature limits thrust
 More thrust requires more fuel, hence hotter gases at the turbine inlet. But blade metal loses its strength when hot. **Turbine inlet temperature** (TIT) is therefore the **main limit**: there is no lack of air to burn more fuel, but the turbine would not withstand it. As it is generally too hot to be measured directly, it is monitored through **EGT**, taken further aft.
@@ -29129,7 +29129,7 @@ This idea does not apply to turboprops: their gases leave slowly.
 
 ### Jet noise
 The noise arises **behind** the engine, where the fast jet **mixes** violently with the still air. It increases very quickly with the **velocity difference**. It is reduced as follows:
-- **slower jet**: high bypass ratio, the most effective means;
+- **slower jet**: high bypass ratio (a lot of air goes round the engine core), the most effective means;
 - **better distributed mixing**: lobed nozzle or serrated edge (chevrons), which increases the contact surface between the jet and the air; the velocity difference fades closer to the nozzle, without large eddies;
 - **absorbent panels** in the ducts, against fan and turbine noise.
 
@@ -29406,7 +29406,7 @@ Un réacteur monte, manette fixe. L’air est de moins en moins dense : chaque s
 Sur un avion de ligne récent, aucune commande mécanique ne relie la manette au moteur. Tout passe par un calculateur fixé sur le réacteur. L’équipage doit savoir ce qu’il fait seul, et ce qui se passe quand une partie tombe en panne.
 
 ### De la manette au moteur
-La manette de poussée ne porte que des capteurs d’**angle** (thrust lever angle, TLA). Cet angle part en **signaux électriques** vers le calculateur (electronic engine control, EEC, ou ECU). Celui-ci en déduit une poussée, donc un N1 ou un EPR à atteindre, puis dose le carburant.
+La manette de poussée ne porte que des capteurs d’**angle** (thrust lever angle, TLA). Cet angle part en **signaux électriques** vers le calculateur (electronic engine control, EEC, ou ECU). Celui-ci en déduit une poussée, donc un N1 ou un EPR (rapport de pression du moteur) à atteindre, puis dose le carburant.
 
 ### Ce que le FADEC commande
 Le FADEC n’est pas une boîte : c’est l’**ensemble** calculateur, câblage, capteurs et organes commandés.
@@ -29614,7 +29614,7 @@ A jet climbs with the lever fixed. The air is less and less dense: each second, 
 On a recent airliner, no mechanical control links the lever to the engine. Everything goes through a computer mounted on the engine. The crew must know what it does alone, and what happens when part of it fails.
 
 ### From lever to engine
-The thrust lever carries only **angle** sensors (thrust lever angle, TLA). This angle travels as **electrical signals** to the computer (electronic engine control, EEC, or ECU). The computer derives a thrust from it, hence an N1 or EPR to reach, and then meters the fuel.
+The thrust lever carries only **angle** sensors (thrust lever angle, TLA). This angle travels as **electrical signals** to the computer (electronic engine control, EEC, or ECU). The computer derives a thrust from it, hence an N1 or EPR (engine pressure ratio) to reach, and then meters the fuel.
 
 ### What the FADEC controls
 FADEC is not a box: it is the **whole set** of computer, wiring, sensors and controlled components.
@@ -29957,7 +29957,7 @@ L’allumage **continu** se met avant le risque : forte pluie ou grêle, turbule
 Un réacteur arrêté ne comprime rien. Il faut d’abord un moteur extérieur pour lancer son rotor : le **démarreur**. Sur un réacteur à deux corps, il entraîne le **corps haute pression** (N2), par le boîtier d’accessoires. Le corps basse pression (N1) suit, poussé par l’air qui traverse le moteur.
 
 ### Le démarreur électrique
-Un moteur à courant continu, alimenté par la batterie ou un groupe de parc. Simple et autonome, il équipe les petits réacteurs, les turbopropulseurs et les APU. C’est souvent un **démarreur-génératrice**, qui produit du courant une fois le moteur lancé. Sa limite est la masse : un gros réacteur demanderait un moteur et des câbles très lourds.
+Un moteur à courant continu, alimenté par la batterie ou un groupe de parc. Simple et autonome, il équipe les petits réacteurs, les turbopropulseurs et les APU (groupe auxiliaire de puissance). C’est souvent un **démarreur-génératrice**, qui produit du courant une fois le moteur lancé. Sa limite est la masse : un gros réacteur demanderait un moteur et des câbles très lourds.
 
 ### Le démarreur pneumatique
 Il équipe la plupart des gros réacteurs, car il donne **un couple élevé pour une masse faible**. Ses organes :
@@ -30027,7 +30027,7 @@ Le reste se surveille comme au sol : prise de flamme, EGT, régime. L’accélé
 Après le toucher, l’inverseur transforme une partie de la poussée en freinage. Le moteur tourne toujours dans le même sens : on change **la direction du jet**, vers le côté et vers l’avant. L’angle reste loin de 180°, si bien que la poussée inverse est bien plus faible que la poussée directe.
 
 ### Inverseur à flux chaud (hot-stream reverser)
-Il dévie les gaz de la turbine, ou le jet entier quand les deux flux sortent par la même tuyère. On le trouve sur les turboréacteurs simple flux et à faible taux de dilution.
+Il dévie les gaz de la turbine, ou le jet entier quand les deux flux sortent par la même tuyère. On le trouve sur les turboréacteurs simple flux et à faible taux de dilution. Le taux de dilution compare l’air qui contourne le cœur du moteur à celui qui le traverse.
 - **Coquilles** (clamshell doors, bucket doors) : deux grandes portes pivotent, se rejoignent **derrière la tuyère** ou dans celle-ci, et renvoient le jet vers l’avant.
 - Les pièces travaillent dans des gaz très chauds : elles sont lourdes et coûteuses.
 
@@ -30138,7 +30138,7 @@ Each engine has **two separate ignition systems**, each with its own supply, uni
 A stopped jet engine compresses nothing. An outside motor must first spin its rotor: the **starter**. On a twin-spool engine it drives the **high-pressure spool** (N2), through the accessory gearbox. The low-pressure spool (N1) follows, pushed by the air passing through the engine.
 
 ### The electric starter
-A direct-current motor fed by the battery or a ground power unit. Simple and self-contained, it is fitted to small jet engines, turboprops and APUs. It is often a **starter-generator**, which produces current once the engine is running. Its limit is mass: a large engine would need a very heavy motor and cables.
+A direct-current motor fed by the battery or a ground power unit. Simple and self-contained, it is fitted to small jet engines, turboprops and APUs (auxiliary power unit). It is often a **starter-generator**, which produces current once the engine is running. Its limit is mass: a large engine would need a very heavy motor and cables.
 
 ### The pneumatic starter
 It is fitted to most large jet engines, because it gives **high torque for a low mass**. Its components:
@@ -30208,7 +30208,7 @@ The rest is monitored as on the ground: light-up, EGT, rpm. Acceleration is slow
 After touchdown, the reverser turns part of the thrust into braking. The engine always rotates in the same direction: what changes is **the direction of the jet**, sideways and forwards. The angle stays far from 180°, so reverse thrust is much weaker than forward thrust.
 
 ### Hot-stream reverser
-It deflects the turbine gases, or the whole jet when both streams leave through the same nozzle. It is found on turbojets and low bypass ratio engines.
+It deflects the turbine gases, or the whole jet when both streams leave through the same nozzle. It is found on turbojets and low bypass ratio engines. The bypass ratio compares the air that goes round the engine core with the air that goes through it.
 - **Clamshell doors, or bucket doors**: two large doors pivot, meet **behind the nozzle** or inside it, and send the jet forwards.
 - The parts work in very hot gases: they are heavy and expensive.
 
@@ -31187,7 +31187,7 @@ Conditionnement d’air, antigivrage : chaque vanne ouverte prend au compresseur
 - Même carburant pour moins de poussée : la **consommation spécifique augmente**.
 
 ### Si le régulateur garde la poussée
-Il ajoute du carburant pour tenir N1 ou l’EPR. La poussée est conservée, mais l’**EGT** et le débit montent davantage. Près de la limite de température, il n’y a plus de réserve : la poussée disponible au décollage baisse. C’est pourquoi le calcul du décollage tient compte de l’antigivrage et du conditionnement d’air, et que certains décollages se font prélèvements coupés.
+Il ajoute du carburant pour tenir N1 ou l’EPR. La poussée est conservée, mais l’**EGT** (température des gaz d’échappement) et le débit montent davantage. Près de la limite de température, il n’y a plus de réserve : la poussée disponible au décollage baisse. C’est pourquoi le calcul du décollage tient compte de l’antigivrage et du conditionnement d’air, et que certains décollages se font prélèvements coupés.
 
 ### Exemple
 Sans prélèvement : 2 000 kg/h pour 40 kN, soit 50 kg/h par kN. Avec prélèvement : 2 028 kg/h pour 39 kN, soit 52. La consommation spécifique augmente de 4 %, alors que le débit n’a pris que 1,4 % : il faut diviser par la nouvelle poussée.
@@ -31367,7 +31367,7 @@ Air conditioning, anti-icing: every open valve takes from the compressor air tha
 - Same fuel for less thrust: the **specific fuel consumption increases**.
 
 ### If the fuel control keeps the thrust
-It adds fuel to hold N1 or the EPR. Thrust is kept, but the **EGT** and the fuel flow rise further. Near the temperature limit there is no reserve left: the available take-off thrust falls. This is why take-off calculations take account of anti-icing and air conditioning, and why some take-offs are made with the bleeds off.
+It adds fuel to hold N1 or the EPR. Thrust is kept, but the **EGT** (exhaust gas temperature) and the fuel flow rise further. Near the temperature limit there is no reserve left: the available take-off thrust falls. This is why take-off calculations take account of anti-icing and air conditioning, and why some take-offs are made with the bleeds off.
 
 ### Example
 Without bleed: 2,000 kg/h for 40 kN, that is 50 kg/h per kN. With bleed: 2,028 kg/h for 39 kN, that is 52. The specific fuel consumption increases by 4 %, although the fuel flow rose by only 1.4 %: it must be divided by the new thrust.
@@ -31578,7 +31578,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Dans une soute ou des toilettes, un feu couve d’abord sans grande chaleur. La fumée arrive avant la flamme : c’est elle que l’on cherche.
 
 ### Le détecteur optique
-Une lampe éclaire une petite chambre où passe l’air du compartiment. Une **cellule photoélectrique** est placée **hors du faisceau direct** : en air propre, elle ne reçoit presque rien. Les particules de fumée **diffusent** la lumière dans toutes les directions ; une partie atteint la cellule. **Davantage de lumière reçue** : alarme.
+Une lampe éclaire une petite chambre où passe l’air du compartiment. Une **cellule photoélectrique** est placée **hors du faisceau direct** : en air propre, elle ne reçoit presque rien. Les particules de fumée **diffusent** la lumière dans toutes les directions ; une partie atteint la cellule. **Davantage de lumière reçue** : alarme. C’est le même effet qu’un rayon de soleil dans une pièce sombre : on le voit seulement si l’air contient de la poussière.
 
 ### Le détecteur à ionisation
 Une très faible source radioactive **ionise** l’air entre deux plaques sous tension : un petit **courant** circule. Les particules de fumée captent les ions et les ralentissent. Le **courant baisse** ; sous un seuil, l’alarme part.
@@ -31611,7 +31611,7 @@ Un **tube métallique fin** fait le tour de la zone. Il contient un ou deux fils
 - la **résistance** entre le fil et le tube **diminue** ;
 - la **capacité** du même ensemble **augmente**.
 
-Un **court-circuit** par écrasement fait aussi chuter la résistance, mais sans hausse de capacité. Mesurer les deux grandeurs évite donc une fausse alarme.
+Un **court-circuit** par écrasement fait aussi chuter la résistance, mais sans hausse de capacité. Mesurer les deux grandeurs évite donc une fausse alarme. La capacité est l’aptitude de cet ensemble à garder une charge électrique, comme un condensateur.
 
 ### La boucle à gaz
 Un tube scellé contient de l’**hélium** sous pression et une âme chargée d’**hydrogène**. Une surchauffe générale dilate l’hélium ; une flamme localisée fait dégager l’hydrogène. Dans les deux cas, la **pression monte** et ferme le contact d’**alarme**.
@@ -31658,7 +31658,7 @@ Le Halon interrompt la réaction de combustion et laisse peu de traces. Comme il
 Des pastilles sur le fuselage renseignent au sol. La **rouge** éjectée : bouteille vidée par **surpression thermique**. La **jaune** éjectée : décharge **commandée** par l’équipage.
 
 ### Deux décharges par moteur
-La norme CS 25.1195 exige, pour chaque moteur, **deux décharges**. Souvent, deux bouteilles sont **communes** aux deux moteurs : chacune a deux sorties et deux cartouches. Chaque moteur dispose bien de deux décharges, mais ce ne sont pas quatre décharges au total. L’APU peut n’avoir qu’une seule bouteille.
+La norme CS 25.1195 exige, pour chaque moteur, **deux décharges**. Souvent, deux bouteilles sont **communes** aux deux moteurs : chacune a deux sorties et deux cartouches. Chaque moteur dispose bien de deux décharges, mais ce ne sont pas quatre décharges au total. L’APU (groupe auxiliaire de puissance) peut n’avoir qu’une seule bouteille.
 
 ### Après la décharge
 La procédure type attend environ 30 secondes, puis fait décharger la seconde bouteille si l’alarme feu est toujours là. Alarme éteinte ? On **teste** la détection. Si le test est bon, le feu est éteint. S’il échoue, les boucles ont peut-être brûlé : **rien ne prouve** que le feu soit éteint.
@@ -31714,7 +31714,7 @@ Sur certains avions, un jet d’**air chaud** à la base du pare-brise écarte a
 In a cargo hold or a lavatory, a fire first smoulders without much heat. Smoke comes before flame: that is what is looked for.
 
 ### The optical detector
-A lamp lights a small chamber through which the compartment air passes. A **photoelectric cell** is placed **outside the direct beam**: in clean air, it receives almost nothing. Smoke particles **scatter** the light in all directions; some of it reaches the cell. **More light received**: warning.
+A lamp lights a small chamber through which the compartment air passes. A **photoelectric cell** is placed **outside the direct beam**: in clean air, it receives almost nothing. Smoke particles **scatter** the light in all directions; some of it reaches the cell. **More light received**: warning. It is the same effect as a sunbeam in a dark room: you see it only if there is dust in the air.
 
 ### The ionising detector
 A very weak radioactive source **ionises** the air between two plates under voltage: a small **current** flows. Smoke particles capture the ions and slow them down. The **current falls**; below a threshold, the warning is triggered.
@@ -31747,7 +31747,7 @@ A **thin metal tube** runs around the zone. It contains one or two wires embedde
 - the **resistance** between wire and tube **decreases**;
 - the **capacitance** of the same assembly **increases**.
 
-A **short circuit** caused by crushing also makes the resistance drop, but with no rise in capacitance. Measuring both quantities therefore avoids a false warning.
+A **short circuit** caused by crushing also makes the resistance drop, but with no rise in capacitance. Measuring both quantities therefore avoids a false warning. Capacitance is the ability of this assembly to hold an electric charge, like a capacitor.
 
 ### The gaseous loop
 A sealed tube contains **helium** under pressure and a core charged with **hydrogen**. A general overheat expands the helium; a local flame makes the hydrogen come out. In both cases, the **pressure rises** and closes the **warning** contact.
@@ -31794,7 +31794,7 @@ Halon interrupts the combustion reaction and leaves little residue. As it destro
 Discs on the fuselage give information on the ground. **Red** ejected: bottle emptied by **thermal overpressure**. **Yellow** ejected: discharge **commanded** by the crew.
 
 ### Two discharges per engine
-CS 25.1195 requires **two discharges** for each engine. Often, two bottles are **shared** by both engines: each has two outlets and two cartridges. Each engine does have two discharges available, but this does not make four discharges in total. The APU may have only one bottle.
+CS 25.1195 requires **two discharges** for each engine. Often, two bottles are **shared** by both engines: each has two outlets and two cartridges. Each engine does have two discharges available, but this does not make four discharges in total. The APU (auxiliary power unit) may have only one bottle.
 
 ### After the discharge
 The typical procedure waits about 30 seconds, then has the second bottle discharged if the fire warning is still there. Warning out? The detection is **tested**. If the test is good, the fire is out. If it fails, the loops may have burnt: **nothing proves** that the fire is out.
@@ -34054,7 +34054,7 @@ En IFR, une seule expression peut porter une route, un niveau et une série de r
 - **MINIMUM FUEL** : il ne reste qu’un aérodrome d’atterrissage possible, et tout changement de la clairance peut faire entamer la réserve finale de carburant. Ce n’est pas une déclaration d’urgence.
 
 ### Navigation fondée sur les performances
-La **navigation fondée sur les performances** (PBN) exige une précision donnée, dite RNAV ou RNP.
+La **navigation fondée sur les performances** (PBN) exige une précision donnée, dite RNAV (navigation de surface) ou RNP (qualité de navigation requise).
 
 | Situation | Pilote |
 |---|---|
@@ -34287,7 +34287,7 @@ In IFR, a single phrase can carry a route, a level and a series of restrictions.
 - **MINIMUM FUEL**: only one landing aerodrome remains possible, and any change to the clearance may mean landing with less than the final reserve fuel. It is not an emergency declaration.
 
 ### Performance-based navigation
-**Performance-based navigation** (PBN) requires a given accuracy, called RNAV or RNP.
+**Performance-based navigation** (PBN) requires a given accuracy, called RNAV (area navigation) or RNP (required navigation performance).
 
 | Situation | Pilot |
 |---|---|
@@ -36388,7 +36388,7 @@ Le **contrat** est la forme de la demande D-ATIS : une fois, ou avec envoi autom
 ### Exemple vocal décodé
 « INFORMATION HOTEL, TIME 0720, RNP APPROACH RUNWAY 31, TRANSITION LEVEL 60, WIND 290 DEGREES 12 KNOTS, VISIBILITY 6 KILOMETRES, LIGHT RAIN, CLOUD SCATTERED 800 FEET, OVERCAST 2 000 FEET, TEMPERATURE 7, DEW POINT 5, QNH 998 »
 
-Observation de 0720 UTC, approche RNP piste 31, vent magnétique du 290° pour 12 kt, 6 km sous pluie faible. Plafond : **2 000 ft**, car SCATTERED ne compte pas.
+Observation de 0720 UTC, approche RNP (qualité de navigation requise) piste 31, vent magnétique du 290° pour 12 kt, 6 km sous pluie faible. Plafond : **2 000 ft**, car SCATTERED ne compte pas.
 
 ### Exemple D-ATIS décodé
 Le texte abrège : « VIS 1200M FG », visibilité 1 200 m, brouillard ; « BKN 300FT », plafond 300 ft ; « T04 DP04 », température 4 °C, point de rosée 4 °C.
@@ -36611,7 +36611,7 @@ The **contract** is the form of the D-ATIS request: once, or with each update se
 ### Voice example decoded
 “INFORMATION HOTEL, TIME 0720, RNP APPROACH RUNWAY 31, TRANSITION LEVEL 60, WIND 290 DEGREES 12 KNOTS, VISIBILITY 6 KILOMETRES, LIGHT RAIN, CLOUD SCATTERED 800 FEET, OVERCAST 2,000 FEET, TEMPERATURE 7, DEW POINT 5, QNH 998”
 
-Observation at 0720 UTC, RNP approach runway 31, magnetic wind from 290° at 12 kt, 6 km in light rain. Ceiling: **2,000 ft**, because SCATTERED does not count.
+Observation at 0720 UTC, RNP (required navigation performance) approach runway 31, magnetic wind from 290° at 12 kt, 6 km in light rain. Ceiling: **2,000 ft**, because SCATTERED does not count.
 
 ### D-ATIS example decoded
 The text is abbreviated: “VIS 1200M FG”, visibility 1,200 m, fog; “BKN 300FT”, ceiling 300 ft; “T04 DP04”, temperature 4 °C, dew point 4 °C.
@@ -37071,7 +37071,7 @@ Vérifiez la **fréquence affichée**, le **volume**, le **squelch** (réglage d
 ### Ensuite, l’ordre des appels
 - la **fréquence précédente** : le contrôleur qui vous a transféré y est encore ;
 - si cela échoue, **une autre fréquence appropriée à la route** ;
-- puis l’**organisme ATS** compétent, **d’autres organismes** ou **d’autres avions**, par **tous les moyens** : liaison de données, téléphone satellitaire, téléphone portable.
+- puis l’**organisme ATS** (services de la circulation aérienne) compétent, **d’autres organismes** ou **d’autres avions**, par **tous les moyens** : liaison de données, téléphone satellitaire, téléphone portable.
 
 Dès qu’un contact est obtenu, vous dites que la fréquence assignée n’a pas pu être jointe.
 
@@ -37211,7 +37211,7 @@ Si la **carte** du départ ou de l’arrivée publie une procédure de panne, **
 
 - 20 minutes au dernier niveau, ou au minimum s’il est plus haut ; puis plan de vol.
 - Descente à l’EAT, sinon à l’ETA ; 30 minutes pour se poser.
-- La carte SID ou STAR passe d’abord.
+- La carte SID (départ normalisé aux instruments) ou STAR (arrivée normalisée aux instruments) passe d’abord.
 
 ## La fréquence bloquée
 
@@ -37400,7 +37400,7 @@ If the departure or arrival **chart** publishes a failure procedure, **that is t
 
 - 20 minutes at the last level, or at the minimum if higher; then the flight plan.
 - Descent at the EAT, otherwise at the ETA; 30 minutes to land.
-- The SID or STAR chart comes first.
+- The SID (standard instrument departure) or STAR (standard instrument arrival) chart comes first.
 
 ## The blocked frequency
 
@@ -37737,7 +37737,7 @@ La station appelée, ou la première qui peut aider :
 
 - **accuse réception immédiatement** : KLR7, REIMS CONTROL, ROGER MAYDAY ;
 - **prend la direction des communications**, ou la confie clairement à une autre station et le dit à l’avion ;
-- **prévient** aussitôt l’organisme ATS concerné, et l’exploitant de l’avion ;
+- **prévient** aussitôt l’organisme ATS (services de la circulation aérienne) concerné, et l’exploitant de l’avion ;
 - **avertit les autres organismes** de ne pas envoyer de trafic nouveau sur la fréquence.
 
 ### Message d’urgence
@@ -37926,7 +37926,7 @@ The station called, or the first one able to help:
 
 - **acknowledges immediately**: KLR7, REIMS CONTROL, ROGER MAYDAY;
 - **takes control of the communications**, or clearly hands it to another station and tells the aircraft;
-- at once **informs** the ATS unit concerned, and the aircraft operator;
+- at once **informs** the ATS (air traffic services) unit concerned, and the aircraft operator;
 - **warns the other units** not to send new traffic to the frequency.
 
 ### Urgency message
@@ -38204,7 +38204,7 @@ L’émission est en **modulation d’amplitude**. Tous partagent la même voie 
 | **123,450 MHz** | Conversation entre avions, au-dessus de zones éloignées ou océaniques |
 
 ### Quand la VHF ne suffit plus
-Au milieu d’un océan, aucune station VHF n’est en vue. La phonie passe alors en **HF**, de 3 à 30 MHz : l’**ionosphère** renvoie l’onde vers le sol, à des milliers de kilomètres. Le prix à payer est le bruit et la variation entre le jour et la nuit. La liaison par satellite et le CPDLC complètent la HF.
+Au milieu d’un océan, aucune station VHF n’est en vue. La phonie passe alors en **HF**, de 3 à 30 MHz : l’**ionosphère** renvoie l’onde vers le sol, à des milliers de kilomètres. Le prix à payer est le bruit et la variation entre le jour et la nuit. La liaison par satellite et le CPDLC (dialogue écrit avec le contrôleur) complètent la HF.
 
 **À retenir**
 
@@ -38372,7 +38372,7 @@ Transmission uses **amplitude modulation**. All share the same channel: only one
 | **123.450 MHz** | Conversation between aircraft, over remote or oceanic areas |
 
 ### When VHF is no longer enough
-In the middle of an ocean, no VHF station is in sight. Voice then uses **HF**, from 3 to 30 MHz: the **ionosphere** returns the wave to the ground, thousands of kilometres away. The price to pay is noise and variation between day and night. Satellite link and CPDLC complement HF.
+In the middle of an ocean, no VHF station is in sight. Voice then uses **HF**, from 3 to 30 MHz: the **ionosphere** returns the wave to the ground, thousands of kilometres away. The price to pay is noise and variation between day and night. Satellite link and CPDLC (written dialogue with the controller) complement HF.
 
 **Key points**
 
@@ -39422,7 +39422,7 @@ Exemple : obstacle 3 900 ft, marge 1 000 ft, QNH 1 000, écart ISA −10 °C. 4 
 
 ## Montée et descente : temps et distance
 
-Passer au-dessus d’une TMA, franchir une crête, arriver au tour de piste à la bonne altitude : dans les trois cas, il faut savoir où la montée finit et où la descente commence.
+Passer au-dessus d’une TMA (région de contrôle terminale), franchir une crête, arriver au tour de piste à la bonne altitude : dans les trois cas, il faut savoir où la montée finit et où la descente commence.
 
 ### Les deux divisions
 - **Temps** (min) = différence d’altitude ÷ taux de montée ou de descente (ft/min).
@@ -39474,7 +39474,7 @@ Lire le relèvement dans l’autre sens place le point de l’autre côté de la
 Une erreur d’1° décale le point de 1 NM à 60 NM : on choisit une balise proche.
 
 ### Par coordonnées
-On relève latitude et longitude sur la carte, ou mieux dans une publication officielle, dans le système **WGS-84**, celui du GNSS. Puis on vérifie le **format** attendu :
+On relève latitude et longitude sur la carte, ou mieux dans une publication officielle, dans le système **WGS-84** (modèle mondial de la forme de la Terre), celui du GNSS. Puis on vérifie le **format** attendu :
 
 | Format | Exemple |
 |---|---|
@@ -39514,7 +39514,7 @@ La piste en service dépend du vent de l’heure d’arrivée. On prépare donc 
 - **Dégagement** : ses arrivées, car on s’y rend quand la charge de travail est déjà forte.
 
 ### Choisir un point d’entrée
-Le point d’entrée doit être atteint **avant** d’entrer dans la CTR, sans traverser une zone réglementée au passage. Le plus proche à vol d’oiseau n’est donc pas toujours utilisable : on trace la ligne jusqu’au point, puis on regarde ce qu’elle traverse.
+Le point d’entrée doit être atteint **avant** d’entrer dans la CTR (zone de contrôle d’aérodrome), sans traverser une zone réglementée au passage. Le plus proche à vol d’oiseau n’est donc pas toujours utilisable : on trace la ligne jusqu’au point, puis on regarde ce qu’elle traverse.
 
 **À retenir**
 
@@ -39600,7 +39600,7 @@ Example: obstacle 3,900 ft, margin 1,000 ft, QNH 1,000, ISA deviation −10 °C.
 
 ## Climb and descent: time and distance
 
-Passing above a TMA, clearing a ridge, reaching the circuit at the right altitude: in all three cases you must know where the climb ends and where the descent begins.
+Passing above a TMA (terminal control area), clearing a ridge, reaching the circuit at the right altitude: in all three cases you must know where the climb ends and where the descent begins.
 
 ### The two divisions
 - **Time** (min) = altitude difference ÷ rate of climb or descent (ft/min).
@@ -39652,7 +39652,7 @@ Reading the bearing the other way puts the point on the other side of the beacon
 An error of 1° shifts the point by 1 NM at 60 NM: choose a nearby beacon.
 
 ### By coordinates
-Read latitude and longitude on the chart, or better in an official publication, in the **WGS-84** system, the one used by GNSS. Then check the **format** expected:
+Read latitude and longitude on the chart, or better in an official publication, in the **WGS-84** (worldwide model of the shape of the Earth) system, the one used by GNSS. Then check the **format** expected:
 
 | Format | Example |
 |---|---|
@@ -39692,7 +39692,7 @@ The runway in use depends on the wind at the time of arrival. So prepare each po
 - **Alternate**: its arrivals, because you go there when the workload is already high.
 
 ### Choosing an entry point
-The entry point must be reached **before** entering the CTR, without crossing a restricted area on the way. The closest one as the crow flies is therefore not always usable: draw the line to the point, then look at what it crosses.
+The entry point must be reached **before** entering the CTR (aerodrome control zone), without crossing a restricted area on the way. The closest one as the crow flies is therefore not always usable: draw the line to the point, then look at what it crosses.
 
 **Key points**
 
@@ -40955,7 +40955,7 @@ L’obstacle est cherché dans un rayon de **8 km** autour de la position estim�
 ### Qui est responsable ?
 Le **commandant de bord**, dans tous les espaces. Une autorisation du contrôleur ne le dégage pas : si l’altitude autorisée est trop basse, il la refuse et en demande une plus élevée. Hors espace contrôlé, il détermine lui-même le niveau le plus bas utilisable, avec le QNH et la température.
 
-**Exception : le guidage** (vectoring). Quand le contrôleur donne des caps à un vol IFR, ou un trajet direct qui l’écarte de la route ATS, il doit assurer la marge d’obstacles jusqu’à ce que le pilote **reprenne sa propre navigation**. En effet, l’équipage guidé ne sait pas toujours où il est par rapport au relief.
+**Exception : le guidage** (vectoring). Quand le contrôleur donne des caps à un vol IFR, ou un trajet direct qui l’écarte de la route ATS (services de la circulation aérienne), il doit assurer la marge d’obstacles jusqu’à ce que le pilote **reprenne sa propre navigation**. En effet, l’équipage guidé ne sait pas toujours où il est par rapport au relief.
 
 ### L’altitude minimale de guidage
 La **MVA** (minimum vectoring altitude) est la plus basse que le contrôleur puisse assigner en guidage. Établie sur de petits secteurs, elle peut être **inférieure à la MSA** : la carte de l’équipage n’explique donc pas toujours l’altitude reçue. Le pilote continue de surveiller sa position avec ses instruments. En cas de **panne de communications** pendant le guidage, ou sans nouvelle instruction dans un délai normal, il monte **immédiatement à la MSA**.
@@ -41018,7 +41018,7 @@ Exemple. Obstacle 6 700 ft, marge 2 000 ft, écart −10 °C, QNH 1 003, route 0
 **À retenir**
 - QNH bas et air froid : l’avion est plus bas que prévu.
 - Obstacle + marge, puis température, pression, parité.
-- Non RVSM au-dessus du FL 290 : un niveau tous les 4 000 ft dans un même sens.
+- Non RVSM (séparation verticale réduite à 1 000 ft) au-dessus du FL 290 : un niveau tous les 4 000 ft dans un même sens.
 
 ## Références
 
@@ -41154,7 +41154,7 @@ Go the other way.
 Example. Obstacle 6,700 ft, clearance 2,000 ft, deviation −10 °C, QNH 1,003, track 040°. 8,700 × 1.04 = 9,048 ft; + 300 = 9,348 ft. FL 090 is too low: first odd level, **FL 110**.
 
 ### Above FL 290
-- **RVSM** airspace (reduced vertical separation minimum of 1,000 ft): the normal alternation continues up to FL 410. Eastbound FL 290, 310, 330; westbound FL 300, 320, 340.
+- **RVSM** (vertical separation reduced to 1,000 ft) airspace (reduced vertical separation minimum of 1,000 ft): the normal alternation continues up to FL 410. Eastbound FL 290, 310, 330; westbound FL 300, 320, 340.
 - **Non-RVSM** airspace: 2,000 ft between two levels. Eastbound FL **290, 330, 370, 410**; westbound FL **310, 350, 390, 430**.
 - **Above FL 410**, even in RVSM airspace: 2,000 ft between two levels. Eastbound FL **450, 490**; westbound FL **430, 470**. FL 430 is therefore a westbound level.
 
@@ -41327,7 +41327,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 
 ![Vol IFR découpé en départ normalisé, route, arrivée normalisée et approche, avec les points de jonction.](/illustrations/pro-033-106.svg)
 
-Entre la piste et la route ATS, l’avion passe dans l’espace le plus chargé et le plus proche du relief. La **SID** et la **STAR** remplacent là un long dialogue par un itinéraire publié.
+Entre la piste et la route ATS (services de la circulation aérienne), l’avion passe dans l’espace le plus chargé et le plus proche du relief. La **SID** et la **STAR** remplacent là un long dialogue par un itinéraire publié.
 
 - **SID** (standard instrument departure, départ normalisé aux instruments) : relie l’aérodrome, ou une piste, à un point significatif où commence la phase en route.
 - **STAR** (standard instrument arrival, arrivée normalisée aux instruments) : relie un point significatif, en général sur une route ATS, au point où peut commencer l’approche, souvent l’**IAF** (repère d’approche initiale).
@@ -41431,7 +41431,7 @@ Une carte « RNP RWY 24 » porte plusieurs lignes ; l’avion emploie celle que 
 | **LP** | SBAS | MDA/H |
 | **LPV** | SBAS | DA/H |
 
-Le **SBAS** est un renforcement du GNSS par satellite, EGNOS en Europe. Un avion sans SBAS ne peut utiliser ni LP ni LPV, même si ces lignes sont plus basses.
+Le **SBAS** est un renforcement du GNSS par satellite, EGNOS (système européen qui améliore la précision du GPS) en Europe. Un avion sans SBAS ne peut utiliser ni LP ni LPV, même si ces lignes sont plus basses.
 
 **À retenir**
 - Départ, destination, dégagements : trois jeux d’approches.
@@ -41444,7 +41444,7 @@ Une carte d’approche se lit toujours dans le même ordre : titre et fréquence
 
 ### Titre, plan et profil
 - Le titre donne l’aide utilisée pour la finale et la piste. L’altitude du **seuil** et celle de l’**aérodrome** sont deux valeurs différentes.
-- Le plan montre les routes, les radials, les distances, les obstacles (altitude du sommet) et la **MSA**.
+- Le plan montre les routes, les radials, les distances, les obstacles (altitude du sommet) et la **MSA** (altitude minimale de secteur).
 - Le profil montre les altitudes minimales à chaque repère : IAF, IF (repère intermédiaire), **FAF** (repère d’approche finale) ou **FAP** (point d’approche finale en ILS), puis **MAPt** (point d’approche interrompue).
 
 Sur un plan de 3°, on descend d’environ **320 ft par NM**, et l’on passe le seuil à **50 ft**. Altitude à une distance donnée = altitude du seuil + 50 + distance × 320. Exemple : seuil à 600 ft, à 3 NM : 600 + 50 + 960 = 1 610 ft. Le vario vaut environ 5 × la vitesse sol en nœuds : 120 kt, 600 ft/min.
@@ -41524,7 +41524,7 @@ La **RNP AR APCH** (« AR » : autorisation requise) permet des virages en final
 
 ![IFR flight divided into standard departure, route, standard arrival and approach, with the joining points.](/illustrations/en/pro-033-106.svg)
 
-Between the runway and the ATS route, the aeroplane passes through the busiest airspace and the closest to terrain. There, the **SID** and the **STAR** replace a long exchange of messages with a published route.
+Between the runway and the ATS (air traffic services) route, the aeroplane passes through the busiest airspace and the closest to terrain. There, the **SID** and the **STAR** replace a long exchange of messages with a published route.
 
 - **SID** (standard instrument departure): links the aerodrome, or a runway, to a significant point where the en-route phase begins.
 - **STAR** (standard instrument arrival): links a significant point, usually on an ATS route, to the point where the approach can begin, often the **IAF** (initial approach fix).
@@ -41628,7 +41628,7 @@ An “RNP RWY 24” chart carries several lines; the aeroplane uses the one its 
 | **LP** | SBAS | MDA/H |
 | **LPV** | SBAS | DA/H |
 
-**SBAS** is a satellite-based augmentation of GNSS, EGNOS in Europe. An aeroplane without SBAS can use neither LP nor LPV, even if these lines are lower.
+**SBAS** is a satellite-based augmentation of GNSS, EGNOS (European system that improves GPS accuracy) in Europe. An aeroplane without SBAS can use neither LP nor LPV, even if these lines are lower.
 
 **Key points**
 - Departure, destination, alternates: three sets of approaches.
@@ -41641,7 +41641,7 @@ An approach chart is always read in the same order: title and frequencies, plan 
 
 ### Title, plan and profile
 - The title gives the aid used for the final and the runway. The elevation of the **threshold** and that of the **aerodrome** are two different values.
-- The plan view shows courses, radials, distances, obstacles (elevation of the top) and the **MSA**.
+- The plan view shows courses, radials, distances, obstacles (elevation of the top) and the **MSA** (minimum sector altitude).
 - The profile shows the minimum altitudes at each fix: IAF, IF (intermediate fix), **FAF** (final approach fix) or **FAP** (final approach point on an ILS), then **MAPt** (missed approach point).
 
 On a 3° path, the descent is about **320 ft per NM**, and the threshold is crossed at **50 ft**. Altitude at a given distance = threshold elevation + 50 + distance × 320. Example: threshold at 600 ft, at 3 NM: 600 + 50 + 960 = 1,610 ft. The rate of descent is about 5 × the ground speed in knots: 120 kt, 600 ft/min.
@@ -41984,7 +41984,7 @@ Le **journal de navigation** est un tableau qui découpe le vol en tronçons, un
 Lisez la route magnétique dans le **sens du vol** : l’autre valeur, qui diffère d’environ 180°, est celle du retour. La distance est celle du tronçon, pas un cumul. La fréquence à préparer est celle de l’aide vers laquelle on vole.
 
 ### Départ et arrivée
-Le vol ne commence pas au premier point de la route ATS. On ajoute :
+Le vol ne commence pas au premier point de la route ATS (services de la circulation aérienne). On ajoute :
 - la **SID** (départ normalisé aux instruments), de la piste au premier point en route ;
 - la **STAR** (arrivée normalisée), du dernier point en route au repère d’approche initiale (IAF).
 
@@ -42143,7 +42143,7 @@ Le **FMC** (calculateur de gestion de vol) est le cœur du **FMS** (système de 
 - **Configuration inhabituelle** : ses modèles décrivent l’avion en configuration normale. Train bloqué sorti, volets coincés ou panneau manquant : la traînée augmente, mais il l’ignore. Son carburant à l’arrivée est alors **trop optimiste** ; on utilise les tableaux du manuel de vol.
 
 ### En pratique
-Comparez routes, distances, temps et carburant du FMC avec ceux du plan de vol exploitation, avant le départ puis à chaque point.
+Comparez routes, distances, temps et carburant du FMC (calculateur de gestion du vol) avec ceux du plan de vol exploitation, avant le départ puis à chaque point.
 
 **À retenir**
 - RTA : le FMC agit sur la vitesse.
@@ -42175,7 +42175,7 @@ The **navigation log** is a table that divides the flight into legs, one line pe
 Read the magnetic course in the **direction of flight**: the other value, about 180° different, is for the return. The distance is that of the segment, not a running total. The frequency to prepare is that of the aid you are flying towards.
 
 ### Departure and arrival
-The flight does not start at the first point of the ATS route. Add:
+The flight does not start at the first point of the ATS (air traffic services) route. Add:
 - the **SID** (standard instrument departure), from the runway to the first en-route point;
 - the **STAR** (standard arrival), from the last en-route point to the initial approach fix (IAF).
 
@@ -45647,12 +45647,12 @@ La vérification porte sur l’**heure prévue d’utilisation**, avec une marge
 - GBAS : NOTAM de l’aérodrome, puisque la station lui est propre.
 
 ### Si le SBAS manque
-Une carte d’approche RNP porte souvent plusieurs lignes de minimums :
+Une carte d’approche RNP (qualité de navigation requise) porte souvent plusieurs lignes de minimums :
 - **LPV** : exige le SBAS ;
 - **LNAV/VNAV** : exige un guidage vertical, par altimétrie barométrique (Baro-VNAV) ou par SBAS ;
 - **LNAV** : guidage en plan seulement, possible avec le GPS et le contrôle d’intégrité du récepteur (RAIM).
 
-Sans SBAS ni Baro-VNAV, il reste la ligne LNAV, à condition que le **RAIM** soit prévu disponible. Ses minimums plus élevés peuvent imposer un autre dégagement.
+Sans SBAS ni Baro-VNAV, il reste la ligne LNAV (guidage latéral), à condition que le **RAIM** soit prévu disponible. Ses minimums plus élevés peuvent imposer un autre dégagement.
 
 **À retenir**
 
@@ -45859,12 +45859,12 @@ The check concerns the **expected time of use**, with a margin for delay: depart
 - GBAS: aerodrome NOTAMs, since the station belongs to it.
 
 ### If SBAS is missing
-An RNP approach chart often carries several lines of minima:
+An RNP (required navigation performance) approach chart often carries several lines of minima:
 - **LPV**: requires SBAS;
 - **LNAV/VNAV**: requires vertical guidance, from barometric altimetry (Baro-VNAV) or from SBAS;
 - **LNAV**: lateral guidance only, possible with GPS and the receiver’s integrity monitoring (RAIM).
 
-Without SBAS or Baro-VNAV, the LNAV line remains, provided that **RAIM** is predicted to be available. Its higher minima may call for another alternate.
+Without SBAS or Baro-VNAV, the LNAV (lateral navigation) line remains, provided that **RAIM** is predicted to be available. Its higher minima may call for another alternate.
 
 **Key points**
 
@@ -47458,9 +47458,9 @@ On indique ce qui est **à bord, en état de marche et que l’équipage est qua
 - **S** : équipement standard, soit VHF, VOR et ILS ; **N** : rien ou hors service ;
 - **D** DME, **F** ADF, **G** GNSS, **H** HF, **I** navigation à inertie ;
 - **R** : approbation de navigation fondée sur les performances (PBN), à détailler en case 18 après PBN/ ;
-- **W** : approbation RVSM ; **Y** : radio à espacement 8,33 kHz ; **Z** : autre, à préciser en case 18.
+- **W** : approbation RVSM (séparation verticale réduite à 1 000 ft) ; **Y** : radio à espacement 8,33 kHz ; **Z** : autre, à préciser en case 18.
 
-Après la barre, surveillance : **N** aucune ; **A** mode A ; **C** modes A et C ; **S** mode S avec identification et altitude ; **L** la même chose, avec ADS-B et surveillance enrichie.
+Après la barre, surveillance : **N** aucune ; **A** mode A ; **C** modes A et C ; **S** mode S avec identification et altitude ; **L** la même chose, avec ADS-B (surveillance automatique diffusée par l’avion) et surveillance enrichie.
 
 Exemple : SDFG/C. Équipement standard, DME, ADF, GNSS ; transpondeur modes A et C.
 
@@ -47627,9 +47627,9 @@ Indicate what is **on board, serviceable and that the crew is qualified to use**
 - **S**: standard equipment, that is VHF, VOR and ILS; **N**: none or unserviceable;
 - **D** DME, **F** ADF, **G** GNSS, **H** HF, **I** inertial navigation;
 - **R**: performance-based navigation (PBN) approval, to be detailed in Item 18 after PBN/;
-- **W**: RVSM approval; **Y**: radio with 8.33 kHz spacing; **Z**: other, to be specified in Item 18.
+- **W**: RVSM (vertical separation reduced to 1,000 ft) approval; **Y**: radio with 8.33 kHz spacing; **Z**: other, to be specified in Item 18.
 
-After the stroke, surveillance: **N** none; **A** mode A; **C** modes A and C; **S** mode S with identification and altitude; **L** the same, with ADS-B and enhanced surveillance.
+After the stroke, surveillance: **N** none; **A** mode A; **C** modes A and C; **S** mode S with identification and altitude; **L** the same, with ADS-B (surveillance broadcast automatically by the aircraft) and enhanced surveillance.
 
 Example: SDFG/C. Standard equipment, DME, ADF, GNSS; transponder modes A and C.
 
@@ -54703,7 +54703,7 @@ Un avion transporte des liquides et des matériaux inoffensifs tant qu’ils res
 Dans un feu de cabine, la fumée tue plus souvent que la flamme.
 
 ### L’incident d’air cabine (fume event)
-Sur la plupart des avions à réaction, l’air de la cabine est prélevé aux **compresseurs des moteurs** ou à l’APU. Si un joint fuit, de l’**huile moteur** ou du liquide hydraulique chauffé passe dans le conditionnement d’air : c’est un **fume event**. L’odeur rappelle souvent les chaussettes sales ou le chien mouillé ; il n’y a pas toujours de fumée visible.
+Sur la plupart des avions à réaction, l’air de la cabine est prélevé aux **compresseurs des moteurs** ou à l’APU (groupe auxiliaire de puissance). Si un joint fuit, de l’**huile moteur** ou du liquide hydraulique chauffé passe dans le conditionnement d’air : c’est un **fume event**. L’odeur rappelle souvent les chaussettes sales ou le chien mouillé ; il n’y a pas toujours de fumée visible.
 
 Effets possibles : irritation des yeux et de la gorge, toux, mal de tête, nausée, vertige, confusion, gestes maladroits, jusqu’à l’**incapacité**. Le nez **s’habitue** : l’odeur semble disparaître alors que l’exposition continue.
 
@@ -54961,7 +54961,7 @@ An aeroplane carries liquids and materials that are harmless as long as they sta
 In a cabin fire, smoke kills more often than flames.
 
 ### The fume event
-On most jet aeroplanes, cabin air is bled from the **engine compressors** or the APU. If a seal leaks, heated **engine oil** or hydraulic fluid enters the air conditioning: this is a **fume event**. The smell often recalls dirty socks or a wet dog; there is not always visible smoke.
+On most jet aeroplanes, cabin air is bled from the **engine compressors** or the APU (auxiliary power unit). If a seal leaks, heated **engine oil** or hydraulic fluid enters the air conditioning: this is a **fume event**. The smell often recalls dirty socks or a wet dog; there is not always visible smoke.
 
 Possible effects: irritation of the eyes and throat, cough, headache, nausea, dizziness, confusion, clumsy movements, up to **incapacitation**. The nose **gets used to it**: the smell seems to disappear although exposure continues.
 
@@ -60299,7 +60299,7 @@ Un capteur de pression transforme une poussée en déplacement. Plus la pression
 | **Soufflet** (bellows) | plusieurs capsules empilées en accordéon : déplacement **plus grand** qu’une membrane seule | pressions faibles à moyennes, écarts |
 | **Tube de Bourdon** (Bourdon tube) | tube aplati et courbé, fermé au bout ; il **tend à se redresser** quand la pression intérieure monte | **fortes pressions** de liquide : huile, hydraulique |
 
-Le déplacement entraîne une aiguille, ou un transmetteur électrique : on évite ainsi d’amener du carburant ou de l’huile sous pression dans le poste. Les avions récents emploient des capteurs électroniques, sans pièce mobile.
+Le déplacement entraîne une aiguille, ou un transmetteur électrique : on évite ainsi d’amener du carburant ou de l’huile sous pression dans le poste. Les avions récents emploient des capteurs électroniques, sans pièce mobile. Pour retenir le tube de Bourdon, pensez à la langue de belle-mère, ce rouleau de papier qui se déroule quand on souffle dedans.
 
 ### Où mesure-t-on une pression ?
 - **Liquides** : carburant, huile, hydraulique.
@@ -60309,7 +60309,7 @@ Le déplacement entraîne une aiguille, ou un transmetteur électrique : on évi
 ### Lire l’indication
 L’arc ou le chiffre **vert** marque la plage normale, l’**ambre** ou le jaune la plage à surveiller, le trait **rouge** la limite.
 
-Particularité de la MAP : moteur **arrêté**, l’air de la tubulure est au repos et l’indicateur montre la **pression ambiante**, pas zéro. À 942 hPa, il montre 942 ÷ 33,9 = 27,8 inHg. Moteur en marche et non suralimenté, le papillon crée une dépression : la valeur est plus faible.
+Particularité de la MAP : moteur **arrêté**, l’air de la tubulure est au repos et l’indicateur montre la **pression ambiante**, pas zéro. À 942 hPa, il montre 942 ÷ 33,9 = 27,8 inHg. Moteur en marche et non suralimenté, le papillon crée une dépression : la valeur est plus faible. « Non suralimenté » veut dire qu’aucun compresseur ne pousse l’air vers les cylindres ; le papillon est le volet que commande la manette des gaz.
 
 ### Quand la mesure est fausse
 - **Perte de la mesure** : capteur, câble ou conduite en panne. L’indication tombe à zéro, se fige ou disparaît, alors que le système fonctionne.
@@ -60382,7 +60382,7 @@ Un **flotteur** suit la surface du carburant. Son bras déplace un curseur sur u
 - un virage bien coordonné change peu la lecture, un dérapage la fausse.
 
 ### Le jaugeur capacitif
-Des sondes verticales traversent le réservoir. Chacune est un **condensateur** : deux tubes l’un dans l’autre, séparés par du carburant en bas et de l’air en haut. Sa **capacité** dépend de la **constante diélectrique** de ce qui sépare les tubes. Celle du carburant vaut environ 2,1, celle de l’air et des vapeurs environ 1. Quand le niveau baisse, l’air remplace le carburant et la capacité **diminue**.
+Des sondes verticales traversent le réservoir. Chacune est un **condensateur** : deux tubes l’un dans l’autre, séparés par du carburant en bas et de l’air en haut. Sa **capacité** dépend de la **constante diélectrique** de ce qui sépare les tubes. Celle du carburant vaut environ 2,1, celle de l’air et des vapeurs environ 1. Quand le niveau baisse, l’air remplace le carburant et la capacité **diminue**. En clair : un condensateur garde des charges électriques entre deux pièces de métal, et sa capacité dit combien il peut en garder. La constante diélectrique dit de combien la matière placée entre ces pièces augmente la capacité : le carburant la double à peu près par rapport à l’air.
 
 Avantages :
 - **aucune pièce mobile** dans le réservoir ;
@@ -60485,7 +60485,7 @@ A pressure sensor turns a push into a movement. The higher the pressure to be me
 | **Bellows** | several capsules stacked like an accordion: **larger** movement than a single diaphragm | low to medium pressures, differences |
 | **Bourdon tube** | flattened, curved tube, closed at the end; it **tends to straighten** when the pressure inside rises | **high pressures** of liquids: oil, hydraulics |
 
-The movement drives a pointer, or an electrical transmitter: this avoids bringing pressurised fuel or oil into the flight deck. Recent aeroplanes use electronic sensors, with no moving parts.
+The movement drives a pointer, or an electrical transmitter: this avoids bringing pressurised fuel or oil into the flight deck. Recent aeroplanes use electronic sensors, with no moving parts. To remember the Bourdon tube, think of a party blower, the paper roll that uncurls when you blow into it.
 
 ### Where is a pressure measured?
 - **Liquids**: fuel, oil, hydraulics.
@@ -60495,7 +60495,7 @@ The movement drives a pointer, or an electrical transmitter: this avoids bringin
 ### Reading the indication
 The **green** arc or figure marks the normal range, **amber** or yellow the range to be watched, the **red** line the limit.
 
-A special feature of MAP: with the engine **stopped**, the air in the manifold is at rest and the gauge shows the **ambient pressure**, not zero. At 942 hPa, it shows 942 ÷ 33.9 = 27.8 inHg. With a normally aspirated engine running, the throttle valve creates a suction: the value is lower.
+A special feature of MAP: with the engine **stopped**, the air in the manifold is at rest and the gauge shows the **ambient pressure**, not zero. At 942 hPa, it shows 942 ÷ 33.9 = 27.8 inHg. With a normally aspirated engine running, the throttle valve creates a suction: the value is lower. “Normally aspirated” means that no compressor pushes air towards the cylinders; the throttle valve is the flap moved by the throttle lever.
 
 ### When the measurement is wrong
 - **Loss of pressure sensing**: failed sensor, cable or line. The indication drops to zero, freezes or disappears, although the system is working.
@@ -60568,7 +60568,7 @@ A **float** follows the fuel surface. Its arm moves a wiper on a variable electr
 - a well coordinated turn hardly changes the reading, a skid makes it wrong.
 
 ### The capacitance gauge
-Vertical probes run through the tank. Each one is a **capacitor**: two tubes one inside the other, separated by fuel at the bottom and air at the top. Its **capacitance** depends on the **dielectric constant** of what separates the tubes. That of fuel is about 2.1, that of air and vapour about 1. When the level falls, air replaces fuel and the capacitance **decreases**.
+Vertical probes run through the tank. Each one is a **capacitor**: two tubes one inside the other, separated by fuel at the bottom and air at the top. Its **capacitance** depends on the **dielectric constant** of what separates the tubes. That of fuel is about 2.1, that of air and vapour about 1. When the level falls, air replaces fuel and the capacitance **decreases**. In plain words: a capacitor holds electric charge between two pieces of metal, and its capacitance says how much it can hold. The dielectric constant says how much the material between these pieces increases the capacitance: fuel roughly doubles it compared with air.
 
 Advantages:
 - **no moving parts** in the tank;
@@ -60806,7 +60806,7 @@ Le régime d’un moteur se surveille du démarrage à l’arrêt. Selon le tach
 ### Trois principes
 **1. Mécanique, à aimant tournant** (rotating magnet). Un câble souple, entraîné par le moteur, fait tourner un **aimant** dans une **coupelle d’aluminium**. L’aimant ne la touche pas : il y fait naître des **courants induits** (courants de Foucault), qui entraînent la coupelle et l’aiguille. Un ressort spiral la retient ; plus l’aimant tourne vite, plus l’aiguille va loin. Emploi : avion léger, moteur proche du tableau de bord.
 
-**2. Électrique, à génératrice tachymétrique triphasée** (three-phase tacho-generator). Le moteur entraîne une petite génératrice. La **fréquence** de son courant est proportionnelle au régime. Dans l’indicateur, un moteur synchrone tourne à cette même fréquence et entraîne un aimant et une coupelle, comme ci-dessus. Une chute de tension dans un long câble ne fausse donc pas la mesure. Emploi : multimoteurs, moteurs éloignés du poste.
+**2. Électrique, à génératrice tachymétrique triphasée** (three-phase tacho-generator). Le moteur entraîne une petite génératrice. La **fréquence** de son courant est proportionnelle au régime. Dans l’indicateur, un moteur synchrone tourne à cette même fréquence et entraîne un aimant et une coupelle, comme ci-dessus. Une chute de tension dans un long câble ne fausse donc pas la mesure. Emploi : multimoteurs, moteurs éloignés du poste. Un moteur synchrone est un moteur électrique dont la vitesse suit exactement la fréquence du courant qu’il reçoit.
 
 **3. Électronique, à sonde et roue phonique** (speed probe and phonic wheel). Une roue dentée tourne avec l’arbre devant une **sonde** fixe. Chaque dent modifie le champ magnétique et donne une **impulsion**. Un calculateur compte les impulsions :
 
@@ -60838,17 +60838,17 @@ Un réacteur à deux corps a deux arbres indépendants :
 - **N1** : régime du corps **basse pression**, celui qui porte la **soufflante** (fan) ;
 - **N2** : régime du corps **haute pression**, qui entraîne les accessoires.
 
-Sur un moteur à grand taux de dilution, la soufflante fournit la plus grande partie de la poussée : N1 la représente bien. C’est une mesure simple et robuste. Mais la poussée obtenue pour un même N1 dépend de l’altitude, de la température et du Mach : on se sert donc de tables ou d’un calculateur.
+Sur un moteur à grand taux de dilution, la soufflante fournit la plus grande partie de la poussée : N1 la représente bien. C’est une mesure simple et robuste. Mais la poussée obtenue pour un même N1 dépend de l’altitude, de la température et du Mach : on se sert donc de tables ou d’un calculateur. Deux mots à connaître : un corps est l’ensemble formé par un compresseur, une turbine et l’arbre qui les relie ; le taux de dilution compare l’air qui contourne le cœur du moteur à celui qui le traverse.
 
 ### EPR
 Le **rapport de pression moteur** (EPR, engine pressure ratio) compare deux pressions **totales** :
 
 **EPR = pression à la sortie de la turbine ÷ pression à l’entrée du compresseur**
 
-Exemple : 24,0 psi à la sortie et 15,0 psi à l’entrée donnent 1,60. C’est un rapport, sans unité, proche de 1 au ralenti. Certains constructeurs y ajoutent la pression de sortie de la soufflante ; le principe ne change pas. Le pilote, ou le calculateur, règle la manette pour atteindre l’EPR prévu.
+Exemple : 24,0 psi à la sortie et 15,0 psi à l’entrée donnent 1,60. C’est un rapport, sans unité, proche de 1 au ralenti. Certains constructeurs y ajoutent la pression de sortie de la soufflante ; le principe ne change pas. Le pilote, ou le calculateur, règle la manette pour atteindre l’EPR prévu. Une pression totale est celle de l’air freiné jusqu’à l’arrêt : elle comprend l’effet de sa vitesse.
 
 ### Quand l’EPR ment
-Il dépend de deux petites prises de pression. Si la **prise d’entrée** est bouchée par la glace, elle transmet une pression **trop faible** : le dénominateur baisse et l’EPR affiché est **trop fort**. L’équipage qui atteint sa valeur prévue a en réalité **trop peu de poussée**. Une prise de **sortie** bouchée ou qui fuit donne l’effet contraire : EPR trop faible, et danger de trop pousser.
+Il dépend de deux petites prises de pression. Si la **prise d’entrée** est bouchée par la glace, elle transmet une pression **trop faible** : le dénominateur baisse et l’EPR affiché est **trop fort**. L’équipage qui atteint sa valeur prévue a en réalité **trop peu de poussée**. Une prise de **sortie** bouchée ou qui fuit donne l’effet contraire : EPR trop faible, et danger de trop pousser. Reprenons l’exemple : si la prise d’entrée transmet 12,0 psi au lieu de 15,0 psi, l’instrument affiche 24,0 ÷ 12,0 = 2,00, alors que le moteur n’est qu’à 1,60.
 
 La défense est de **recouper** : N1, N2, température des gaz (EGT) et débit de carburant doivent correspondre à l’EPR affiché.
 
@@ -60895,7 +60895,7 @@ Souvent en **pourcentage** d’un couple de référence, avec arc vert, zone amb
 Dans le réducteur, des engrenages à denture **oblique** tendent à glisser de côté quand ils transmettent un couple. Des **pistons remplis d’huile** les retiennent. Plus le couple est fort, plus la **pression d’huile** nécessaire est élevée : on la mesure et on la gradue en couple. Il faut un engrenage mobile, des cylindres, une pompe et des conduites.
 
 ### Couplemètre électronique
-Un arbre qui transmet un couple **se tord** de quelques fractions de degré. On place une **roue dentée** à chaque bout, devant une sonde. Les deux roues tournent au même régime, donc leurs signaux ont la même fréquence ; mais la torsion crée un **décalage** entre eux, proportionnel au couple. D’autres modèles collent sur l’arbre des **jauges de contrainte**, dont la résistance change quand la surface se déforme.
+Un arbre qui transmet un couple **se tord** de quelques fractions de degré. On place une **roue dentée** à chaque bout, devant une sonde. Les deux roues tournent au même régime, donc leurs signaux ont la même fréquence ; mais la torsion crée un **décalage** entre eux, proportionnel au couple. D’autres modèles collent sur l’arbre des **jauges de contrainte**, dont la résistance change quand la surface se déforme. Une règle en plastique que l’on tord montre la même chose : ses deux bouts ne sont plus dans le même plan.
 
 ### Comparaison
 
@@ -60989,7 +60989,7 @@ Engine speed is monitored from start-up to shutdown. Depending on the tachometer
 ### Three principles
 **1. Mechanical, with a rotating magnet.** A flexible cable, driven by the engine, turns a **magnet** inside an **aluminium cup**. The magnet does not touch it: it creates **induced currents** (eddy currents) in it, which drag the cup and the pointer round. A hairspring holds it back; the faster the magnet turns, the further the pointer goes. Use: light aeroplanes, engine close to the instrument panel.
 
-**2. Electrical, with a three-phase tacho-generator.** The engine drives a small generator. The **frequency** of its current is proportional to engine speed. In the indicator, a synchronous motor turns at that same frequency and drives a magnet and a cup, as above. A voltage drop in a long cable therefore does not falsify the measurement. Use: multi-engine aeroplanes, engines far from the flight deck.
+**2. Electrical, with a three-phase tacho-generator.** The engine drives a small generator. The **frequency** of its current is proportional to engine speed. In the indicator, a synchronous motor turns at that same frequency and drives a magnet and a cup, as above. A voltage drop in a long cable therefore does not falsify the measurement. Use: multi-engine aeroplanes, engines far from the flight deck. A synchronous motor is an electric motor whose speed follows exactly the frequency of the current it receives.
 
 **3. Electronic, with a speed probe and phonic wheel.** A toothed wheel turns with the shaft in front of a fixed **probe**. Each tooth alters the magnetic field and gives a **pulse**. A computer counts the pulses:
 
@@ -61021,17 +61021,17 @@ A two-spool jet engine has two independent shafts:
 - **N1**: speed of the **low-pressure** spool, the one that carries the **fan**;
 - **N2**: speed of the **high-pressure** spool, which drives the accessories.
 
-On an engine with a high bypass ratio, the fan supplies most of the thrust: N1 represents it well. It is a simple, robust measurement. But the thrust obtained for a given N1 depends on altitude, temperature and Mach number: tables or a computer are therefore used.
+On an engine with a high bypass ratio, the fan supplies most of the thrust: N1 represents it well. It is a simple, robust measurement. But the thrust obtained for a given N1 depends on altitude, temperature and Mach number: tables or a computer are therefore used. Two terms to know: a spool is a compressor, a turbine and the shaft that joins them; the bypass ratio compares the air that goes round the engine core with the air that goes through it.
 
 ### EPR
 The **engine pressure ratio** (EPR) compares two **total** pressures:
 
 **EPR = pressure at the turbine outlet ÷ pressure at the compressor inlet**
 
-Example: 24.0 psi at the outlet and 15.0 psi at the inlet give 1.60. It is a ratio, with no unit, close to 1 at idle. Some manufacturers add the fan outlet pressure; the principle does not change. The pilot, or the computer, sets the lever to reach the planned EPR.
+Example: 24.0 psi at the outlet and 15.0 psi at the inlet give 1.60. It is a ratio, with no unit, close to 1 at idle. Some manufacturers add the fan outlet pressure; the principle does not change. The pilot, or the computer, sets the lever to reach the planned EPR. A total pressure is that of air brought to rest: it includes the effect of its speed.
 
 ### When EPR is misleading
-It depends on two small pressure probes. If the **inlet probe** is blocked by ice, it transmits a pressure that is **too low**: the denominator falls and the displayed EPR is **too high**. The crew that reaches its planned value in fact has **too little thrust**. An **outlet** probe that is blocked or leaking has the opposite effect: EPR too low, and a danger of too much thrust.
+It depends on two small pressure probes. If the **inlet probe** is blocked by ice, it transmits a pressure that is **too low**: the denominator falls and the displayed EPR is **too high**. The crew that reaches its planned value in fact has **too little thrust**. An **outlet** probe that is blocked or leaking has the opposite effect: EPR too low, and a danger of too much thrust. Take the same example: if the inlet probe transmits 12.0 psi instead of 15.0 psi, the gauge shows 24.0 ÷ 12.0 = 2.00, although the engine is only at 1.60.
 
 The defence is to **cross-check**: N1, N2, exhaust gas temperature (EGT) and fuel flow must match the displayed EPR.
 
@@ -61078,7 +61078,7 @@ Often as a **percentage** of a reference torque, with a green arc, an amber zone
 In the reduction gearbox, gears with **helical** teeth tend to slide sideways when they transmit torque. **Pistons filled with oil** hold them back. The higher the torque, the higher the **oil pressure** needed: it is measured and graduated as torque. A movable gear, cylinders, a pump and pipes are required.
 
 ### Electronic torquemeter
-A shaft transmitting torque **twists** by a few fractions of a degree. A **toothed wheel** is placed at each end, in front of a probe. The two wheels turn at the same speed, so their signals have the same frequency; but the twist creates a **shift** between them, proportional to torque. Other models have **strain gauges** bonded to the shaft, whose resistance changes when the surface deforms.
+A shaft transmitting torque **twists** by a few fractions of a degree. A **toothed wheel** is placed at each end, in front of a probe. The two wheels turn at the same speed, so their signals have the same frequency; but the twist creates a **shift** between them, proportional to torque. Other models have **strain gauges** bonded to the shaft, whose resistance changes when the surface deforms. A plastic ruler that you twist shows the same thing: its two ends are no longer in the same plane.
 
 ### Comparison
 
@@ -61390,7 +61390,7 @@ Un avion en palier capte Pt = 560 hPa et Ps = 500 hPa : q = 60 hPa. S’il accé
 Un avion perturbe l’air dont il mesure la pression. Il faut savoir quand l’indication est fausse, et dans quel sens.
 
 ### Où placer les prises
-Les prises statiques sont sur les flancs du fuselage, en un point trouvé par essais en vol où la pression locale est proche de la pression ambiante ; sur certains avions, elles sont sur la sonde combinée. Le tube de Pitot est sous l’aile, à l’avant du fuselage ou sur la dérive : hors de la couche limite, du souffle d’hélice et des sillages.
+Les prises statiques sont sur les flancs du fuselage, en un point trouvé par essais en vol où la pression locale est proche de la pression ambiante ; sur certains avions, elles sont sur la sonde combinée. Le tube de Pitot est sous l’aile, à l’avant du fuselage ou sur la dérive : hors de la couche limite, du souffle d’hélice et des sillages. La couche limite est la fine pellicule d’air ralentie par le frottement contre la peau de l’avion.
 
 ### Trois familles d’erreurs
 - **Erreur de position** : la pression captée diffère de la vraie, car l’écoulement est modifié autour de l’avion. Elle vient surtout de la prise statique et varie avec la vitesse, l’incidence, les volets et le train. On la réduit par le choix de l’emplacement, puis on la corrige par un tableau du manuel de vol ou par calculateur.
@@ -61494,7 +61494,7 @@ Au lieu de donner à chaque instrument son mécanisme, un calculateur mesure une
 
 ### Entrées, calcul, sorties
 - **Entrées** : pression statique, pression totale, température mesurée (TAT), incidence, position des volets, position du train, et données de l’avion gardées en mémoire.
-- **Sorties** : vitesse indiquée, vitesse propre, SAT, TAT, nombre de Mach, incidence, altitude, vitesse verticale, repère mobile de vitesse maximale (VMO/MMO).
+- **Sorties** : vitesse indiquée, vitesse propre, SAT, TAT, nombre de Mach, incidence, altitude, vitesse verticale, repère mobile de vitesse maximale (VMO/MMO). VMO et MMO sont la vitesse et le nombre de Mach maximaux en exploitation ; le nombre de Mach est la vitesse propre divisée par la vitesse du son.
 
 Des capteurs changent les pressions en signaux électriques. L’altitude vient de Ps, la vitesse verticale de la variation de Ps, la vitesse indiquée de Pt − Ps, le nombre de Mach du rapport de Pt − Ps à Ps.
 
@@ -61534,7 +61534,7 @@ Reconnaître la panne : si vitesse et altitude disparaissent ensemble d’un seu
 ### L’ADIRU
 Une **ADIRU** (air-data inertial reference unit) réunit dans un boîtier :
 - une partie **ADR** : la centrale aérodynamique ;
-- une partie **IR** : la référence inertielle, qui donne attitude, cap, position et vitesse sol à partir de gyromètres et d’accéléromètres.
+- une partie **IR** : la référence inertielle, qui donne attitude, cap, position et vitesse sol à partir de gyromètres et d’accéléromètres. Un gyromètre mesure une vitesse de rotation, un accéléromètre mesure une accélération.
 
 Chaque partie a sa **commande séparée**. L’une peut tomber en panne et l’autre rester bonne : on coupe seulement la partie en défaut.
 
@@ -61585,7 +61585,7 @@ An aeroplane in level flight senses Pt = 560 hPa and Ps = 500 hPa: q = 60 hPa. I
 An aeroplane disturbs the very air whose pressure it measures. You must know when the indication is wrong, and in which direction.
 
 ### Where to put the sources
-Static ports are on the sides of the fuselage, at a point found by flight testing where local pressure is close to ambient pressure; on some aeroplanes they are on the combined probe. The pitot tube is under the wing, on the forward fuselage or on the fin: clear of the boundary layer, the propeller slipstream and wakes.
+Static ports are on the sides of the fuselage, at a point found by flight testing where local pressure is close to ambient pressure; on some aeroplanes they are on the combined probe. The pitot tube is under the wing, on the forward fuselage or on the fin: clear of the boundary layer, the propeller slipstream and wakes. The boundary layer is the thin film of air slowed down by friction against the aeroplane skin.
 
 ### Three families of errors
 - **Position error**: the sensed pressure differs from the true one because the airflow is altered around the aeroplane. It comes mainly from the static source and varies with speed, angle of attack, flaps and landing gear. It is reduced by the choice of location, then corrected with a flight manual table or by a computer.
@@ -61689,7 +61689,7 @@ Instead of giving each instrument its own mechanism, one computer measures once,
 
 ### Inputs, computation, outputs
 - **Inputs**: static pressure, total pressure, measured temperature (TAT), angle of attack, flap position, landing gear position, and stored aircraft data.
-- **Outputs**: indicated airspeed, true airspeed, SAT, TAT, Mach number, angle of attack, altitude, vertical speed, moving maximum speed pointer (VMO/MMO).
+- **Outputs**: indicated airspeed, true airspeed, SAT, TAT, Mach number, angle of attack, altitude, vertical speed, moving maximum speed pointer (VMO/MMO). VMO and MMO are the maximum operating speed and Mach number; the Mach number is the true airspeed divided by the speed of sound.
 
 Sensors change pressures into electrical signals. Altitude comes from Ps, vertical speed from the change of Ps, indicated airspeed from Pt − Ps, Mach number from the ratio of Pt − Ps to Ps.
 
@@ -61729,7 +61729,7 @@ Recognising the failure: if airspeed and altitude disappear together on one side
 ### The ADIRU
 An **ADIRU** (air-data inertial reference unit) combines in one box:
 - an **ADR** part: the air-data computer;
-- an **IR** part: the inertial reference, which gives attitude, heading, position and ground speed from gyros and accelerometers.
+- an **IR** part: the inertial reference, which gives attitude, heading, position and ground speed from gyros and accelerometers. A rate gyro measures a speed of rotation, an accelerometer measures an acceleration.
 
 Each part has its **separate control**. One may fail while the other remains good: only the faulty part is switched off.
 
@@ -61926,7 +61926,7 @@ Aérodrome à 500 ft, QNH 1 008 : au sol, avec 1 013, on lit 500 + 5 × 30 = 650
 L’altimètre est un baromètre gradué en altitude. Sa construction décide de sa précision, donc de l’espace où l’on peut voler.
 
 ### Le principe
-Une **capsule anéroïde** est une boîte métallique plissée, étanche et presque vide d’air. Elle est placée dans un boîtier relié à la **pression statique**. Quand l’avion monte, la pression baisse **dans le boîtier** : la capsule, moins comprimée, se dilate. Un mécanisme transforme ce mouvement en rotation des aiguilles. Le bouton de calage décale l’origine, visible dans une petite fenêtre.
+Une **capsule anéroïde** est une boîte métallique plissée, étanche et presque vide d’air. Elle est placée dans un boîtier relié à la **pression statique**. Quand l’avion monte, la pression baisse **dans le boîtier** : la capsule, moins comprimée, se dilate. Un mécanisme transforme ce mouvement en rotation des aiguilles. Le bouton de calage décale l’origine, visible dans une petite fenêtre. Un paquet de chips fermé gonfle en montagne pour la même raison : l’air du dehors appuie moins.
 
 ### Trois types
 - **Simple** : une seule capsule, peu de mouvement, peu de précision.
@@ -61960,7 +61960,7 @@ Une approche par grand froid, avec un QNH exact, peut faire passer trop près du
 - **Erreur de statique** (position) : la pression captée n’est pas la vraie. Elle dépend de la vitesse et de la configuration.
 - **Erreur d’instrument** : fabrication, frottement, usure. On la contrôle au sol, avion arrêté, QNH affiché : un altimètre essayé de 0 à 30 000 ft doit donner l’altitude du lieu à **60 ft** près (80 ft s’il est essayé jusqu’à 50 000 ft).
 - **Erreur barométrique** : le calage n’est pas la pression du lieu. Vers une pression plus basse sans recaler, l’avion est plus bas que l’altitude lue.
-- **Erreur de température** : dans un air plus froid que l’atmosphère type, les surfaces de pression se resserrent. L’avion est **plus bas** que l’altitude lue. L’erreur est proportionnelle à la hauteur au-dessus de la station qui donne le QNH : au sol, à la station, elle est nulle.
+- **Erreur de température** : dans un air plus froid que l’atmosphère type, les surfaces de pression se resserrent. L’avion est **plus bas** que l’altitude lue. L’erreur est proportionnelle à la hauteur au-dessus de la station qui donne le QNH : au sol, à la station, elle est nulle. Imaginez l’atmosphère comme une pile de matelas : le froid les tasse, et une même pression se trouve plus près du sol.
 - **Retard** : l’aiguille suit avec du retard. En descente rapide, l’avion est plus bas que l’indication.
 
 ### Table de température
@@ -62029,7 +62029,7 @@ Il compare deux pressions statiques. L’intérieur d’une **capsule** est reli
 - **En descente** : la pression monte aussitôt dans la capsule, avec retard dans le boîtier. La capsule se dilate : descente.
 - **En montée** : la pression baisse aussitôt dans la capsule, avec retard dans le boîtier. La capsule se contracte : montée.
 
-L’écart de pression se stabilise au bout de quelques secondes (6 à 9 s) : c’est le **retard**. Le sens du mouvement est juste tout de suite, la valeur seulement après.
+L’écart de pression se stabilise au bout de quelques secondes (6 à 9 s) : c’est le **retard**. Le sens du mouvement est juste tout de suite, la valeur seulement après. Plus l’avion monte ou descend vite, plus la pression du boîtier prend de retard sur celle de la capsule : c’est cet écart que l’aiguille traduit en vitesse verticale.
 
 ### Le variomètre instantané (IVSI)
 On ajoute de petites masses, sensibles à l’**accélération verticale**, qui agissent comme des pompes. Au début d’une montée, leur inertie crée aussitôt un écart de pression ; quand il disparaît, l’écart barométrique a pris le relais. Le retard est presque supprimé.
@@ -62123,7 +62123,7 @@ Aerodrome at 500 ft, QNH 1,008: on the ground, with 1,013 set, you read 500 + 5 
 The altimeter is a barometer graduated in altitude. Its construction decides its accuracy, and hence the airspace in which you may fly.
 
 ### The principle
-An **aneroid capsule** is a corrugated metal box, sealed and almost empty of air. It is placed in a case connected to **static pressure**. When the aeroplane climbs, the pressure falls **in the case**: the capsule, less compressed, expands. A mechanism turns this movement into rotation of the pointers. The setting knob shifts the datum, shown in a small window.
+An **aneroid capsule** is a corrugated metal box, sealed and almost empty of air. It is placed in a case connected to **static pressure**. When the aeroplane climbs, the pressure falls **in the case**: the capsule, less compressed, expands. A mechanism turns this movement into rotation of the pointers. The setting knob shifts the datum, shown in a small window. A sealed bag of crisps swells in the mountains for the same reason: the outside air pushes less.
 
 ### Three types
 - **Simple**: a single capsule, little movement, little accuracy.
@@ -62157,7 +62157,7 @@ An approach in severe cold, with a correct QNH, may bring you too close to terra
 - **Static error** (position): the sensed pressure is not the true one. It depends on speed and configuration.
 - **Instrument error**: manufacture, friction, wear. It is checked on the ground, aeroplane stationary, QNH set: an altimeter tested from 0 to 30,000 ft must give the elevation of the place within **60 ft** (80 ft if tested up to 50,000 ft).
 - **Barometric error**: the setting is not the local pressure. Towards lower pressure without resetting, the aeroplane is lower than the altitude read.
-- **Temperature error**: in air colder than the standard atmosphere, pressure surfaces move closer together. The aeroplane is **lower** than the altitude read. The error is proportional to the height above the station that gives the QNH: on the ground, at the station, it is zero.
+- **Temperature error**: in air colder than the standard atmosphere, pressure surfaces move closer together. The aeroplane is **lower** than the altitude read. The error is proportional to the height above the station that gives the QNH: on the ground, at the station, it is zero. Picture the atmosphere as a stack of mattresses: cold squashes them, and a given pressure is found closer to the ground.
 - **Lag**: the pointer follows with a delay. In a rapid descent, the aeroplane is lower than the indication.
 
 ### Temperature table
@@ -62226,7 +62226,7 @@ It compares two static pressures. The inside of a **capsule** is connected direc
 - **In a descent**: the pressure rises at once in the capsule, with a delay in the case. The capsule expands: descent.
 - **In a climb**: the pressure falls at once in the capsule, with a delay in the case. The capsule contracts: climb.
 
-The pressure difference settles after a few seconds (6 to 9 s): this is the **lag**. The direction of movement is right immediately, the value only later.
+The pressure difference settles after a few seconds (6 to 9 s): this is the **lag**. The direction of movement is right immediately, the value only later. The faster the aeroplane climbs or descends, the further the case pressure lags behind the capsule pressure: this difference is what the needle shows as vertical speed.
 
 ### The instantaneous VSI (IVSI)
 Small masses are added, sensitive to **vertical acceleration**, which act as pumps. At the start of a climb, their inertia creates a pressure difference at once; when it disappears, the barometric difference has taken over. The lag is almost eliminated.
@@ -62476,7 +62476,7 @@ On corrige les erreurs dans l’ordre. Chaque étape donne une vitesse qui porte
 - **Erreur de compressibilité** : à grande vitesse, l’air se comprime dans le tube et la pression monte trop. L’instrument surindique, la correction se **retranche** toujours. Elle est négligeable sur un avion lent et bas ; on en tient compte au-delà d’environ 300 kt de vitesse propre, et d’autant plus que l’avion est haut.
 - **Erreur de densité** : l’air d’altitude est moins dense, il faut aller plus vite pour créer la même pression. Elle compte dès qu’on s’éloigne du niveau de la mer. Règle : la vitesse propre dépasse la vitesse conventionnelle d’environ **2 % par 1 000 ft**.
 
-En croisière haute et rapide, l’ordre est donc : EAS, puis CAS, puis TAS, de la plus faible à la plus forte.
+En croisière haute et rapide, l’ordre est donc : EAS, puis CAS, puis TAS, de la plus faible à la plus forte. L’EAS a un sens simple : c’est la vitesse qui, au niveau de la mer, créerait les mêmes efforts sur l’avion.
 
 ### Lire une table de correction
 Le manuel de vol donne la correction de position. Vérifiez trois points : le sens (à ajouter à la vitesse lue, ou l’inverse), la ligne (volets, train) et la colonne (vitesse).
@@ -62641,7 +62641,7 @@ Errors are corrected in order. Each step gives a speed that has a name.
 - **Compressibility error**: at high speed, the air is compressed in the tube and the pressure rises too much. The instrument over-reads, the correction is always **subtracted**. It is negligible on a slow, low-flying aeroplane; it is taken into account above about 300 kt true airspeed, and all the more so as the aeroplane is high.
 - **Density error**: air at altitude is less dense, so you must go faster to create the same pressure. It matters as soon as you leave sea level. Rule: true airspeed exceeds calibrated airspeed by about **2 % per 1,000 ft**.
 
-In a high, fast cruise, the order is therefore: EAS, then CAS, then TAS, from lowest to highest.
+In a high, fast cruise, the order is therefore: EAS, then CAS, then TAS, from lowest to highest. EAS has a simple meaning: it is the speed that would create the same loads on the aeroplane at sea level.
 
 ### Reading a correction table
 The flight manual gives the position correction. Check three points: the direction (to be added to the speed read, or the reverse), the row (flaps, gear) and the column (speed).
@@ -62966,7 +62966,7 @@ Une sonde bloquée ne met pas de drapeau : elle continue de donner un angle plau
 ### Deux familles d’affichage
 **Voyants.** Une colonne de lampes : **verte**, l’incidence est faible ou normale ; **ambre**, elle approche de sa limite ; **rouge**, le décrochage est proche. On lit une tendance d’un coup d’œil, sans chiffre. Passage du vert à l’ambre : relâcher la pression sur le manche.
 
-**Cadran ou échelle chiffrée.** Il donne des degrés ou une fraction, par exemple de **0** (portance nulle) à **1,0** (décrochage). Sur ce second type, l’indication suit à peu près le **coefficient de portance**. À vitesse, masse et altitude constantes, elle est donc proportionnelle au **facteur de charge** n. En virage en palier, n = 1 ÷ cos (inclinaison).
+**Cadran ou échelle chiffrée.** Il donne des degrés ou une fraction, par exemple de **0** (portance nulle) à **1,0** (décrochage). Sur ce second type, l’indication suit à peu près le **coefficient de portance**. À vitesse, masse et altitude constantes, elle est donc proportionnelle au **facteur de charge** n. En virage en palier, n = 1 ÷ cos (inclinaison). Le coefficient de portance dit combien l’aile porte pour une vitesse et une densité données ; il augmente avec l’incidence, jusqu’au décrochage.
 
 Exemple : 0,40 en palier rectiligne. À 60° d’inclinaison, n = 2 et l’on lit 0,80. La vitesse n’a pas changé, mais les deux tiers de la marge ont disparu.
 
@@ -62980,7 +62980,7 @@ Comment la reconnaître ? L’indication **ne bouge pas** alors que la vitesse, 
 ### Avec une protection du domaine de vol
 Le calculateur compare plusieurs sondes et élimine celle qui s’écarte des autres. Si **deux** sondes se bloquent ensemble au même angle, il élimine la **bonne**.
 
-Le seuil de protection **diminue quand le Mach augmente**. Deux sondes gelées au début de la montée peuvent donc dépasser ce seuil plus haut, alors que l’incidence réelle est faible. La protection **pousse le nez vers le bas**, et le **manche tiré peut ne pas suffire** à l’arrêter. Un avion de ligne a perdu ainsi environ 4 000 ft en 2014, avant que l’équipage n’arrête la descente. La procédure du constructeur consistait à couper des centrales aérodynamiques, pour faire passer les commandes dans un mode sans cette protection.
+Le seuil de protection **diminue quand le Mach augmente**. Deux sondes gelées au début de la montée peuvent donc dépasser ce seuil plus haut, alors que l’incidence réelle est faible. La protection **pousse le nez vers le bas**, et le **manche tiré peut ne pas suffire** à l’arrêter. Un avion de ligne a perdu ainsi environ 4 000 ft en 2014, avant que l’équipage n’arrête la descente. La procédure du constructeur consistait à couper des centrales aérodynamiques, pour faire passer les commandes dans un mode sans cette protection. Ce seuil est l’incidence à partir de laquelle la protection agit. Il baisse parce qu’à grand Mach l’aile décroche à une incidence plus faible.
 
 **À retenir**
 
@@ -63057,7 +63057,7 @@ Aide-mémoire dans la troposphère, où la température baisse avec l’altitude
 
 Pour les retenir, on range les lettres **C, T, M** de gauche à droite sur trois droites qui s’écartent quand on monte : ce qui est à droite de la droite tenue verticale augmente, ce qui est à gauche diminue. En **descente**, tous les sens s’inversent.
 
-Au-dessus de la tropopause, la température ne varie plus : à Mach constant, la TAS devient constante, mais la CAS continue de diminuer. Dans une **inversion** ou une couche **isotherme**, la LSS ne baisse pas : à Mach constant, la TAS reste égale ou augmente.
+Au-dessus de la tropopause, la température ne varie plus : à Mach constant, la TAS devient constante, mais la CAS continue de diminuer. Dans une **inversion** ou une couche **isotherme**, la LSS ne baisse pas : à Mach constant, la TAS reste égale ou augmente. Une inversion est une couche où la température augmente avec l’altitude ; dans une couche isotherme, elle reste la même.
 
 **En palier**, à niveau constant : si la CAS est constante, le Mach l’est aussi, quelle que soit la température. Si l’air se réchauffe, seule la TAS augmente.
 
@@ -63154,7 +63154,7 @@ A jammed sensor shows no flag: it goes on giving a plausible angle. You must kno
 ### Two families of display
 **Lights.** A column of lamps: **green**, the angle of attack is low or normal; **amber**, it is approaching its limit; **red**, the stall is close. A trend is read at a glance, without figures. Change from green to amber: release back pressure on the controls.
 
-**Dial or numerical scale.** It gives degrees or a fraction, for example from **0** (zero lift) to **1.0** (stall). On this second type, the indication roughly follows the **lift coefficient**. At constant speed, mass and altitude, it is therefore proportional to the **load factor** n. In a level turn, n = 1 ÷ cos (bank angle).
+**Dial or numerical scale.** It gives degrees or a fraction, for example from **0** (zero lift) to **1.0** (stall). On this second type, the indication roughly follows the **lift coefficient**. At constant speed, mass and altitude, it is therefore proportional to the **load factor** n. In a level turn, n = 1 ÷ cos (bank angle). The lift coefficient says how much the wing lifts for a given speed and density; it increases with the angle of attack, up to the stall.
 
 Example: 0.40 in straight and level flight. At 60° of bank, n = 2 and the reading is 0.80. The speed has not changed, but two thirds of the margin have disappeared.
 
@@ -63168,7 +63168,7 @@ How can it be recognised? The indication **does not move** although speed, attit
 ### With flight-envelope protection
 The computer compares several sensors and rejects the one that differs from the others. If **two** sensors jam together at the same angle, it rejects the **good one**.
 
-The protection threshold **decreases as Mach number increases**. Two sensors frozen early in the climb can therefore exceed this threshold higher up, although the actual angle of attack is small. The protection **pushes the nose down**, and **pulling the stick may not be enough** to stop it. An airliner lost about 4,000 ft in this way in 2014, before the crew stopped the descent. The manufacturer’s procedure consisted in switching off air data units, to put the controls into a mode without this protection.
+The protection threshold **decreases as Mach number increases**. Two sensors frozen early in the climb can therefore exceed this threshold higher up, although the actual angle of attack is small. The protection **pushes the nose down**, and **pulling the stick may not be enough** to stop it. An airliner lost about 4,000 ft in this way in 2014, before the crew stopped the descent. The manufacturer’s procedure consisted in switching off air data units, to put the controls into a mode without this protection. This threshold is the angle of attack at which the protection acts. It falls because at high Mach the wing stalls at a lower angle of attack.
 
 **Key points**
 
@@ -63245,7 +63245,7 @@ Memory aid in the troposphere, where temperature falls with altitude:
 
 To remember them, place the letters **C, T, M** from left to right on three lines that spread apart as you climb: what lies to the right of the line held vertical increases, what lies to the left decreases. In a **descent**, all the directions are reversed.
 
-Above the tropopause, temperature no longer varies: at constant Mach, TAS becomes constant, but CAS goes on decreasing. In an **inversion** or an **isothermal** layer, the LSS does not fall: at constant Mach, TAS stays the same or increases.
+Above the tropopause, temperature no longer varies: at constant Mach, TAS becomes constant, but CAS goes on decreasing. In an **inversion** or an **isothermal** layer, the LSS does not fall: at constant Mach, TAS stays the same or increases. An inversion is a layer where temperature rises with altitude; in an isothermal layer it stays the same.
 
 **In level flight**, at a constant level: if CAS is constant, so is Mach number, whatever the temperature. If the air becomes warmer, only TAS increases.
 
@@ -63559,7 +63559,7 @@ Il donne le cap magnétique **sans alimentation**. Il sert de **secours** et de 
 
 ### Quand il ment
 L’équipage mobile (rose et aimants) pend sous son pivot. Son centre de gravité est décalé du pivot pour compenser la composante verticale Z. L’indication n’est donc exacte qu’en vol **rectiligne, en palier et à vitesse constante**. Sinon :
-- **Accélération, décélération** : l’erreur est la plus forte aux caps est et ouest, nulle au nord et au sud. Dans l’hémisphère **nord**, accélérer montre un virage fictif vers le **nord**, ralentir vers le **sud**.
+- **Accélération, décélération** : l’erreur est la plus forte aux caps est et ouest, nulle au nord et au sud. Dans l’hémisphère **nord**, accélérer montre un virage fictif vers le **nord**, ralentir vers le **sud**. La cause est mécanique : le poids de la rose est un peu à côté du pivot. Quand l’avion accélère vers l’est ou l’ouest, cette masse reste en arrière et fait tourner la rose.
 - **Virage** : l’erreur est la plus forte près du nord et du sud. Dans l’hémisphère nord, la rose est en retard en passant par le nord, en avance en passant par le sud. En pratique, si l’on doit sortir de virage au compas : arrêter **avant** que la rose n’affiche le cap voulu quand on vire vers le nord, **après** qu’elle l’a dépassé quand on vire vers le sud. L’écart grandit avec la latitude.
 - **Mise à cabrer ou à piquer** : la rose ne suit plus l’horizontale, les aimants captent une part de Z et l’indication est fausse.
 
@@ -63592,8 +63592,8 @@ Les indicateurs de cap modernes ont besoin du nord magnétique sous forme de sig
 Elle mesure la direction de la **composante horizontale** du champ terrestre par rapport à l’avion et la transmet par câble. Application type : le **compas à distance** (remote-reading compass), où ce signal recale sans cesse un gyroscope directionnel.
 
 ### Son principe
-- Trois branches en métal très perméable, à 120° l’une de l’autre, solidaires de l’avion en azimut.
-- Une bobine centrale parcourue par un **courant alternatif** (400 Hz en général). Deux fois par période, elle sature le métal, qui refuse alors les lignes du champ terrestre ; entre deux saturations, il les laisse entrer.
+- Trois branches en métal très perméable, à 120° l’une de l’autre, solidaires de l’avion en azimut. « Perméable » veut dire que le métal laisse passer très facilement les lignes d’un champ magnétique.
+- Une bobine centrale parcourue par un **courant alternatif** (400 Hz en général). Deux fois par période, elle sature le métal, qui refuse alors les lignes du champ terrestre ; entre deux saturations, il les laisse entrer. Un métal saturé est comme une éponge pleine : il ne peut plus rien absorber.
 - Ce flux qui entre et sort **induit** une tension dans une bobine enroulée sur chaque branche. La répartition entre les trois dépend de l’angle entre l’avion et le champ, donc du **cap**.
 
 Rien ne tourne : ce n’est pas un aimant qui cherche le nord, c’est un capteur qui compare trois tensions. L’élément est suspendu comme un pendule, dans un liquide amortisseur : il reste à peu près horizontal en tangage et en roulis, mais il tourne avec l’avion.
@@ -63723,7 +63723,7 @@ It gives magnetic heading **without any power supply**. It serves as a **standby
 
 ### When it lies
 The moving assembly (card and magnets) hangs below its pivot. Its centre of gravity is offset from the pivot to compensate for the vertical component Z. The indication is therefore correct only in **straight, level flight at constant speed**. Otherwise:
-- **Acceleration, deceleration**: the error is greatest on east and west headings, zero on north and south. In the **northern** hemisphere, accelerating shows a false turn towards **north**, slowing down towards **south**.
+- **Acceleration, deceleration**: the error is greatest on east and west headings, zero on north and south. In the **northern** hemisphere, accelerating shows a false turn towards **north**, slowing down towards **south**. The cause is mechanical: the weight of the card is slightly to one side of the pivot. When the aeroplane accelerates to the east or west, this mass lags behind and turns the card.
 - **Turning**: the error is greatest near north and south. In the northern hemisphere, the card lags when passing through north, leads when passing through south. In practice, if you must roll out by the compass: stop **before** the card shows the wanted heading when turning towards north, **after** it has passed it when turning towards south. The allowance grows with latitude.
 - **Pitch-up or pitch-down**: the card no longer follows the horizontal, the magnets pick up part of Z and the indication is wrong.
 
@@ -63756,8 +63756,8 @@ Modern heading indicators need magnetic north in the form of an electrical signa
 It measures the direction of the **horizontal component** of the Earth’s field relative to the aeroplane and sends it by wire. Typical application: the **remote-reading compass**, in which this signal continuously corrects a directional gyroscope.
 
 ### Its principle
-- Three legs of highly permeable metal, 120° apart, fixed to the aeroplane in azimuth.
-- A central coil fed with **alternating current** (usually 400 Hz). Twice per cycle, it saturates the metal, which then rejects the lines of the Earth’s field; between two saturations, it lets them in.
+- Three legs of highly permeable metal, 120° apart, fixed to the aeroplane in azimuth. “Permeable” means that the metal lets magnetic field lines pass through very easily.
+- A central coil fed with **alternating current** (usually 400 Hz). Twice per cycle, it saturates the metal, which then rejects the lines of the Earth’s field; between two saturations, it lets them in. A saturated metal is like a full sponge: it cannot absorb any more.
 - This flux moving in and out **induces** a voltage in a coil wound on each leg. The distribution among the three depends on the angle between the aeroplane and the field, hence on **heading**.
 
 Nothing rotates: it is not a magnet seeking north, it is a sensor comparing three voltages. The element is suspended like a pendulum, in a damping liquid: it stays roughly horizontal in pitch and roll, but turns with the aeroplane.
@@ -63934,7 +63934,7 @@ Un **gyroscope** est une masse (rotor) qui tourne vite autour d’un axe, monté
 
 ### Deux propriétés
 - **Rigidité** : l’axe garde sa direction **dans l’espace**, et non par rapport à la Terre. Elle croît avec la vitesse de rotation, la masse et sa répartition loin de l’axe.
-- **Précession** : si une force cherche à incliner l’axe, celui-ci ne cède pas là où elle s’applique, mais **90° plus loin dans le sens de rotation**. La vitesse de précession est proportionnelle à la force et inversement proportionnelle à la vitesse du rotor.
+- **Précession** : si une force cherche à incliner l’axe, celui-ci ne cède pas là où elle s’applique, mais **90° plus loin dans le sens de rotation**. La vitesse de précession est proportionnelle à la force et inversement proportionnelle à la vitesse du rotor. Un vélo en donne une idée : quand il penche à gauche, sa roue avant, qui tourne vite, tend à braquer à gauche.
 
 Exemple : la même force, sur un rotor deux fois plus lent, fait précessionner l’axe deux fois plus vite. Un rotor qui ralentit devient donc sensible aux frottements.
 
@@ -63962,8 +63962,8 @@ Un directionnel parfait se dérègle quand même : la Terre tourne sous lui. Sav
 
 ### Trois causes
 - **Errance réelle** (real wander) : l’axe bouge vraiment dans l’espace. Causes : frottements des paliers, rotor mal équilibré.
-- **Errance apparente** (apparent wander) : l’axe ne bouge pas dans l’espace, c’est la **rotation de la Terre** qui change la direction du nord local.
-- **Errance de transport** (transport wander) : elle vient du **déplacement de l’avion** vers l’est ou l’ouest, car les méridiens ne sont pas parallèles.
+- **Errance apparente** (apparent wander) : l’axe ne bouge pas dans l’espace, c’est la **rotation de la Terre** qui change la direction du nord local. Vu de l’espace, l’axe serait immobile et le sol tournerait sous lui.
+- **Errance de transport** (transport wander) : elle vient du **déplacement de l’avion** vers l’est ou l’ouest, car les méridiens ne sont pas parallèles. Les méridiens, ces lignes nord-sud, se rejoignent aux pôles : la direction du nord change donc quand on se déplace d’un méridien à l’autre.
 
 ### Combien
 Pour un gyroscope à axe horizontal :
@@ -64042,7 +64042,7 @@ La maquette d’avion est fixe ; l’horizon bouge derrière elle.
 Cabré ne veut pas dire montée : il faut lire aussi la vitesse et l’altitude.
 
 ### Quand il se trompe
-Le système d’érection ne distingue pas la pesanteur d’une accélération : il suit la **verticale apparente**.
+Le système d’érection ne distingue pas la pesanteur d’une accélération : il suit la **verticale apparente**. C’est la direction que prendrait un pendule accroché dans la cabine : droit en vol stabilisé, rejeté en arrière quand l’avion accélère.
 - **Accélération** : fausse indication à **cabrer**.
 - **Décélération** : fausse indication à **piquer**.
 - **Virage prolongé** : le rotor est ramené vers une fausse verticale. Après le retour en ligne droite, il reste une petite erreur d’assiette et d’inclinaison, qui s’efface en une minute environ. C’est surtout après un virage de 180° qu’il faut s’y attendre.
@@ -64107,7 +64107,7 @@ A **gyroscope** is a mass (rotor) spinning fast about an axis, mounted in one or
 
 ### Two properties
 - **Rigidity**: the axis keeps its direction **in space**, not relative to the Earth. It increases with rotational speed, mass and its distribution far from the axis.
-- **Precession**: if a force tries to tilt the axis, the axis does not yield where the force is applied, but **90° further on in the direction of rotation**. The rate of precession is proportional to the force and inversely proportional to rotor speed.
+- **Precession**: if a force tries to tilt the axis, the axis does not yield where the force is applied, but **90° further on in the direction of rotation**. The rate of precession is proportional to the force and inversely proportional to rotor speed. A bicycle gives an idea of it: when it leans to the left, its fast-spinning front wheel tends to steer to the left.
 
 Example: the same force, on a rotor running at half the speed, makes the axis precess twice as fast. A rotor that slows down therefore becomes sensitive to friction.
 
@@ -64135,8 +64135,8 @@ A perfect directional gyro still goes out of adjustment: the Earth turns beneath
 
 ### Three causes
 - **Real wander**: the axis really moves in space. Causes: bearing friction, badly balanced rotor.
-- **Apparent wander**: the axis does not move in space, it is the **rotation of the Earth** that changes the direction of local north.
-- **Transport wander**: it comes from the **movement of the aeroplane** eastwards or westwards, because the meridians are not parallel.
+- **Apparent wander**: the axis does not move in space, it is the **rotation of the Earth** that changes the direction of local north. Seen from space, the axis would be still and the ground would turn beneath it.
+- **Transport wander**: it comes from the **movement of the aeroplane** eastwards or westwards, because the meridians are not parallel. Meridians, the north-south lines, meet at the poles: the direction of north therefore changes as you move from one meridian to another.
 
 ### How much
 For a gyroscope with a horizontal axis:
@@ -64215,7 +64215,7 @@ The aeroplane symbol is fixed; the horizon moves behind it.
 Nose-up does not mean climbing: speed and altitude must be read as well.
 
 ### When it is wrong
-The erection system cannot tell gravity from an acceleration: it follows the **apparent vertical**.
+The erection system cannot tell gravity from an acceleration: it follows the **apparent vertical**. It is the direction a pendulum hung in the cabin would take: straight down in steady flight, swung backwards when the aeroplane accelerates.
 - **Acceleration**: false **nose-up** indication.
 - **Deceleration**: false **nose-down** indication.
 - **Prolonged turn**: the rotor is brought towards a false vertical. After the return to straight flight, a small pitch and bank error remains, which fades in about one minute. It is mainly to be expected after a 180° turn.
@@ -64435,7 +64435,7 @@ Les deux instruments sont complétés par une bille. L’ensemble aiguille et bi
 Un virage au bon taux peut quand même être mal équilibré : l’avion vole alors un peu de travers, avec plus de traînée. La bille le montre.
 
 ### Principe
-La bille est une simple bille lourde dans un tube courbe rempli d’un liquide qui l’amortit. Elle n’a **ni gyroscope ni alimentation**. Elle se place dans la direction de la **verticale apparente**, c’est-à-dire de la résultante du poids et de la force centrifuge.
+La bille est une simple bille lourde dans un tube courbe rempli d’un liquide qui l’amortit. Elle n’a **ni gyroscope ni alimentation**. Elle se place dans la direction de la **verticale apparente**, c’est-à-dire de la résultante du poids et de la force centrifuge. C’est aussi la direction dans laquelle vous sentez votre corps pressé dans le siège.
 
 ### Lire la bille en virage
 - **Virage équilibré** (balanced, coordinated) : bille au centre. La verticale apparente est perpendiculaire aux ailes.
@@ -64503,7 +64503,7 @@ Un directionnel seul dérive ; un compas magnétique seul oscille et se trompe e
 - **Vanne de flux** (flux detection unit) : placée loin des perturbations, souvent en bout d’aile, elle mesure la direction du champ magnétique terrestre.
 - **Gyroscope directionnel** (gyro unit) : il garde une direction fixe et fournit le cap affiché.
 - **Transmetteurs** (transducers) : ils transforment une position en signal électrique. L’un d’eux compare le cap du gyroscope au cap de la vanne de flux ; leur **écart** est le signal d’erreur.
-- **Amplificateur de précession** (precession amplifier) : il amplifie cet écart et alimente un petit moteur-couple, qui fait **précessionner le gyroscope** vers le cap magnétique. C’est l’**asservissement** (slaving). Il est lent : quelques degrés par minute.
+- **Amplificateur de précession** (precession amplifier) : il amplifie cet écart et alimente un petit moteur-couple, qui fait **précessionner le gyroscope** vers le cap magnétique. C’est l’**asservissement** (slaving). Il est lent : quelques degrés par minute. Un moteur-couple ne tourne pas en continu : il exerce un petit effort sur le cardan, et cet effort suffit à faire pivoter l’axe.
 - **Indicateur de synchronisation** (annunciator) : il montre le sens de l’écart. Au centre, ou oscillant doucement autour du centre : système synchronisé. Bloqué d’un côté : écart important.
 - **Indicateur de cap** : la rose, commandée par le gyroscope.
 
@@ -64615,7 +64615,7 @@ Both instruments are completed by a ball. The needle-and-ball assembly is called
 A turn at the correct rate can still be badly balanced: the aeroplane then flies slightly sideways, with more drag. The ball shows it.
 
 ### Principle
-The ball is just a heavy ball in a curved tube filled with a damping liquid. It has **neither gyroscope nor power supply**. It settles in the direction of the **apparent vertical**, that is, of the resultant of weight and centrifugal force.
+The ball is just a heavy ball in a curved tube filled with a damping liquid. It has **neither gyroscope nor power supply**. It settles in the direction of the **apparent vertical**, that is, of the resultant of weight and centrifugal force. It is also the direction in which you feel your body pressed into the seat.
 
 ### Reading the ball in a turn
 - **Balanced turn** (coordinated): ball in the centre. The apparent vertical is perpendicular to the wings.
@@ -64683,7 +64683,7 @@ A directional gyro alone drifts; a magnetic compass alone swings and errs in tur
 - **Flux detection unit** (flux valve): placed far from disturbances, often in a wing tip, it measures the direction of the Earth’s magnetic field.
 - **Gyro unit** (directional gyro): it keeps a fixed direction and supplies the displayed heading.
 - **Transducers**: they turn a position into an electrical signal. One of them compares the gyro heading with the flux-valve heading; their **difference** is the error signal.
-- **Precession amplifier**: it amplifies this difference and feeds a small torque motor, which makes the **gyroscope precess** towards the magnetic heading. This is **slaving**. It is slow: a few degrees per minute.
+- **Precession amplifier**: it amplifies this difference and feeds a small torque motor, which makes the **gyroscope precess** towards the magnetic heading. This is **slaving**. It is slow: a few degrees per minute. A torque motor does not spin continuously: it applies a small force to the gimbal, and that force is enough to turn the axis.
 - **Annunciator**: it shows the direction of the difference. Centred, or swinging gently about the centre: system synchronised. Stuck on one side: large difference.
 - **Display unit**: the compass card, driven by the gyroscope.
 
@@ -64932,7 +64932,7 @@ Les accéléromètres et les gyroscopes ont pour repère l’espace, alors que l
 
 - **La rotation de la Terre** (Earth rate) : 15° par heure. Sans correction, une plateforme de niveau au départ pencherait peu à peu.
 - **Le déplacement de l’avion** (transport rate). La verticale change de direction quand on avance : 60 NM font 1°. À 300 kt vers le nord, il faut incliner la référence de 5° par heure.
-- **La force de Coriolis**. Au-dessus d’une Terre qui tourne, une route droite donne une petite accélération latérale, à retrancher.
+- **La force de Coriolis**. Au-dessus d’une Terre qui tourne, une route droite donne une petite accélération latérale, à retrancher. C’est le même effet qui dévie les vents à la surface du globe.
 - **La pesanteur**. L’accéléromètre vertical la sent toujours : on la retranche. Les deux autres ne doivent pas la sentir, d’où l’importance de l’horizontale. Si la référence penche, ils mesurent une partie de la pesanteur, et le calculateur croit que l’avion accélère.
 
 Après l’alignement, la plateforme d’une INS est ainsi maintenue **horizontale et orientée au nord** pendant tout le vol.
@@ -65021,10 +65021,10 @@ Une centrale seule ne se recale sur rien : ses petites erreurs s’additionnent.
 ### L’ordre de grandeur
 Pour une INS autonome, on cite **1 à 2 NM par heure**. C’est une **moyenne sur la durée du vol**. Elle ne dit pas ce que l’erreur a fait pendant une heure donnée.
 
-L’erreur vient de quatre causes : la **dérive des gyroscopes**, le **biais des accéléromètres**, un **défaut d’alignement** de la plateforme et les **erreurs de calcul**.
+L’erreur vient de quatre causes : la **dérive des gyroscopes**, le **biais des accéléromètres**, un **défaut d’alignement** de la plateforme et les **erreurs de calcul**. Un biais est une petite erreur constante : le capteur annonce une très faible accélération alors qu’il n’y en a aucune.
 
 ### Deux allures à distinguer
-- **L’oscillation de Schuler**. Une référence qui penche un peu crée une fausse accélération, donc une fausse position, et la correction qui suit la ramène de l’autre côté. L’erreur va et vient avec une période d’environ **84 minutes**. Un biais d’accéléromètre donne une erreur de ce type : elle reste **bornée**.
+- **L’oscillation de Schuler**. Une référence qui penche un peu crée une fausse accélération, donc une fausse position, et la correction qui suit la ramène de l’autre côté. L’erreur va et vient avec une période d’environ **84 minutes**. Un biais d’accéléromètre donne une erreur de ce type : elle reste **bornée**. Le mouvement ressemble à celui d’un pendule très lent.
 - **La dérive**. Un gyroscope qui dérive fait tourner la référence sans arrêt. L’erreur de position **grandit** avec le temps, avec une ondulation de 84 minutes par-dessus. C’est elle qui limite la précision d’un long vol.
 
 L’erreur de vitesse sol ondule de la même façon.
@@ -65054,7 +65054,7 @@ Les **limites** sont celles du manuel de l’exploitant. Une centrale qui dépas
 Aujourd’hui, la centrale inertielle n’est plus un appareil isolé. Elle partage son boîtier, ses écrans et sa position avec d’autres.
 
 ### L’ADIRU
-Une **ADIRU** (air-data inertial reference unit) réunit une **centrale inertielle** (IRU) et un **calculateur aérodynamique** (ADC). La première donne assiette, cap, vitesse sol et position ; le second, altitude, IAS, TAS et Mach. La TAS nécessaire au vent est donc disponible dans la même unité. Un avion de ligne en a souvent trois, et chaque partie peut se couper séparément.
+Une **ADIRU** (air-data inertial reference unit) réunit une **centrale inertielle** (IRU) et un **calculateur aérodynamique** (ADC). La première donne assiette, cap, vitesse sol et position ; le second, altitude, IAS (vitesse indiquée), TAS et Mach. La TAS nécessaire au vent est donc disponible dans la même unité. Un avion de ligne en a souvent trois, et chaque partie peut se couper séparément.
 
 ### Le panneau de commande
 Il porte un **sélecteur de mode par centrale**, des voyants (alignement en cours, défaut, alimentation par batterie) et, parfois, un clavier et un petit écran. Les positions courantes :
@@ -65074,7 +65074,7 @@ En **ATT**, position et vitesse sol disparaissent. La centrale ne connaît plus 
 La plupart des données des IRS se lisent sur l’écran-clavier du FMS : la **CDU**, ou **MCDU** quand elle sert à plusieurs systèmes. On y trouve la position et la vitesse sol de chaque centrale, et on y entre la position au départ.
 
 ### La position du FMC
-Le calculateur de gestion du vol (**FMC**) ne suit pas une seule source. Il combine par le calcul les **IRS**, le **GPS**, les **DME**, les **VOR** et le **LOC**.
+Le calculateur de gestion du vol (**FMC**) ne suit pas une seule source. Il combine par le calcul les **IRS**, le **GPS**, les **DME**, les **VOR** et le **LOC** (radiophare d’alignement de piste de l’ILS).
 
 - L’IRS est continue et ne dépend d’aucun signal, mais son erreur grandit.
 - Le GPS et les DME ne dérivent pas, mais leur signal peut manquer.
@@ -65116,7 +65116,7 @@ Accelerometers and gyroscopes take space as their reference, whereas the aircraf
 
 - **The rotation of the Earth** (Earth rate): 15° per hour. Without correction, a platform that was level at departure would gradually tilt.
 - **The movement of the aircraft** (transport rate). The vertical changes direction as one moves along: 60 NM make 1°. At 300 kt northbound, the reference must be tilted by 5° per hour.
-- **The Coriolis force**. Above a turning Earth, a straight track gives a small sideways acceleration, to be subtracted.
+- **The Coriolis force**. Above a turning Earth, a straight track gives a small sideways acceleration, to be subtracted. It is the same effect that deflects the winds over the globe.
 - **Gravity**. The vertical accelerometer always senses it: it is subtracted. The other two must not sense it, hence the importance of being level. If the reference tilts, they measure part of gravity, and the computer believes the aircraft is accelerating.
 
 After alignment, the platform of an INS is thus kept **level and north-aligned** throughout the flight.
@@ -65205,10 +65205,10 @@ A system on its own has nothing to update itself from: its small errors add up.
 ### The order of magnitude
 For a stand-alone INS, the figure quoted is **1 to 2 NM per hour**. It is a **mean over the duration of the flight**. It does not say what the error did during a given hour.
 
-The error has four causes: **gyro drift**, **accelerometer bias**, a **misalignment** of the platform and **computational errors**.
+The error has four causes: **gyro drift**, **accelerometer bias**, a **misalignment** of the platform and **computational errors**. A bias is a small constant error: the sensor reports a very slight acceleration when there is none.
 
 ### Two shapes to tell apart
-- **The Schuler oscillation**. A reference that tilts slightly creates a false acceleration, hence a false position, and the correction that follows brings it back to the other side. The error comes and goes with a period of about **84 minutes**. An accelerometer bias gives an error of this type: it remains **bounded**.
+- **The Schuler oscillation**. A reference that tilts slightly creates a false acceleration, hence a false position, and the correction that follows brings it back to the other side. The error comes and goes with a period of about **84 minutes**. An accelerometer bias gives an error of this type: it remains **bounded**. The movement is like that of a very slow pendulum.
 - **Drift**. A drifting gyro keeps turning the reference. The position error **grows** with time, with an 84-minute ripple on top. It is what limits the accuracy of a long flight.
 
 The ground speed error ripples in the same way.
@@ -65238,7 +65238,7 @@ The **limits** are those of the operator’s manual. A unit that exceeds either 
 Today the inertial unit is no longer an isolated device. It shares its box, its displays and its position with others.
 
 ### The ADIRU
-An **ADIRU** (air-data inertial reference unit) combines an **inertial reference unit** (IRU) and an **air-data computer** (ADC). The first gives attitude, heading, ground speed and position; the second, altitude, IAS, TAS and Mach. The TAS needed for the wind is therefore available in the same unit. An airliner often has three, and each part can be switched off separately.
+An **ADIRU** (air-data inertial reference unit) combines an **inertial reference unit** (IRU) and an **air-data computer** (ADC). The first gives attitude, heading, ground speed and position; the second, altitude, IAS (indicated airspeed), TAS and Mach. The TAS needed for the wind is therefore available in the same unit. An airliner often has three, and each part can be switched off separately.
 
 ### The control panel
 It carries one **mode selector per unit**, some lights (alignment in progress, fault, battery supply) and sometimes a keypad and a small display. The usual positions:
@@ -65258,7 +65258,7 @@ In **ATT**, position and ground speed disappear. The unit no longer knows where 
 Most IRS data can be read on the display and keypad of the FMS: the **CDU**, or **MCDU** when it serves several systems. It shows the position and ground speed of each unit, and the departure position is entered there.
 
 ### The FMC position
-The flight management computer (**FMC**) does not follow a single source. It combines by calculation the **IRSs**, the **GPS**, the **DMEs**, the **VORs** and the **LOC**.
+The flight management computer (**FMC**) does not follow a single source. It combines by calculation the **IRSs**, the **GPS**, the **DMEs**, the **VORs** and the **LOC** (ILS localiser).
 
 - The IRS is continuous and depends on no signal, but its error grows.
 - The GPS and the DMEs do not drift, but their signal may be missing.
@@ -65473,7 +65473,7 @@ Exemple : l’avion doit rejoindre 5 000 ft. Le guidage calcule « assiette +4°
 
 ### TCS et CWS
 Avec le **TCS** (touch control steering), le pilote garde un bouton du volant **enfoncé**.
-- Le pilote automatique (PA, AP) **reste engagé**, mais ses servocommandes sont **désaccouplées** des gouvernes.
+- Le pilote automatique (PA, AP) **reste engagé**, mais ses servocommandes sont **désaccouplées** des gouvernes. Une servocommande est le vérin qui bouge la gouverne sur ordre du calculateur ; désaccouplée, elle n’est plus reliée à la gouverne.
 - Le pilote manœuvre à la main tant que le bouton est enfoncé.
 - Au relâchement, les servocommandes se réaccouplent et le PA **reprend le ou les modes engagés avant**.
 
@@ -65644,7 +65644,7 @@ Avoiding an isolated cloud or adjusting a track does not always mean disconnecti
 
 ### TCS and CWS
 With **TCS** (touch control steering), the pilot keeps a button on the control wheel **pressed**.
-- The autopilot (AP) **remains engaged**, but its servos are **disconnected** from the control surfaces.
+- The autopilot (AP) **remains engaged**, but its servos are **disconnected** from the control surfaces. A servo is the actuator that moves the control surface when the computer orders it; decoupled, it is no longer connected to the surface.
 - The pilot manoeuvres by hand as long as the button is pressed.
 - On release, the servos reconnect and the AP **returns to the previously engaged mode or modes**.
 
@@ -66004,7 +66004,7 @@ Le PF (pilot flying) pilote, le PM (pilot monitoring) surveille.
 ### Le suivre ou l’éteindre
 Tant qu’il est affiché, on le suit. Des barres ignorées trompent l’autre pilote et, sur certains avions, la poussée est réglée en supposant que l’assiette commandée est tenue : ne pas la tenir fait perdre ou gagner de la vitesse.
 
-On ne le suit pas quand ses ordres sont faux ou inadaptés : mode ou plan de vol erroné, vitesse non fiable, décrochage, manœuvre d’évitement qu’il n’intègre pas, circuit à vue. Alors on l’**éteint**, et l’on revient aux données brutes. Avant de lui faire confiance, on vérifie la route du FMC (calculateur de gestion du vol) et les modes annoncés.
+On ne le suit pas quand ses ordres sont faux ou inadaptés : mode ou plan de vol erroné, vitesse non fiable, décrochage, manœuvre d’évitement qu’il n’intègre pas, circuit à vue. Alors on l’**éteint**, et l’on revient aux données brutes. Avant de lui faire confiance, on vérifie la route du FMC (calculateur de gestion du vol) et les modes annoncés. Les données brutes sont les indications directes des instruments : aiguilles de l’ILS, cap, altitude, vitesse.
 
 **À retenir**
 
@@ -66061,7 +66061,7 @@ Il réunit quatre éléments. Si l’un manque, la capacité d’atterrissage di
 
 Pourquoi un radioaltimètre et pas l’altimètre barométrique ? À 50 ft du sol, une erreur de calage de 1 hPa vaut déjà près de 30 ft. Le radioaltimètre mesure directement la distance au sol, avec une précision de quelques pieds.
 
-L’équipage surveille chaque étape sur les FMA et reste prêt à remettre les gaz.
+L’équipage surveille chaque étape sur les FMA et reste prêt à remettre les gaz. Le décrabage du tableau consiste à ramener le nez dans l’axe de la piste juste avant le toucher, quand le vent de travers obligeait à voler le nez de côté.
 
 **À retenir**
 
@@ -66159,7 +66159,7 @@ The PF (pilot flying) flies, the PM (pilot monitoring) monitors.
 ### Follow it or turn it off
 As long as it is displayed, it is followed. Ignored bars mislead the other pilot and, on some aeroplanes, thrust is set on the assumption that the commanded pitch is held: not holding it makes airspeed fall or rise.
 
-It is not followed when its commands are wrong or unsuitable: wrong mode or flight plan, unreliable airspeed, stall, avoidance manoeuvre that it does not take into account, visual circuit. Then it is **turned off**, and the crew goes back to raw data. Before trusting it, check the route in the FMC (flight management computer) and the annunciated modes.
+It is not followed when its commands are wrong or unsuitable: wrong mode or flight plan, unreliable airspeed, stall, avoidance manoeuvre that it does not take into account, visual circuit. Then it is **turned off**, and the crew goes back to raw data. Before trusting it, check the route in the FMC (flight management computer) and the annunciated modes. Raw data are the direct indications of the instruments: ILS needles, heading, altitude, speed.
 
 **Key points**
 
@@ -66216,7 +66216,7 @@ It brings together four components. If one is missing, the landing capability is
 
 Why a radio altimeter and not the barometric altimeter? At 50 ft above the ground, a setting error of 1 hPa is already worth nearly 30 ft. The radio altimeter measures the distance to the ground directly, with an accuracy of a few feet.
 
-The crew monitors every step on the FMAs and stays ready to go around.
+The crew monitors every step on the FMAs and stays ready to go around. The decrab in the table means bringing the nose back into line with the runway just before touchdown, when the crosswind made the aeroplane fly with its nose to one side.
 
 **Key points**
 
@@ -66562,7 +66562,7 @@ Une seule action y commande **deux axes à la fois** :
 
 - **Décollage** : en tangage, une vitesse de référence ; en latéral, l’axe de piste ou le cap.
 - **Remise de gaz** : poussée de remise de gaz, assiette de montée, puis tenue du cap ou de la route. Les modes d’approche sont abandonnés.
-- **APP** : arme puis engage LOC et G/S.
+- **APP** : arme puis engage LOC (radiophare d’alignement de piste de l’ILS) et G/S.
 
 Exemple : OP CLB à 280 kt, poussée de montée. À forte masse, l’avion monte à 1 200 ft/min ; plus léger, à 2 600 ft/min. La vitesse est la même : seul le taux change.
 
@@ -66761,7 +66761,7 @@ Here a single action controls **two axes at once**:
 
 - **Take-off**: in pitch, a reference speed; laterally, the runway axis or the heading.
 - **Go-around**: go-around thrust, climb attitude, then heading or track hold. The approach modes are abandoned.
-- **APP**: arms, then engages LOC and G/S.
+- **APP**: arms, then engages LOC (ILS localiser) and G/S.
 
 Example: OP CLB at 280 kt, climb thrust. At a high mass the aeroplane climbs at 1,200 ft/min; when lighter, at 2,600 ft/min. The speed is the same: only the rate changes.
 
@@ -67178,7 +67178,7 @@ De l’engagement de FLARE au toucher, il s’écoule en général **quelques se
 
 **Remise de gaz** : l’annonce dit ce que le système a **engagé**. Les données brutes disent si l’avion le **fait** : assiette qui monte, poussée qui augmente, variomètre positif, altitude qui croît. Il faut les deux.
 
-**Au sol**, ROLL-OUT suit toujours l’axe du LOC. On **débraye le PA avant de quitter la piste** ; sinon il s’opposerait au virage et tenterait de revenir sur l’axe.
+**Au sol**, ROLL-OUT suit toujours l’axe du LOC (radiophare d’alignement de piste de l’ILS). On **débraye le PA avant de quitter la piste** ; sinon il s’opposerait au virage et tenterait de revenir sur l’axe.
 
 ### Le droit de le faire
 Un avion capable ne suffit pas. L’approche exige aussi, selon le cas, un agrément de l’exploitant, un équipage formé et à jour, une piste et un ILS adaptés, les procédures par faible visibilité (LVP), et des limites du manuel de vol respectées : vent, pente, masse, configuration. Même par beau temps, un atterrissage automatique d’entraînement sans LVP demande de la méfiance : un véhicule ou un avion proche des antennes peut déformer le signal de l’ILS.
@@ -67385,7 +67385,7 @@ From FLARE engagement to touchdown, there are generally only **a few seconds**. 
 
 **Go-around**: the annunciation says what the system has **engaged**. Raw data say whether the aeroplane is **doing** it: pitch rising, thrust increasing, positive vertical speed, altitude increasing. Both are needed.
 
-**On the ground**, ROLL-OUT keeps following the LOC course. The AP is **disengaged before leaving the runway**; otherwise it would oppose the turn and try to come back to the centre line.
+**On the ground**, ROLL-OUT keeps following the LOC (ILS localiser) course. The AP is **disengaged before leaving the runway**; otherwise it would oppose the turn and try to come back to the centre line.
 
 ### The right to do it
 A capable aeroplane is not enough. The approach also requires, as applicable, an approval of the operator, a trained and current crew, a suitable runway and ILS, low-visibility procedures (LVP), and compliance with the flight manual limits: wind, slope, mass, configuration. Even in fine weather, a practice automatic landing without LVP calls for caution: a vehicle or an aircraft near the antennas may distort the ILS signal.
@@ -67733,7 +67733,7 @@ La profondeur traite donc les corrections rapides, la compensation les efforts d
 Exemple : sortie des volets sous PA. L’avion tend à cabrer, la profondeur pousse aussitôt, puis la roue de compensation tourne quelques secondes et l’effort du vérin retombe.
 
 ### Avion à commandes de vol électriques
-Sur beaucoup d’avions à commandes de vol électriques (FBW, fly-by-wire), le manche demande un **facteur de charge** ou une vitesse de tangage, pas un braquage. Manche au neutre, l’avion garde sa trajectoire, et le système compense seul, **même en vol manuel**. Vous ne sentez donc plus la vitesse changer dans vos mains.
+Sur beaucoup d’avions à commandes de vol électriques (FBW, fly-by-wire), le manche demande un **facteur de charge** ou une vitesse de tangage, pas un braquage. Manche au neutre, l’avion garde sa trajectoire, et le système compense seul, **même en vol manuel**. Vous ne sentez donc plus la vitesse changer dans vos mains. Le facteur de charge est la portance divisée par le poids : il vaut 1 en palier, et 2 quand on se sent deux fois plus lourd.
 
 Ce n’est pas vrai partout : d’autres avions FBW gardent exprès un effort au manche quand la vitesse s’écarte de la vitesse compensée. Le calculateur y compense seul les volets ou la poussée, mais c’est le pilote qui compense les changements de vitesse.
 
@@ -67796,7 +67796,7 @@ Exemple : PA engagé en descente, le pouce appuie par habitude sur l’interrupt
 La compensation est la seule commande qui puisse, sans bruit, devenir plus forte que vous.
 
 ### Le Mach trim
-En transsonique, la portance recule quand le **nombre de Mach** augmente, et l’avion tend à piquer. Le **Mach trim** est la compensation automatique qui corrige cet effet **en fonction du Mach** : à cabrer quand le Mach augmente.
+En transsonique, la portance recule quand le **nombre de Mach** augmente, et l’avion tend à piquer. Le **Mach trim** est la compensation automatique qui corrige cet effet **en fonction du Mach** : à cabrer quand le Mach augmente. « Transsonique » désigne les vitesses où l’air dépasse par endroits la vitesse du son autour de l’avion, alors que l’avion lui-même vole moins vite.
 
 Il peut être un **système indépendant** de la compensation automatique du PA. Il travaille alors aussi en vol manuel, avec son propre calculateur et sa propre alarme de panne. En cas de panne, une limite de Mach plus basse s’applique souvent.
 
@@ -67916,7 +67916,7 @@ The elevator thus handles quick corrections, trim handles lasting forces. Two ad
 Example: flap extension with the AP engaged. The aeroplane tends to pitch up, the elevator pushes at once, then the trim wheel turns for a few seconds and the actuator force drops.
 
 ### Fly-by-wire aeroplane
-On many fly-by-wire (FBW) aeroplanes, the stick requests a **load factor** or a pitch rate, not a deflection. With the stick neutral, the aeroplane keeps its flight path, and the system trims by itself, **even in manual flight**. You therefore no longer feel the speed changing in your hands.
+On many fly-by-wire (FBW) aeroplanes, the stick requests a **load factor** or a pitch rate, not a deflection. With the stick neutral, the aeroplane keeps its flight path, and the system trims by itself, **even in manual flight**. You therefore no longer feel the speed changing in your hands. The load factor is lift divided by weight: it is 1 in level flight, and 2 when you feel twice as heavy.
 
 This is not true everywhere: other FBW aeroplanes keep a stick force on purpose when speed departs from the trimmed speed. There the computer trims by itself for flaps or thrust, but the pilot trims for speed changes.
 
@@ -67979,7 +67979,7 @@ Example: AP engaged in the descent, the thumb presses the trim switch out of hab
 Trim is the only control that can silently become stronger than you.
 
 ### Mach trim
-In the transonic range, lift moves aft as the **Mach number** increases, and the aeroplane tends to pitch down. **Mach trim** is the automatic trim that corrects this effect **as a function of Mach**: nose up when Mach increases.
+In the transonic range, lift moves aft as the **Mach number** increases, and the aeroplane tends to pitch down. **Mach trim** is the automatic trim that corrects this effect **as a function of Mach**: nose up when Mach increases. “Transonic” means the speeds at which the air around the aeroplane exceeds the speed of sound in places, although the aeroplane itself flies slower.
 
 It may be a **system independent** of the AP automatic trim. It then works in manual flight too, with its own computer and its own failure warning. In case of failure, a lower Mach limit often applies.
 
@@ -68858,7 +68858,7 @@ Les changements importants de l’information aéronautique entrent en vigueur �
 Le FMC garde **deux bases** : une **active** et une **en attente** (standby). On peut ainsi charger la nouvelle avant sa date et changer sans immobiliser l’avion le jour prévu. Mais le changement n’est pas automatique : **le pilote vérifie à chaque vol que la base active est valide à la date du vol**, sur la page d’identification.
 
 ### Lire, sans jamais réécrire
-Le pilote **ne peut ni modifier ni effacer** une donnée de la base. Si une procédure chargée diffère de la carte publiée, il ne la corrige pas : il ne l’utilise pas et le signale. De même, on n’ajoute ni ne déplace à la main un point dans un départ, une arrivée ou une approche PBN tirés de la base.
+Le pilote **ne peut ni modifier ni effacer** une donnée de la base. Si une procédure chargée diffère de la carte publiée, il ne la corrige pas : il ne l’utilise pas et le signale. De même, on n’ajoute ni ne déplace à la main un point dans un départ, une arrivée ou une approche PBN (navigation fondée sur les performances) tirés de la base.
 
 ### Changer de base efface tout
 Activer l’autre base **efface la route, les points créés par le pilote et les données saisies**. Conséquences d’une erreur :
@@ -69000,7 +69000,7 @@ Important changes to aeronautical information take effect on common dates, every
 The FMC keeps **two databases**: one **active** and one **standby**. The new one can thus be loaded before its date and the change made without grounding the aeroplane on the day. But the change is not automatic: **for every flight the pilot checks that the active database is valid on the date of the flight**, on the identification page.
 
 ### Reading, never rewriting
-The pilot **can neither change nor delete** data in the database. If a loaded procedure differs from the published chart, the pilot does not correct it: the procedure is not used and the error is reported. Likewise, no point is added or moved by hand in a PBN departure, arrival or approach taken from the database.
+The pilot **can neither change nor delete** data in the database. If a loaded procedure differs from the published chart, the pilot does not correct it: the procedure is not used and the error is reported. Likewise, no point is added or moved by hand in a PBN (performance-based navigation) departure, arrival or approach taken from the database.
 
 ### Changing the database erases everything
 Activating the other database **erases the route, the pilot-defined points and the data entered**. Consequences of an error:
@@ -69277,7 +69277,7 @@ Le FMS guide l’avion par rapport à l’endroit où il **croit** être. Si cet
 ### Une position à lui
 Le FMS calcule sa **propre position**, et tout en dépend : route, heures, carburant. Selon le système :
 - il prend **une seule source**, la plus précise disponible à cet instant ;
-- ou il **combine plusieurs sources** et en déduit une position moyenne pondérée.
+- ou il **combine plusieurs sources** et en déduit une position moyenne pondérée. « Pondérée » veut dire que les sources les plus précises comptent davantage dans le calcul.
 
 Il compare aussi l’erreur estimée à la précision exigée.
 
@@ -69297,7 +69297,7 @@ Sans GPS, le FMS continue avec les DME ou les IRS, mais la précision baisse. Or
 
 En approche classique, deux images se superposent : la route dessinée par le FMS et l’indication de la balise. Une seule définit la procédure.
 
-- **Données brutes** (raw data) : l’indication directe d’un récepteur, aiguille VOR, ADF ou LOC. Elles montrent où l’on est **par rapport à la balise**.
+- **Données brutes** (raw data) : l’indication directe d’un récepteur, aiguille VOR, ADF ou LOC (radiophare d’alignement de piste de l’ILS). Elles montrent où l’on est **par rapport à la balise**.
 - **Données du FMS** : une route calculée, suivie d’après la **position calculée**. Une erreur de position ou de codage la décale sans que rien ne le montre sur l’écran de navigation.
 
 La protection contre les obstacles d’une approche LOC, VOR ou NDB est bâtie sur **la balise**. L’OACI (Doc 8168) admet donc de la suivre avec un FMS si :
@@ -69335,7 +69335,7 @@ L’ordre est logique, quel que soit le constructeur :
 1. **Identification** : qui suis-je ? Type d’avion, moteurs, base de navigation valide.
 2. **Position** : où suis-je ? Alignement des centrales inertielles, position du FMS.
 3. **Initialisation de la route** : où vais-je ? Départ, destination, dégagement.
-4. **Programmation de la route** : par où ? SID, voies, STAR.
+4. **Programmation de la route** : par où ? SID (départ normalisé aux instruments), voies, STAR (arrivée normalisée aux instruments).
 5. **Performances** : quand arriverai-je ? Masses, volets, poussée réduite, vitesses de décollage.
 
 L’identification vient en premier, car changer de base efface tout le reste.
@@ -69438,7 +69438,7 @@ The FMS guides the aeroplane relative to where it **believes** it is. If this po
 ### A position of its own
 The FMS computes its **own position**, and everything depends on it: route, times, fuel. Depending on the system:
 - it takes **a single source**, the most accurate available at that moment;
-- or it **combines several sources** and derives a weighted average position.
+- or it **combines several sources** and derives a weighted average position. “Weighted” means that the most accurate sources count for more in the calculation.
 
 It also compares the estimated error with the accuracy required.
 
@@ -69458,7 +69458,7 @@ Without GPS, the FMS goes on with DME or IRS, but accuracy falls. Now an **RNP**
 
 On a conventional approach, two pictures overlap: the route drawn by the FMS and the indication of the beacon. Only one defines the procedure.
 
-- **Raw data**: the direct indication of a receiver, a VOR, ADF or LOC needle. They show where you are **relative to the beacon**.
+- **Raw data**: the direct indication of a receiver, a VOR, ADF or LOC (ILS localiser) needle. They show where you are **relative to the beacon**.
 - **FMS data**: a computed route, followed according to the **computed position**. A position or coding error shifts it without anything showing on the navigation display.
 
 The obstacle protection of a LOC, VOR or NDB approach is built on **the beacon**. ICAO (Doc 8168) therefore accepts flying it with an FMS if:
@@ -69496,7 +69496,7 @@ The order is logical, whatever the manufacturer:
 1. **Ident**: who am I? Aircraft type, engines, valid navigation database.
 2. **Position**: where am I? Alignment of the inertial systems, FMS position.
 3. **Route initialisation**: where am I going? Departure, destination, alternate.
-4. **Route programming**: how will I get there? SID, airways, STAR.
+4. **Route programming**: how will I get there? SID (standard instrument departure), airways, STAR (standard instrument arrival).
 5. **Performance**: when will I arrive? Weights, flaps, reduced thrust, take-off speeds.
 
 Ident comes first, because changing database erases all the rest.
@@ -69831,7 +69831,7 @@ Peu de pilotes regardent le radioaltimètre à 1 500 ft. Pourtant, plusieurs aut
 | Annonces vocales, DH | annonce les hauteurs |
 
 ### Panne détectée
-Un drapeau ou un message apparaît, et les systèmes qui en dépendent se déclarent indisponibles : plus de GPWS de base, plus d’ACAS, capacité d’atterrissage automatique réduite. L’équipage sait ce qu’il a perdu.
+Un drapeau ou un message apparaît, et les systèmes qui en dépendent se déclarent indisponibles : plus de GPWS de base, plus d’ACAS (système anticollision embarqué), capacité d’atterrissage automatique réduite. L’équipage sait ce qu’il a perdu.
 
 ### Valeur fausse sans drapeau
 C’est le cas dangereux : les systèmes travaillent, mais sur une fausse hauteur.
@@ -70013,7 +70013,7 @@ Few pilots look at the radio altimeter at 1,500 ft. Yet several automatic system
 | Voice callouts, DH | announces heights |
 
 ### Detected failure
-A flag or a message appears, and the systems that depend on it declare themselves unavailable: no basic GPWS, no ACAS, reduced automatic landing capability. The crew knows what has been lost.
+A flag or a message appears, and the systems that depend on it declare themselves unavailable: no basic GPWS, no ACAS (airborne collision avoidance system), reduced automatic landing capability. The crew knows what has been lost.
 
 ### False value without a flag
 This is the dangerous case: the systems are working, but on a false height.
@@ -71896,7 +71896,7 @@ Une échelle de compas qui défile, ou une portion de rose, avec la valeur en ch
 
 Sur certains avions, le RA est montré par une zone rouge sur l’horizon : les assiettes à éviter. La **position** du trafic, elle, est sur le ND.
 
-RNP désigne une navigation de surface à performance surveillée, GBAS et SBAS les corrections du GNSS par station au sol ou par satellite. Le PFD présente ces écarts comme ceux d’un ILS.
+RNP (qualité de navigation requise) désigne une navigation de surface à performance surveillée, GBAS et SBAS les corrections du GNSS par station au sol ou par satellite. Le PFD présente ces écarts comme ceux d’un ILS.
 
 ### Lire les losanges
 Le **losange** montre **où est l’axe ou la pente**, le centre de l’échelle montre l’avion. Losange de glide **au-dessus** du centre : la pente est au-dessus, donc l’avion est **trop bas**. Losange de localizer à droite : l’axe est à droite, donc l’avion est **à gauche** de l’axe. On va **vers** le losange.
@@ -72074,7 +72074,7 @@ A rolling compass scale, or part of a rose, with the value in figures, a bug for
 
 On some aeroplanes the RA is shown by a red area on the horizon: the pitch attitudes to avoid. The **position** of the traffic is on the ND.
 
-RNP means area navigation with monitored performance, GBAS and SBAS mean GNSS corrections by a ground station or by satellite. The PFD presents these deviations like those of an ILS.
+RNP (required navigation performance) means area navigation with monitored performance, GBAS and SBAS mean GNSS corrections by a ground station or by satellite. The PFD presents these deviations like those of an ILS.
 
 ### Reading the diamonds
 The **diamond** shows **where the axis or the slope is**, the centre of the scale shows the aeroplane. Glide diamond **above** the centre: the slope is above, so the aeroplane is **too low**. Localizer diamond to the right: the axis is to the right, so the aeroplane is **left** of the axis. You fly **towards** the diamond.
@@ -72265,7 +72265,7 @@ Le contrôle supprime un détour de 30 NM alors que le début de descente est à
 
 ## Les modes du ND et ce qu’ils montrent
 
-Le **ND** (navigation display), ou **EHSI** (electronic horizontal situation indicator) sur les premiers EFIS, est un écran en couleurs dont le pilote choisit le **mode**. Le même écran devient une carte ou un HSI.
+Le **ND** (navigation display), ou **EHSI** (electronic horizontal situation indicator) sur les premiers EFIS (écrans de vol électroniques), est un écran en couleurs dont le pilote choisit le **mode**. Le même écran devient une carte ou un HSI.
 
 ### Quatre modes typiques
 
@@ -72282,7 +72282,7 @@ Le **ND** (navigation display), ou **EHSI** (electronic horizontal situation ind
 - **TAS et GS** (vitesse propre et vitesse sol), **vent** en direction et force.
 - Route du FMS, point suivant avec distance et heure ; points, balises et aérodromes de la base de données.
 - Si on les choisit : aiguilles **VOR ou ADF** brutes, avec la fréquence ou l’indicatif.
-- Radar météorologique, relief (TAWS), trafic du **TCAS sans aucun ordre** : l’ordre d’un RA se lit sur le PFD.
+- Radar météorologique, relief (TAWS), trafic du **TCAS sans aucun ordre** : l’ordre d’un RA se lit sur le PFD (écran principal de vol).
 - Drapeaux et messages de panne.
 
 ### En VOR ou APP
@@ -72298,7 +72298,7 @@ Sur un écran orienté **route en haut** (track up), le repère de cap est déca
 **À retenir**
 
 - MAP ou ARC : carte. VOR : TO/FROM. APP : glide. PLAN : nord en haut.
-- Le TCAS montre le trafic sur le ND, jamais l’ordre.
+- Le TCAS (système anticollision embarqué) montre le trafic sur le ND, jamais l’ordre.
 - L’avion suit sa route, pas son cap.
 
 ![Quatre présentations de l’écran de navigation](/illustrations/pro-022-124-f3.svg)
@@ -72310,7 +72310,7 @@ Une erreur de saisie dans le FMS se voit d’un coup d’œil sur une carte, à 
 ### Ce qui le caractérise
 - Le **nord** est **toujours en haut**, comme sur une carte papier. Il n’y a pas d’échelle de compas liée à l’avion.
 - Le **centre** est un **point du plan de vol**, celui choisi à l’écran du FMS (CDU, unité de commande et d’affichage). Ce n’est pas l’avion.
-- **Faire défiler** le plan de vol au CDU déplace la carte **le long de la route**, point après point.
+- **Faire défiler** le plan de vol au CDU (écran-clavier du système de gestion du vol) déplace la carte **le long de la route**, point après point.
 - Le **symbole de l’avion** apparaît à sa vraie place le long de la route, tourné selon son cap, **s’il est dans la zone affichée**.
 - On garde les cercles de distance, TAS, GS, vent, route et points du FMS, données de la base et messages de panne.
 
@@ -72436,7 +72436,7 @@ The controller removes a 30 NM detour when the top of descent is 50 NM ahead. Th
 
 ## The ND modes and what they show
 
-The **ND** (navigation display), or **EHSI** (electronic horizontal situation indicator) on early EFIS, is a colour display whose **mode** is chosen by the pilot. The same screen becomes a map or an HSI.
+The **ND** (navigation display), or **EHSI** (electronic horizontal situation indicator) on early EFIS (electronic flight instrument system), is a colour display whose **mode** is chosen by the pilot. The same screen becomes a map or an HSI.
 
 ### Four typical modes
 
@@ -72453,7 +72453,7 @@ The **ND** (navigation display), or **EHSI** (electronic horizontal situation in
 - **TAS and GS** (true airspeed and ground speed), **wind** direction and speed.
 - FMS route, next waypoint with distance and time; waypoints, radio aids and aerodromes from the database.
 - If selected: raw **VOR or ADF** pointers, with the frequency or the identification.
-- Weather radar, terrain (TAWS), **TCAS** traffic **without any command**: the command of an RA is read on the PFD.
+- Weather radar, terrain (TAWS), **TCAS** (airborne collision avoidance system) traffic **without any command**: the command of an RA is read on the PFD (primary flight display).
 - Failure flags and messages.
 
 ### In VOR or APP
@@ -72481,7 +72481,7 @@ An entry error in the FMS shows at a glance on a map, provided the whole route c
 ### Its characteristics
 - **North** is **always at the top**, as on a paper chart. There is no compass scale tied to the aeroplane.
 - The **centre** is a **waypoint of the flight plan**, the one selected on the FMS screen (CDU, control and display unit). It is not the aeroplane.
-- **Scrolling** through the flight plan on the CDU moves the map **along the route**, waypoint after waypoint.
+- **Scrolling** through the flight plan on the CDU (keyboard-screen of the flight management system) moves the map **along the route**, waypoint after waypoint.
 - The **aircraft symbol** appears at its true place along the route, turned according to its heading, **if it is within the area displayed**.
 - The range rings, TAS, GS, wind, FMS route and waypoints, database information and failure messages are kept.
 
@@ -75002,7 +75002,7 @@ INSERT INTO lessons (id, license, category, theme, title_fr, title_en, content_f
 Avant de savoir ce que l’on peut charger, il faut savoir jusqu’où l’on peut monter. On cherche d’abord deux plafonds, un pour chaque bout du vol.
 
 ### Rappel des sigles
-MSTOM et MSLM : masses maximales **de structure** au décollage et à l’atterrissage. PLTOM et PLLM : masses limitées par les **performances** du jour. MZFM : masse maximale sans carburant utilisable.
+MSTOM et MSLM : masses maximales **de structure** au décollage et à l’atterrissage. PLTOM (masse au décollage limitée par les performances) et PLLM : masses limitées par les **performances** du jour. MZFM : masse maximale sans carburant utilisable.
 
 ### Masse réglementée au décollage (RTOM)
 **RTOM = la plus petite de la MSTOM et de la PLTOM.**
@@ -75162,7 +75162,7 @@ Une équipe de rugby ou un groupe de militaires s’écarte nettement de la moye
 Before knowing what can be loaded, one must know how high one can go. Two ceilings are sought first, one for each end of the flight.
 
 ### Reminder of the abbreviations
-MSTOM and MSLM: maximum **structural** take-off and landing masses. PLTOM and PLLM: masses limited by the **performance** of the day. MZFM: maximum mass with no usable fuel.
+MSTOM and MSLM: maximum **structural** take-off and landing masses. PLTOM (performance-limited take-off mass) and PLLM: masses limited by the **performance** of the day. MZFM: maximum mass with no usable fuel.
 
 ### Regulated take-off mass (RTOM)
 **RTOM = the lower of the MSTOM and the PLTOM.**
@@ -76549,7 +76549,7 @@ Le résultat se mesure depuis la référence qui a servi à mesurer les bras. Si
 On cherche l’endroit où placer toute la masse d’un seul bloc pour obtenir le même moment. Une charge lourde tire donc le CG vers elle plus qu’une charge légère : la moyenne simple des bras n’a pas de sens.
 
 ### Exemple
-Bimoteur MEP1, valeurs tirées du CAP 696 de la CAA et converties ; référence au bord d’attaque de l’aile. Avion à vide : 1 456 kg à 0,26 m. Pilote : 80 kg à 0,18 m. Coffre situé dans le nez : 20 kg à −1,42 m. Carburant : 200 kg à 0,39 m.
+Bimoteur MEP1, valeurs tirées du CAP 696 de la CAA (aviation civile britannique) et converties ; référence au bord d’attaque de l’aile. Avion à vide : 1 456 kg à 0,26 m. Pilote : 80 kg à 0,18 m. Coffre situé dans le nez : 20 kg à −1,42 m. Carburant : 200 kg à 0,39 m.
 - Masses : 1 456 + 80 + 20 + 200 = 1 756 kg.
 - Moments : 379 + 14 − 28 + 78 = 443 kg·m.
 - CG = 443 ÷ 1 756 = 0,25 m derrière la référence.
@@ -76754,7 +76754,7 @@ The result is measured from the datum used to measure the arms. If the datum is 
 We are looking for the place where the whole mass, as a single block, would give the same moment. A heavy load therefore pulls the CG towards it more than a light one: the plain average of the arms has no meaning.
 
 ### Example
-MEP1 twin, values taken from UK CAA CAP 696 and converted; datum at the wing leading edge. Empty aeroplane: 1,456 kg at 0.26 m. Pilot: 80 kg at 0.18 m. Locker in the nose: 20 kg at −1.42 m. Fuel: 200 kg at 0.39 m.
+MEP1 twin, values taken from UK CAA (UK Civil Aviation Authority) CAP 696 and converted; datum at the wing leading edge. Empty aeroplane: 1,456 kg at 0.26 m. Pilot: 80 kg at 0.18 m. Locker in the nose: 20 kg at −1.42 m. Fuel: 200 kg at 0.39 m.
 - Masses: 1,456 + 80 + 20 + 200 = 1,756 kg.
 - Moments: 379 + 14 − 28 + 78 = 443 kg·m.
 - CG = 443 ÷ 1,756 = 0.25 m aft of the datum.
@@ -77799,7 +77799,7 @@ L’épreuve donne une feuille incomplète. L’ordre des opérations ne change 
 - **Sous-charge** (under load) = charge permise − charge réelle. C’est la place qui reste pour un ajout de dernière minute. Négative, elle signale une surcharge.
 
 ### Exemple
-Biréacteur MRJT1, valeurs tirées du CAP 696 de la CAA ; carburant et charge du jour.
+Biréacteur MRJT1, valeurs tirées du CAP 696 de la CAA (aviation civile britannique) ; carburant et charge du jour.
 
 | Donnée | Masse |
 |---|---|
@@ -78032,7 +78032,7 @@ The examination gives an incomplete sheet. The order of the operations never cha
 - **Under load** = allowed traffic load − actual traffic load. It is the room left for a last-minute addition. If negative, it indicates an overload.
 
 ### Example
-MRJT1 twin-jet, values taken from UK CAA CAP 696; fuel and load of the day.
+MRJT1 twin-jet, values taken from UK CAA (UK Civil Aviation Authority) CAP 696; fuel and load of the day.
 
 | Data | Mass |
 |---|---|
@@ -91886,7 +91886,7 @@ Il faut trois éléments : un **sol sec et meuble**, un **vent fort et turbulent
 - la convection de l’après-midi, le jour ; le phénomène faiblit souvent la nuit.
 
 ### Effets
-Repères perdus, horizon absent, moteurs et capteurs encrassés, pare-brise rayé, radio perturbée par l’électricité statique. Une forte tempête fait l’objet d’un SIGMET et d’un compte rendu d’équipage spécial. Conduite : ne pas atterrir devant le mur, l’éviter ou se dérouter.
+Repères perdus, horizon absent, moteurs et capteurs encrassés, pare-brise rayé, radio perturbée par l’électricité statique. Une forte tempête fait l’objet d’un SIGMET (avertissement de phénomènes dangereux en route) et d’un compte rendu d’équipage spécial. Conduite : ne pas atterrir devant le mur, l’éviter ou se dérouter.
 
 **À retenir**
 
@@ -92052,7 +92052,7 @@ Three elements are needed: **dry, loose ground**, a **strong, turbulent wind**, 
 - afternoon convection, by day; the phenomenon often weakens at night.
 
 ### Effects
-References lost, no horizon, engines and sensors contaminated, windshield scratched, radio disturbed by static electricity. A heavy storm is the subject of a SIGMET and of a special air-report. Action: do not land in front of the wall, avoid it or divert.
+References lost, no horizon, engines and sensors contaminated, windshield scratched, radio disturbed by static electricity. A heavy storm is the subject of a SIGMET (warning of hazardous en-route weather) and of a special air-report. Action: do not land in front of the wall, avoid it or divert.
 
 **Key points**
 
@@ -93741,7 +93741,7 @@ Un **METAR** est un message d’observation régulière, établi toutes les heur
 - **Vent** : VRB remplace la direction si le vent est inférieur à 3 kt et tourne d’au moins 60°, ou si la direction varie de 180° ou plus. À partir de 3 kt, pour une variation de 60° à moins de 180°, on garde la direction moyenne et on ajoute les deux extrêmes (200V270). 00000KT : vent calme.
 - **Message automatique (AUTO)** : NCD veut dire qu’aucun nuage n’est détecté sous 1 500 m (5 000 ft) ou sous l’altitude minimale de secteur, et que le système ne sait pas reconnaître un Cb ou un TCU. Des barres obliques (/////) signalent une donnée **absente**, pas une valeur nulle.
 - **RVR** : donnée si elle-même ou la visibilité est inférieure à 1 500 m. U = hausse, D = baisse, N = stable ; M = inférieure à, P = supérieure à la valeur écrite.
-- **Arrondis** : visibilité, RVR, base des nuages et QNH vont vers le **bas** ; la température va au degré le plus proche.
+- **Arrondis** : visibilité, RVR (portée visuelle de piste), base des nuages et QNH vont vers le **bas** ; la température va au degré le plus proche.
 - **Pas de la RVR** : 25 m sous 400 m, 50 m de 400 à 800 m, 100 m au-delà.
 - **Visibilité minimale** : ajoutée si elle est inférieure à 1 500 m, ou à la moitié de la dominante tout en étant sous 5 000 m.
 
@@ -93954,7 +93954,7 @@ A **METAR** is a routine observation report, issued every hour or every half-hou
 - **Wind**: VRB replaces the direction if the wind is below 3 kt and swings by at least 60°, or if the direction varies by 180° or more. From 3 kt, with a variation of 60° to less than 180°, the mean direction is kept and the two extremes are added (200V270). 00000KT: calm.
 - **Automatic report (AUTO)**: NCD means that no cloud is detected below 1,500 m (5,000 ft) or below the minimum sector altitude, and that the system cannot recognise a CB or TCU. Slashes (/////) show **missing** data, not a zero value.
 - **RVR**: given when it, or the visibility, is below 1,500 m. U = rising, D = falling, N = no change; M = less than, P = more than the value written.
-- **Rounding**: visibility, RVR, cloud base and QNH go **down**; temperature goes to the nearest degree.
+- **Rounding**: visibility, RVR (runway visual range), cloud base and QNH go **down**; temperature goes to the nearest degree.
 - **RVR steps**: 25 m below 400 m, 50 m from 400 to 800 m, 100 m above.
 - **Minimum visibility**: added when below 1,500 m, or below half the prevailing value while under 5,000 m.
 
@@ -95080,7 +95080,7 @@ Pour l’exploiter :
 2. Comparez-la au **rayon** du vent fort, pas seulement au centre : le danger arrive bien avant l’œil.
 3. Gardez une marge : l’erreur de position est souvent de quelques dizaines de milles à 24 h, puis elle grandit.
 
-L’avis décrit le cyclone. Le **SIGMET**, émis par le centre de veille, dit quelle région d’information de vol est touchée.
+L’avis décrit le cyclone. Le **SIGMET** (avertissement de phénomènes dangereux en route), émis par le centre de veille, dit quelle région d’information de vol est touchée.
 
 **À retenir**
 
@@ -95113,7 +95113,7 @@ Plusieurs stations d’une région partagent souvent la même fréquence. Chacun
 3. Notez l’heure de chaque observation : un METAR lu tard dans l’heure peut déjà être ancien.
 4. Pour une information absente de la liste, demandez-la au service d’information de vol ou par liaison de données (D-VOLMET, ACARS).
 
-Le service n’existe pas partout. En France, l’AIP indique qu’aucun VOLMET n’est assuré : on vérifie toujours la publication en vigueur.
+Le service n’existe pas partout. En France, l’AIP indique qu’aucun VOLMET (bulletins météo diffusés aux avions en vol) n’est assuré : on vérifie toujours la publication en vigueur.
 
 **À retenir**
 
@@ -95282,7 +95282,7 @@ To use it:
 2. Compare it with the **radius** of the strong wind, not only with the centre: the danger arrives well before the eye.
 3. Keep a margin: the position error is often a few tens of miles at 24 h, then it grows.
 
-The advisory describes the cyclone. The **SIGMET**, issued by the watch office, says which flight information region is affected.
+The advisory describes the cyclone. The **SIGMET** (warning of hazardous en-route weather), issued by the watch office, says which flight information region is affected.
 
 **Key points**
 
@@ -95315,7 +95315,7 @@ Several stations of a region often share the same frequency. Each one speaks in 
 3. Note the time of each observation: a METAR read late in the hour may already be old.
 4. For information missing from the list, ask the flight information service or use data link (D-VOLMET, ACARS).
 
-The service does not exist everywhere. In France the AIP states that no VOLMET is provided: always check the publication in force.
+The service does not exist everywhere. In France the AIP states that no VOLMET (weather bulletins broadcast to aircraft in flight) is provided: always check the publication in force.
 
 **Key points**
 
@@ -96244,7 +96244,7 @@ Sur une carte où un degré de longitude est dessiné plus court qu’un degré 
 
 ## Nord magnétique et déclinaison
 
-Pistes, radials et routes ATS sont magnétiques, le vent en altitude et la carte sont en vrai : on passe sans cesse de l’un à l’autre.
+Pistes, radials et routes ATS (services de la circulation aérienne) sont magnétiques, le vent en altitude et la carte sont en vrai : on passe sans cesse de l’un à l’autre.
 
 Le **nord magnétique** (MN, magnetic north) est la direction qu’indique, dans le plan horizontal, une aiguille aimantée libre soumise au seul champ terrestre. Elle suit le **méridien magnétique** du lieu.
 
@@ -96465,7 +96465,7 @@ On a chart where one degree of longitude is drawn shorter than one degree of lat
 
 ## Magnetic north and variation
 
-Runways, radials and ATS routes are magnetic, upper winds and the chart are true: one constantly changes from one to the other.
+Runways, radials and ATS (air traffic services) routes are magnetic, upper winds and the chart are true: one constantly changes from one to the other.
 
 **Magnetic north** (MN) is the direction shown, in the horizontal plane, by a freely suspended magnetic needle subject to the Earth’s field alone. It follows the **magnetic meridian** of the place.
 
@@ -105021,7 +105021,7 @@ Il surveille la balise, pas ce que l’avion reçoit : une erreur due à un orag
 
 **À retenir**
 - NDB au sol, ADF à bord.
-- LF et MF, de 190 à 1 750 kHz.
+- LF (basses fréquences) et MF, de 190 à 1 750 kHz.
 - Locator : approche finale, 10 à 25 NM.
 - Une radio commerciale fait bouger l’aiguille, mais n’est pas une aide à la navigation.
 
@@ -105184,7 +105184,7 @@ It monitors the beacon, not what the aircraft receives: an error due to a thunde
 
 **Key points**
 - NDB on the ground, ADF on board.
-- LF and MF, from 190 to 1,750 kHz.
+- LF (low frequency) and MF, from 190 to 1,750 kHz.
 - Locator: final approach, 10 to 25 NM.
 - A commercial radio station moves the needle, but is not a navigation aid.
 
@@ -105557,7 +105557,7 @@ La nuit, un **NDB lointain sur la même fréquence** peut être reçu par onde i
 En relief, l’onde est **diffractée** par les arêtes (elle les contourne) et réfléchie par les pentes. Plusieurs ondes arrivent de directions différentes. Remède : **monter**, car l’effet diminue avec la hauteur.
 
 ### Les orages
-Un **cumulonimbus** rayonne une énergie électrique forte dans les bandes LF et MF. L’aiguille peut se tourner **vers l’orage**, surtout lors des éclairs. On n’utilise alors pas le NDB.
+Un **cumulonimbus** rayonne une énergie électrique forte dans les bandes LF (basses fréquences) et MF. L’aiguille peut se tourner **vers l’orage**, surtout lors des éclairs. On n’utilise alors pas le NDB.
 
 ### L’inclinaison
 En virage, le cadre de l’antenne est incliné : le relèvement affiché est faux. C’est l’**erreur d’inclinaison** (dip error). On lit l’aiguille **ailes horizontales**.
@@ -105758,7 +105758,7 @@ At night, a **distant NDB on the same frequency** may be received by sky wave. S
 Over high ground, the wave is **diffracted** by ridges (it bends around them) and reflected by slopes. Several waves arrive from different directions. Remedy: **climb**, because the effect decreases with height.
 
 ### Thunderstorms
-A **cumulonimbus** radiates strong electrical energy in the LF and MF bands. The needle may turn **towards the storm**, especially during lightning. The NDB is then not used.
+A **cumulonimbus** radiates strong electrical energy in the LF (low frequency) and MF bands. The needle may turn **towards the storm**, especially during lightning. The NDB is then not used.
 
 ### Bank angle
 In a turn, the loop of the antenna is tilted: the bearing displayed is wrong. This is **dip error**. Read the needle with **wings level**.
@@ -110612,7 +110612,7 @@ Le secteur est large près de la piste, pour laisser l’avion rejoindre l’axe
 ### Exemple
 Un avion est à 17 NM du seuil et à 14° de l’axe. Au-delà de 15 NM, la limite est de 10° : il est dehors. S’il garde cet angle et se rapproche à 13 NM, la limite passe à 35° : il est dedans.
 
-Piège : l’ILS a une forme voisine avec d’autres nombres. Son LOC porte à 25 NM dans ±10° et à 17 NM jusqu’à ±35°. N’appliquez pas les distances de l’un à l’autre.
+Piège : l’ILS a une forme voisine avec d’autres nombres. Son LOC (radiophare d’alignement de piste de l’ILS) porte à 25 NM dans ±10° et à 17 NM jusqu’à ±35°. N’appliquez pas les distances de l’un à l’autre.
 
 **À retenir**
 
@@ -110789,7 +110789,7 @@ The sector is wide near the runway, so that the aircraft can join the axis, and 
 ### Example
 An aircraft is 17 NM from the threshold and 14° off the axis. Beyond 15 NM the limit is 10°: it is outside. If it keeps this angle and closes to 13 NM, the limit becomes 35°: it is inside.
 
-Trap: the ILS has a similar shape with other numbers. Its LOC reaches 25 NM within ±10° and 17 NM up to ±35°. Do not apply the distances of one to the other.
+Trap: the ILS has a similar shape with other numbers. Its LOC (ILS localiser) reaches 25 NM within ±10° and 17 NM up to ±35°. Do not apply the distances of one to the other.
 
 **Key points**
 
@@ -111172,7 +111172,7 @@ Un système est inutilisable 175 h dans l’année, qui compte 365 × 24 = 8 760
 
 Sur l’écran de navigation, deux aiguilles voisines peuvent avoir des origines très différentes. Savoir laquelle vient directement d’une balise permet de contrôler le calculateur.
 
-- Une **donnée brute** (raw data) vient directement d’un capteur, sans passer par le calculateur de navigation : aiguille d’un VOR ou d’un ADF, distance DME, écart LOC et GP d’un ILS.
+- Une **donnée brute** (raw data) vient directement d’un capteur, sans passer par le calculateur de navigation : aiguille d’un VOR ou d’un ADF, distance DME, écart LOC (radiophare d’alignement de piste de l’ILS) et GP d’un ILS.
 - Une **donnée calculée** (computed data) est produite par le **FMS** (flight management system, calculateur de gestion du vol) ou le système RNAV à partir d’un ou de plusieurs capteurs et d’une base de données : position, écart à la route, distance et relèvement du prochain point, heure estimée.
 
 ### Pourquoi comparer
@@ -111224,7 +111224,7 @@ Une aiguille à mi-échelle ne représente pas la même distance selon le type d
 - **Océanique et éloignée, en route, région terminale** : la PBN se limite à des opérations à exigence latérale **linéaire** et à des contraintes de **temps** (passer un point à une heure donnée).
 - **Approche** : la PBN admet le guidage latéral **linéaire et angulaire**.
 
-En approche, le segment final est linéaire pour les minimums LNAV et LNAV/VNAV. Il est angulaire pour les minimums LPV, dont la performance latérale équivaut à celle d’un LOC.
+En approche, le segment final est linéaire pour les minimums LNAV et LNAV/VNAV. Il est angulaire pour les minimums LPV (minimums avec guidage vertical par satellite), dont la performance latérale équivaut à celle d’un LOC.
 
 ### Exemple
 La pleine échelle angulaire vaut 2° de chaque côté. À mi-échelle, l’angle est de 1°. À 3 NM de l’origine du faisceau, l’écart est 3 × 6 076 × tan 1° ≈ 320 ft. À 6 NM, il serait double, environ 640 ft. En guidage linéaire de 0,3 NM, la mi-échelle vaut 0,15 NM, soit environ 910 ft, aux deux endroits.
@@ -111301,7 +111301,7 @@ A system is unusable for 175 h in the year, which has 365 × 24 = 8,760 h. Its a
 
 On the navigation display, two neighbouring pointers may have very different origins. Knowing which one comes directly from a beacon makes it possible to check the computer.
 
-- **Raw data** come directly from a sensor, without passing through the navigation computer: VOR or ADF pointer, DME distance, LOC and GP deviation of an ILS.
+- **Raw data** come directly from a sensor, without passing through the navigation computer: VOR or ADF pointer, DME distance, LOC (ILS localiser) and GP deviation of an ILS.
 - **Computed data** are produced by the **FMS** (flight management system) or the RNAV system from one or more sensors and a database: position, cross-track deviation, distance and bearing to the next waypoint, estimated time.
 
 ### Why compare
@@ -111353,7 +111353,7 @@ A needle at half scale does not represent the same distance according to the typ
 - **Oceanic and remote, en route, terminal area**: PBN is limited to operations with **linear** lateral requirements and **time** constraints (crossing a point at a given time).
 - **Approach**: PBN accommodates **linear and angular** lateral guidance.
 
-On approach, the final segment is linear for LNAV and LNAV/VNAV minima. It is angular for LPV minima, whose lateral performance is equivalent to that of a LOC.
+On approach, the final segment is linear for LNAV and LNAV/VNAV minima. It is angular for LPV (minima with satellite vertical guidance) minima, whose lateral performance is equivalent to that of a LOC.
 
 ### Example
 The angular full scale is 2° on each side. At half scale, the angle is 1°. At 3 NM from the origin of the beam, the deviation is 3 × 6,076 × tan 1° ≈ 320 ft. At 6 NM it would be double, about 640 ft. With linear guidance of 0.3 NM, half scale is 0.15 NM, about 910 ft, in both places.
@@ -111942,7 +111942,7 @@ Une **route décalée** (offset) est **parallèle** à la route active, à gauch
 Une carte de départ se lit avec des yeux ; un calculateur, lui, a besoin de codes. Quelqu’un doit donc traduire la procédure publiée.
 
 ### La norme ARINC 424
-Les États publient les SID, les STAR et les approches dans leurs documents officiels. La norme **ARINC 424** fixe la façon de les **coder** dans la base de données de navigation. Elle utilise des **codes parcours-extrémité** (path terminators), de deux lettres :
+Les États publient les SID (départ normalisé aux instruments), les STAR (arrivée normalisée aux instruments) et les approches dans leurs documents officiels. La norme **ARINC 424** fixe la façon de les **coder** dans la base de données de navigation. Elle utilise des **codes parcours-extrémité** (path terminators), de deux lettres :
 
 - la première lettre décrit le **parcours** : C (course, route à suivre), D (direct), T (track, route entre deux points), V (heading, cap), R (rayon constant) ;
 - la seconde dit **comment le tronçon se termine** : F (fix, repère), A (altitude), I (interception), M (manuel).
@@ -112092,7 +112092,7 @@ An **offset flight path** is **parallel** to the active route, left or right, at
 A departure chart is read with the eyes; a computer needs codes. Someone therefore has to translate the published procedure.
 
 ### The ARINC 424 standard
-States publish SIDs, STARs and approaches in their official documents. The **ARINC 424** standard sets the way in which they are **coded** in the navigation database. It uses two-letter **path terminators**:
+States publish SIDs (standard instrument departure), STARs (standard instrument arrival) and approaches in their official documents. The **ARINC 424** standard sets the way in which they are **coded** in the navigation database. It uses two-letter **path terminators**:
 
 - the first letter describes the **path**: C (course), D (direct), T (track between two points), V (heading), R (constant radius);
 - the second says **how the leg ends**: F (fix), A (altitude), I (interception), M (manual).
@@ -112425,7 +112425,7 @@ En RNAV 5, l’équipage peut **saisir des données à la main**, par exemple le
 Une erreur d’un chiffre dans une latitude déplace un point de plusieurs milles. En croisière, le contrôle a le temps de le voir. Dans un départ entre des reliefs, non.
 
 ### Deux conditions avant de voler la procédure
-Pour une SID ou une STAR **RNAV 1, RNAV 2, RNP 1 ou RNP 2**, la procédure doit :
+Pour une SID (départ normalisé aux instruments) ou une STAR (arrivée normalisée aux instruments) **RNAV 1, RNAV 2, RNP 1 ou RNP 2**, la procédure doit :
 
 - pouvoir être **chargée par son nom** depuis la base de données de bord ;
 - être **conforme à la route de la carte**.
@@ -112501,7 +112501,7 @@ La plage ne concerne ni une pente fournie par le SBAS, ni les minimums LNAV, qui
 ### Le QNH
 Une erreur de calage déplace **toute la pente**, d’environ 30 ft par hectopascal. Exemple : QNH réel 1 008 hPa, 1 013 hPa affichés. L’altimètre indique 5 × 30 = 150 ft de trop, donc l’avion vole 150 ft trop bas, et rien ne l’indique au pilote.
 
-On utilise le calage **local et actuel**, vérifié par les deux pilotes, et on compare les altimètres avant la finale. La pente du SBAS, elle, ne dépend pas du QNH ; mais la DA se lit toujours sur l’altimètre.
+On utilise le calage **local et actuel**, vérifié par les deux pilotes, et on compare les altimètres avant la finale. La pente du SBAS, elle, ne dépend pas du QNH ; mais la DA (altitude de décision) se lit toujours sur l’altimètre.
 
 **À retenir**
 
@@ -112604,7 +112604,7 @@ In RNAV 5, the crew may **enter data manually**, for example the coordinates of 
 An error of one digit in a latitude moves a waypoint by several miles. En route, ATC have time to see it. On a departure between areas of high ground, they do not.
 
 ### Two conditions before flying the procedure
-For an **RNAV 1, RNAV 2, RNP 1 or RNP 2** SID or STAR, the procedure must:
+For an **RNAV 1, RNAV 2, RNP 1 or RNP 2** SID (standard instrument departure) or STAR (standard instrument arrival), the procedure must:
 
 - be **retrievable by name** from the on-board database;
 - **conform to the charted route**.
@@ -112680,7 +112680,7 @@ The range applies neither to a path supplied by SBAS, nor to LNAV minima, which 
 ### QNH
 A setting error moves **the whole path**, by about 30 ft per hectopascal. Example: actual QNH 1,008 hPa, 1,013 hPa set. The altimeter reads 5 × 30 = 150 ft too high, so the aircraft flies 150 ft too low, and nothing tells the pilot.
 
-The **local and current** setting is used, checked by both pilots, and the altimeters are compared before the final. The SBAS path does not depend on the QNH; but the DA is still read on the altimeter.
+The **local and current** setting is used, checked by both pilots, and the altimeters are compared before the final. The SBAS path does not depend on the QNH; but the DA (decision altitude) is still read on the altimeter.
 
 **Key points**
 
@@ -113006,7 +113006,7 @@ Avant de chercher une règle, il faut savoir dans quelle partie elle se trouve. 
 | Non commercial, avion motorisé **complexe** | Part-ORO et Part-NCC |
 | Non commercial, avion **non complexe** | Part-NCO |
 
-La **Part-ORO** fixe l’organisation de l’exploitant, les autres fixent les opérations. La **Part-SPA** s’ajoute quand le vol demande un agrément particulier : RVSM, faible visibilité, marchandises dangereuses…
+La **Part-ORO** fixe l’organisation de l’exploitant, les autres fixent les opérations. La **Part-SPA** s’ajoute quand le vol demande un agrément particulier : RVSM (séparation verticale réduite à 1 000 ft), faible visibilité, marchandises dangereuses…
 
 ### Qu’est-ce que le transport aérien commercial ?
 Le **transport aérien commercial** (commercial air transport, CAT) est le transport de **passagers, de fret ou de courrier** contre rémunération ou autre avantage de valeur. Il faut donc transporter quelqu’un ou quelque chose, **et** être payé pour cela.
@@ -113124,7 +113124,7 @@ Un inspecteur monte à bord à l’escale : il commence par les papiers. Au sol,
 
 **Dossier et formulaires du vol**
 
-- plan de vol exploitation et données du plan de vol ATS déposé ;
+- plan de vol exploitation et données du plan de vol ATS (services de la circulation aérienne) déposé ;
 - cartes à jour de la route **et des routes de déroutement prévisibles** ;
 - signaux d’interception, informations de recherches et sauvetage ;
 - NOTAM, météo, masse et centrage ;
@@ -113257,7 +113257,7 @@ Before looking for a rule, you must know which part it is in. The same aeroplane
 | Non-commercial, **complex** motor-powered aeroplane | Part-ORO and Part-NCC |
 | Non-commercial, **other than complex** aeroplane | Part-NCO |
 
-**Part-ORO** sets the operator’s organisation, the others set the operations. **Part-SPA** is added when the flight needs a specific approval: RVSM, low visibility, dangerous goods…
+**Part-ORO** sets the operator’s organisation, the others set the operations. **Part-SPA** is added when the flight needs a specific approval: RVSM (vertical separation reduced to 1,000 ft), low visibility, dangerous goods…
 
 ### What is commercial air transport?
 **Commercial air transport** (CAT) is the transport of **passengers, cargo or mail** for remuneration or other valuable consideration. Someone or something must therefore be carried, **and** payment made for it.
@@ -113375,7 +113375,7 @@ An inspector comes on board during the turnaround: the papers come first. On the
 
 **Flight file and forms**
 
-- operational flight plan and details of the filed ATS flight plan;
+- operational flight plan and details of the filed ATS (air traffic services) flight plan;
 - current charts for the route **and for foreseeable diversion routes**;
 - interception signals, search and rescue information;
 - NOTAMs, weather, mass and balance;
@@ -113634,7 +113634,7 @@ L’**autorité compétente** est celle de l’État où l’exploitant a son pr
 
 ### Ce que contient le certificat
 - **Le certificat** : numéro, nom et adresse de l’exploitant, autorité qui l’a délivré, date.
-- **Les spécifications d’exploitation** (operations specifications), par type d’avion : immatriculations, types de vol, zones, limitations, et **agréments particuliers** : espace RVSM, faible visibilité, marchandises dangereuses, ETOPS…
+- **Les spécifications d’exploitation** (operations specifications), par type d’avion : immatriculations, types de vol, zones, limitations, et **agréments particuliers** : espace RVSM, faible visibilité, marchandises dangereuses, ETOPS (vol de biréacteurs loin d’un aérodrome)…
 
 ### Sa validité
 - En Europe, il n’a **pas de date d’expiration**. Il reste valable tant que l’exploitant respecte les règles, laisse l’autorité accéder à ses installations et ne l’a ni rendu ni perdu par retrait (ORO.GEN.135). Le modèle de l’OACI, lui, prévoit une date d’expiration.
@@ -113860,7 +113860,7 @@ The **competent authority** is that of the State where the operator has its prin
 
 ### What the certificate contains
 - **The certificate**: number, name and address of the operator, issuing authority, date.
-- **The operations specifications**, by aeroplane type: registrations, types of operation, areas, limitations, and **specific approvals**: RVSM airspace, low visibility, dangerous goods, ETOPS…
+- **The operations specifications**, by aeroplane type: registrations, types of operation, areas, limitations, and **specific approvals**: RVSM airspace, low visibility, dangerous goods, ETOPS (twin-engine flight far from an aerodrome)…
 
 ### Its validity
 - In Europe, it has **no expiry date**. It remains valid as long as the operator complies with the rules, gives the authority access to its facilities and has neither surrendered it nor had it revoked (ORO.GEN.135). The ICAO model does include an expiry date.
@@ -114361,7 +114361,7 @@ Trois décisions reviennent au commandant seul : partir avec cette aile, se pose
 Le commandant s’assure que la météo et l’état de la piste permettent une approche, un atterrissage **et une remise de gaz** sûrs. Les minimums choisis correspondent à ce qui fonctionne au sol et à bord, aux performances et à la qualification de l’équipage.
 
 ### La piste est-elle assez longue ?
-En vol, l’équipage calcule la **distance d’atterrissage à l’arrivée** (landing distance at time of arrival, LDTA) avec le vent, la masse et l’état de piste du moment. La distance disponible (LDA) doit atteindre au moins **115 %** de cette distance (CAT.OP.MPA.303). Sinon, l’approche n’est pas poursuivie. Formule : LDA minimale = LDTA × 1,15.
+En vol, l’équipage calcule la **distance d’atterrissage à l’arrivée** (landing distance at time of arrival, LDTA) avec le vent, la masse et l’état de piste du moment. La distance disponible (LDA) doit atteindre au moins **115 %** de cette distance (CAT.OP.MPA.303). Sinon, l’approche n’est pas poursuivie. Formule : LDA (distance utilisable à l’atterrissage) minimale = LDTA × 1,15.
 
 ### Quand rendre compte
 
@@ -114834,7 +114834,7 @@ L’exploitant garde les dossiers de formation.
 Le commandant est satisfait que :
 
 - les aides visuelles et radio suffisent ;
-- les LVP sont en vigueur, **d’après l’information de l’ATS** ;
+- les LVP sont en vigueur, **d’après l’information de l’ATS** (services de la circulation aérienne) ;
 - tous les pilotes sont qualifiés.
 
 Le manuel décrit les tâches de chacun : annonces, surveillance, conduite à tenir après une panne ou une perte de repères.
@@ -115094,7 +115094,7 @@ The operator keeps the training records.
 The commander is satisfied that:
 
 - the visual and radio aids are sufficient;
-- the LVPs are in force, **according to information from ATS**;
+- the LVPs are in force, **according to information from ATS** (air traffic services);
 - all the pilots are qualified.
 
 The manual describes each person’s duties: call-outs, monitoring, action after a failure or a loss of visual references.
@@ -118185,7 +118185,7 @@ Si l’avion ne peut plus suivre sa clairance, l’équipage demande une **clair
 1. **Virer d’au moins 30°** à droite ou à gauche, pour rejoindre une route **parallèle, de même sens, décalée de 5 NM**.
 2. Choisir le côté selon les routes voisines et leurs niveaux, le dégagement, le décalage latéral déjà appliqué et le relief.
 3. **Garder le niveau** jusqu’à la route décalée si l’avion le peut. Sinon, descendre au **plus faible taux** possible.
-4. Allumer tous les feux, laisser l’ACAS en mode RA et afficher **7700** si besoin.
+4. Allumer tous les feux, laisser l’ACAS (système anticollision embarqué) en mode RA et afficher **7700** si besoin.
 5. Diffuser sur **121,5 MHz**, ou sur 123,45 MHz en secours : indicatif, nature du problème, position, niveau, intentions.
 
 ### Ensuite, une fois sur la route décalée
@@ -118416,7 +118416,7 @@ If the aeroplane can no longer follow its clearance, the crew asks for a **revis
 1. **Turn by at least 30°** right or left, to join a **parallel, same direction track offset by 5 NM**.
 2. Choose the side from the adjacent tracks and their levels, the alternate, any lateral offset already flown and the terrain.
 3. **Keep the level** until on the offset track if the aeroplane can. If not, descend at the **lowest rate** possible.
-4. Switch on all lights, leave ACAS in RA mode and squawk **7700** if appropriate.
+4. Switch on all lights, leave ACAS (airborne collision avoidance system) in RA mode and squawk **7700** if appropriate.
 5. Broadcast on **121.5 MHz**, or on 123.45 MHz as a backup: identification, nature of the problem, position, level, intentions.
 
 ### Then, once on the offset track
@@ -118729,7 +118729,7 @@ Au milieu de l’Atlantique, il n’y a ni radar au sol ni radio à courte port�
 | WATRS | West Atlantic Route System : routes de l’Atlantique Ouest, entre l’Amérique du Nord et les Caraïbes |
 
 ### Voler dans la NAT HLA
-Il faut **deux agréments**, NAT HLA et RVSM, donnés par l’État d’immatriculation ou l’État de l’exploitant. Le commandant de bord vérifie qu’ils existent. L’avion emporte **au moins deux LRNS indépendants** en état de marche. Une centrale à inertie ou un récepteur GNSS (navigation par satellites) compte pour un LRNS. Un seul ordinateur de vol relié à deux capteurs ne compte que pour **un**.
+Il faut **deux agréments**, NAT HLA et RVSM (séparation verticale réduite à 1 000 ft), donnés par l’État d’immatriculation ou l’État de l’exploitant. Le commandant de bord vérifie qu’ils existent. L’avion emporte **au moins deux LRNS indépendants** en état de marche. Une centrale à inertie ou un récepteur GNSS (navigation par satellites) compte pour un LRNS. Un seul ordinateur de vol relié à deux capteurs ne compte que pour **un**.
 
 Un avion agréé NAT HLA mais **sans agrément RVSM** peut traverser ces niveaux en montée ou en descente, si le trafic le permet. Il ne s’arrête à aucun niveau intermédiaire.
 
@@ -118928,7 +118928,7 @@ In mid-Atlantic there is no ground radar and no short-range radio. Aircraft are 
 | WATRS | West Atlantic Route System: routes between North America and the Caribbean |
 
 ### Flying in the NAT HLA
-**Two approvals** are needed, NAT HLA and RVSM, granted by the State of Registry or the State of the operator. The pilot-in-command checks that they exist. The aircraft carries **at least two independent LRNSs**, both serviceable. One inertial system or one GNSS (satellite navigation) receiver counts as one LRNS. A single flight management computer fed by two sensors counts as only **one**.
+**Two approvals** are needed, NAT HLA and RVSM (vertical separation reduced to 1,000 ft), granted by the State of Registry or the State of the operator. The pilot-in-command checks that they exist. The aircraft carries **at least two independent LRNSs**, both serviceable. One inertial system or one GNSS (satellite navigation) receiver counts as one LRNS. A single flight management computer fed by two sensors counts as only **one**.
 
 An aircraft with NAT HLA approval but **without RVSM approval** may climb or descend through these levels, traffic permitting. It does not stop at any intermediate level.
 
@@ -123886,7 +123886,7 @@ L’**exploitant** remet au commandant, par écrit et le plus tôt possible avan
 Une copie reste **au sol**, accessible aux agents chargés du suivi du vol, jusqu’à la fin du vol. Si la notice est trop longue pour être lue à la radio en urgence, un **résumé** s’y ajoute. Il donne au moins, **pour chaque compartiment de fret**, les **quantités** et la **classe ou division** (AMC1 SPA.DG.110(a)).
 
 ### Urgence en vol
-Le **commandant de bord** informe l’**organisme ATS** de la présence de marchandises dangereuses **dès que la situation le permet** (Annexe 18, 9.5). Piloter et traiter l’urgence passent d’abord. L’ATS transmet aux autorités de l’aéroport, et les pompiers choisissent leurs moyens **avant** l’arrivée de l’avion.
+Le **commandant de bord** informe l’**organisme ATS** (services de la circulation aérienne) de la présence de marchandises dangereuses **dès que la situation le permet** (Annexe 18, 9.5). Piloter et traiter l’urgence passent d’abord. L’ATS transmet aux autorités de l’aéroport, et les pompiers choisissent leurs moyens **avant** l’arrivée de l’avion.
 
 Après un accident ou un incident grave, c’est l’**exploitant** qui donne sans tarder les renseignements aux services d’urgence.
 
@@ -124125,7 +124125,7 @@ The **operator** gives the commander, in writing and as early as practicable bef
 A copy stays **on the ground**, accessible to those in charge of following the flight, until the flight is completed. If the notification is too long to be read over the radio in an emergency, a **summary** is added. It gives at least, **for each cargo compartment**, the **quantities** and the **class or division** (AMC1 SPA.DG.110(a)).
 
 ### In-flight emergency
-The **pilot-in-command** informs the **ATS unit** of the presence of dangerous goods **as soon as the situation permits** (Annex 18, 9.5). Flying the aircraft and dealing with the emergency come first. ATS passes the information to the aerodrome authorities, and the firefighters choose their means **before** the aircraft arrives.
+The **pilot-in-command** informs the **ATS unit** of the presence of dangerous goods **as soon as the situation permits** (Annex 18, 9.5). Flying the aircraft and dealing with the emergency come first. ATS (air traffic services) passes the information to the aerodrome authorities, and the firefighters choose their means **before** the aircraft arrives.
 
 After an accident or a serious incident, it is the **operator** that gives the information to the emergency services without delay.
 
@@ -129030,7 +129030,7 @@ N dépasse L de l’**empattement**, la distance entre roues avant et roues prin
 
 - Cote avion ≤ cote chaussée : pas de restriction. Au-dessus : accord ou masse réduite.
 - La surcharge use la chaussée, elle ne la fait pas céder d’un coup.
-- Alignement : L sur TORA et TODA ; L + empattement sur ASDA.
+- Alignement : L sur TORA et TODA (distance utilisable au décollage) ; L + empattement sur ASDA.
 
 ## Les vitesses du décollage : définitions
 
@@ -129267,7 +129267,7 @@ N exceeds L by the **wheelbase**, the distance between nose wheels and main whee
 
 - Aeroplane number ≤ pavement number: no restriction. Above: agreement or reduced mass.
 - Overload wears the pavement out; it does not make it give way all at once.
-- Line-up: L from TORA and TODA; L + wheelbase from ASDA.
+- Line-up: L from TORA and TODA (take-off distance available); L + wheelbase from ASDA.
 
 ## Take-off speeds: definitions
 
@@ -129640,7 +129640,7 @@ Chacun contient déjà ses 2 secondes. La distance retenue est **la plus grande 
 
 ### La procédure d’arrêt
 L’ordre exact vient du manuel de l’avion. Le principe est commun :
-1. manettes au **ralenti** et freinage **maximal**, au pied ou par le freinage automatique armé sur RTO ;
+1. manettes au **ralenti** et freinage **maximal**, au pied ou par le freinage automatique armé sur RTO (décollage interrompu) ;
 2. **déporteurs** sol sortis (spoilers ou lift dumpers) ;
 3. **inverseurs** de poussée, tant que l’axe est tenu ;
 4. effort maintenu jusqu’à l’arrêt, ou jusqu’à être certain que la piste restante suffit.
@@ -129688,7 +129688,7 @@ Si le premier geste vient après V1, l’avion paie **deux fois** : il a roulé 
 - Distance de freinage, V² ÷ (2 × décélération) : 737 m depuis 66,5 m/s, contre 704 m depuis 65 m/s, soit 33 m de plus.
 - Total : environ **99 m** de plus, pour une seule seconde.
 
-Une V1 affichée **trop haute** a le même effet : l’ASD peut dépasser l’ASDA. Une V1 **trop basse** raccourcit l’arrêt, mais allonge le décollage poursuivi avec un moteur en panne.
+Une V1 affichée **trop haute** a le même effet : l’ASD peut dépasser l’ASDA (distance utilisable pour l’accélération-arrêt). Une V1 **trop basse** raccourcit l’arrêt, mais allonge le décollage poursuivi avec un moteur en panne.
 
 ### Pourquoi le risque grandit avec la vitesse et la masse
 - L’énergie à dissiper croît comme le **carré** de la vitesse sol, et en proportion de la masse.
@@ -129746,7 +129746,7 @@ La V1 équilibrée ne convient plus si elle sort des limites : au moins **VMCG**
 
 ## Utiliser une piste non équilibrée
 
-Beaucoup de pistes n’ont pas la même TODA et la même ASDA. Un calcul **non équilibré** compare chaque distance à sa propre longueur déclarée. Il permet souvent une masse plus forte, au prix d’une V1 différente de la V1 équilibrée.
+Beaucoup de pistes n’ont pas la même TODA (distance utilisable au décollage) et la même ASDA. Un calcul **non équilibré** compare chaque distance à sa propre longueur déclarée. Il permet souvent une masse plus forte, au prix d’une V1 différente de la V1 équilibrée.
 
 ### Ajouter un prolongement d’arrêt
 Un prolongement d’arrêt (stopway) allonge la seule **ASDA**. L’arrêt a de la marge ; la poursuite n’en a pas.
@@ -129759,7 +129759,7 @@ Un prolongement dégagé (clearway) allonge la seule **TODA**. C’est la poursu
 - L’envol doit rester possible sur la piste : la **TORA** peut limiter à son tour. Le règlement ne compte pas plus de la **moitié de la TORA** comme prolongement dégagé.
 
 ### Un exemple chiffré
-Biréacteur MRJT1, volets 5°, piste de 2 100 m au niveau de la mer, air standard, vent nul. Ordres de grandeur d’après le CAP 698 de la CAA, effet des prolongements estimé :
+Biréacteur MRJT1, volets 5°, piste de 2 100 m au niveau de la mer, air standard, vent nul. Ordres de grandeur d’après le CAP 698 de la CAA (aviation civile britannique), effet des prolongements estimé :
 
 | Prolongements | Masse maximale | V1 |
 | --- | --- | --- |
@@ -129841,7 +129841,7 @@ Each already contains its 2 seconds. The distance retained is **the greater of t
 
 ### The stopping procedure
 The exact order comes from the aeroplane manual. The principle is common:
-1. thrust levers to **idle** and **maximum** braking, with the pedals or with autobrake armed to RTO;
+1. thrust levers to **idle** and **maximum** braking, with the pedals or with autobrake armed to RTO (rejected take-off);
 2. ground **spoilers** (lift dumpers) extended;
 3. **thrust reversers**, as long as the centreline is held;
 4. effort maintained until the stop, or until it is certain that the remaining runway is sufficient.
@@ -129889,7 +129889,7 @@ If the first action comes after V1, the aeroplane pays **twice**: it has rolled 
 - Braking distance, V² ÷ (2 × deceleration): 737 m from 66.5 m/s, against 704 m from 65 m/s, that is, 33 m more.
 - Total: about **99 m** more, for a single second.
 
-A V1 set **too high** has the same effect: the ASD may exceed the ASDA. A V1 set **too low** shortens the stop, but lengthens the take-off continued with one engine inoperative.
+A V1 set **too high** has the same effect: the ASD may exceed the ASDA (accelerate-stop distance available). A V1 set **too low** shortens the stop, but lengthens the take-off continued with one engine inoperative.
 
 ### Why the risk grows with speed and mass
 - The energy to be dissipated grows as the **square** of the ground speed, and in proportion to the mass.
@@ -129947,7 +129947,7 @@ The balanced V1 is no longer suitable if it falls outside its limits: at least *
 
 ## Using an unbalanced field
 
-Many runways do not have the same TODA and ASDA. An **unbalanced** calculation compares each distance with its own declared distance. It often allows a greater mass, at the price of a V1 that differs from the balanced V1.
+Many runways do not have the same TODA (take-off distance available) and ASDA. An **unbalanced** calculation compares each distance with its own declared distance. It often allows a greater mass, at the price of a V1 that differs from the balanced V1.
 
 ### Adding a stopway
 A stopway lengthens only the **ASDA**. The stop has some margin; the continuation has none.
@@ -129960,7 +129960,7 @@ A clearway lengthens only the **TODA**. Here the continuation has the margin.
 - Lift-off must still be possible on the runway: the **TORA** may become limiting in turn. The rules count no more than **half the TORA** as clearway.
 
 ### A worked example
-MRJT1 twin-jet, flaps 5°, 2,100 m runway at sea level, standard air, no wind. Orders of magnitude after UK CAA CAP 698, effect of the stopway and clearway estimated:
+MRJT1 twin-jet, flaps 5°, 2,100 m runway at sea level, standard air, no wind. Orders of magnitude after UK CAA (UK Civil Aviation Authority) CAP 698, effect of the stopway and clearway estimated:
 
 | Added areas | Maximum mass | V1 |
 | --- | --- | --- |
@@ -130905,7 +130905,7 @@ La pente minimale de la CS-25 ne connaît pas les collines. L’Air OPS (CAT.POL
 
 ### Deux façons d’éviter
 - **Par le haut** : passer au moins **35 ft** au-dessus.
-- **Par le côté** : passer à au moins **90 m + 0,125 × D**. D est la distance horizontale depuis la fin de la TODA. Si l’envergure est inférieure à 60 m, on peut prendre la **demi-envergure + 60 m + 0,125 × D**.
+- **Par le côté** : passer à au moins **90 m + 0,125 × D**. D est la distance horizontale depuis la fin de la TODA (distance utilisable au décollage). Si l’envergure est inférieure à 60 m, on peut prendre la **demi-envergure + 60 m + 0,125 × D**.
 
 Loin de la piste, cette largeur est plafonnée.
 
@@ -130975,7 +130975,7 @@ La marge entre V2 et le décrochage se réduit donc. C’est pourquoi le guide (
 - **PLTOM** (performance-limited take-off mass) : la plus grande masse que permettent les **performances du jour**. C’est la plus faible des limites de piste, de montée, d’obstacles, de freins et de pneus.
 - **RTOM** (regulated take-off mass) : la plus faible entre la PLTOM et la masse maximale **structurale** (MSTOM).
 
-Le jour où la piste est longue et l’air froid, la PLTOM peut dépasser la MSTOM. La structure commande alors.
+Le jour où la piste est longue et l’air froid, la PLTOM peut dépasser la MSTOM (masse maximale de structure au décollage). La structure commande alors.
 
 ### Lire un tableau de RTOM
 Un tableau est établi pour **une piste**, un braquage de volets et un état de surface. On entre avec la température et le vent. Chaque case donne une masse, un **code de limitation** et souvent V1, VR et V2.
@@ -131118,7 +131118,7 @@ The minimum gradient in CS-25 knows nothing about hills. Air OPS (CAT.POL.A.210)
 
 ### Two ways to avoid them
 - **Vertically**: pass at least **35 ft** above.
-- **Laterally**: pass at least **90 m + 0.125 × D** away. D is the horizontal distance from the end of the TODA. If the wingspan is less than 60 m, **half the wingspan + 60 m + 0.125 × D** may be used.
+- **Laterally**: pass at least **90 m + 0.125 × D** away. D is the horizontal distance from the end of the TODA (take-off distance available). If the wingspan is less than 60 m, **half the wingspan + 60 m + 0.125 × D** may be used.
 
 Far from the runway, this width is capped.
 
@@ -131188,7 +131188,7 @@ The margin between V2 and the stall is therefore reduced. This is why the guidan
 - **PLTOM** (performance-limited take-off mass): the greatest mass allowed by the **performance of the day**. It is the lowest of the field, climb, obstacle, brake and tyre limits.
 - **RTOM** (regulated take-off mass): the lower of the PLTOM and the maximum **structural** mass (MSTOM).
 
-On a day when the runway is long and the air cold, the PLTOM may exceed the MSTOM. The structure then governs.
+On a day when the runway is long and the air cold, the PLTOM may exceed the MSTOM (maximum structural take-off mass). The structure then governs.
 
 ### Reading an RTOM table
 A table is made for **one runway**, one flap setting and one surface condition. It is entered with temperature and wind. Each cell gives a mass, a **limitation code** and often V1, VR and V2.
@@ -134789,7 +134789,7 @@ L’abaque d’atterrissage donne en général la distance **démontrée** aux e
 | piste sèche | distance démontrée ÷ 0,60 |
 | piste mouillée | résultat « sec » × 1,15 |
 
-**Exemple avec le graphique.** 52 t, 0 ft, 10 kt de face : environ 785 m sans vent, puis 730 m. LDA exigée sur piste sèche : 730 ÷ 0,60, soit environ 1 215 m.
+**Exemple avec le graphique.** 52 t, 0 ft, 10 kt de face : environ 785 m sans vent, puis 730 m. LDA (distance utilisable à l’atterrissage) exigée sur piste sèche : 730 ÷ 0,60, soit environ 1 215 m.
 
 ### Sens inverse : quelle masse permet cette piste ?
 On part de la LDA et on refait les étapes à l’envers :
@@ -135028,7 +135028,7 @@ The landing chart generally gives the **demonstrated** distance from the tests: 
 | dry runway | demonstrated distance ÷ 0.60 |
 | wet runway | “dry” result × 1.15 |
 
-**Example with the graph.** 52 t, 0 ft, 10 kt of headwind: about 785 m with no wind, then 730 m. Required LDA on a dry runway: 730 ÷ 0.60, or about 1,215 m.
+**Example with the graph.** 52 t, 0 ft, 10 kt of headwind: about 785 m with no wind, then 730 m. Required LDA (landing distance available) on a dry runway: 730 ÷ 0.60, or about 1,215 m.
 
 ### Backwards: what mass does this runway allow?
 Start from the LDA and take the steps in reverse:
@@ -137568,7 +137568,7 @@ Ne pas confondre la force et son **coefficient**. En palier, CL varie comme 1 ÷
 
 ### À vitesse constante
 La traînée induite varie comme le **carré de la portance**.
-- **Masse** : à la même IAS en palier, 20 % de masse en plus donnent 1,2² = 1,44, soit 44 % de traînée induite en plus.
+- **Masse** : à la même IAS (vitesse indiquée) en palier, 20 % de masse en plus donnent 1,2² = 1,44, soit 44 % de traînée induite en plus.
 - **Inclinaison** : en virage horizontal coordonné, la portance vaut le poids divisé par le cosinus de l’inclinaison. À 60°, elle double et la traînée induite est multipliée par quatre.
 
 ### Les moyens de la réduire
@@ -137751,7 +137751,7 @@ Do not confuse the force with its **coefficient**. In level flight, CL varies as
 
 ### At constant speed
 Induced drag varies as the **square of lift**.
-- **Mass**: at the same IAS in level flight, 20 % more mass gives 1.2² = 1.44, that is 44 % more induced drag.
+- **Mass**: at the same IAS (indicated airspeed) in level flight, 20 % more mass gives 1.2² = 1.44, that is 44 % more induced drag.
 - **Bank**: in a horizontal coordinated turn, lift equals weight divided by the cosine of the bank angle. At 60° it doubles and induced drag is multiplied by four.
 
 ### The means of reducing it
@@ -138060,8 +138060,8 @@ Exemple : 70 000 kg, VMD de 210 kt, traînée minimale de 45 kN. Après allègem
 
 ### L’altitude-pression
 La masse et la configuration sont constantes. On néglige ici la compressibilité, ce qui est correct loin des grands nombres de Mach.
-- **Graphique traînée–IAS** : à une même IAS, la pression dynamique est la même à toute altitude, donc les deux parts aussi. La courbe **ne change pas**, ni VMD lue sur l’anémomètre.
-- **Graphique traînée–TAS** : à une même IAS correspond une TAS de plus en plus grande quand la masse volumique baisse. La courbe **se décale vers la droite** en s’étirant. La traînée minimale garde la **même valeur**, mais elle est atteinte à une TAS plus forte.
+- **Graphique traînée–IAS** : à une même IAS (vitesse indiquée), la pression dynamique est la même à toute altitude, donc les deux parts aussi. La courbe **ne change pas**, ni VMD lue sur l’anémomètre.
+- **Graphique traînée–TAS** : à une même IAS correspond une TAS (vitesse propre) de plus en plus grande quand la masse volumique baisse. La courbe **se décale vers la droite** en s’étirant. La traînée minimale garde la **même valeur**, mais elle est atteinte à une TAS plus forte.
 
 Piège : « l’air moins dense freine moins » n’est vrai qu’à TAS égale et à grande vitesse. En palier à VMD, la traînée ne dépend que du poids et de la finesse.
 
@@ -138278,7 +138278,7 @@ Example: 70,000 kg, VMD of 210 kt, minimum drag of 45 kN. Once the aeroplane is 
 ### Pressure altitude
 Mass and configuration are constant. Compressibility is neglected here, which is correct well away from high Mach numbers.
 - **Drag–IAS graph**: at the same IAS the dynamic pressure is the same at any altitude, and so are both parts. The curve **does not change**, nor does VMD read on the airspeed indicator.
-- **Drag–TAS graph**: the same IAS corresponds to an ever greater TAS as density falls. The curve **shifts to the right** and stretches. Minimum drag keeps the **same value**, but it is reached at a higher TAS.
+- **Drag–TAS graph**: the same IAS corresponds to an ever greater TAS (true airspeed) as density falls. The curve **shifts to the right** and stretches. Minimum drag keeps the **same value**, but it is reached at a higher TAS.
 
 Pitfall: “thinner air slows the aeroplane less” is true only at equal TAS and at high speed. In level flight at VMD, drag depends only on weight and lift-to-drag ratio.
 
@@ -139222,7 +139222,7 @@ Conséquence : à une même vitesse, l’avion se trouve plus loin au-dessus de 
 ### Angle et taux de descente
 Poussée au ralenti, considérée comme nulle, et vitesse constante, en air calme :
 - **angle** : tangente = CD ÷ CL, plus grande ;
-- **taux** = TAS ÷ finesse, plus grand lui aussi, à TAS égale.
+- **taux** = TAS ÷ finesse, plus grand lui aussi, à TAS (vitesse propre) égale.
 
 Exemple : TAS de 250 kt, avec 1 kt = 101 ft/min. Finesse de 16 : 250 × 101 ÷ 16 = 1 580 ft/min. Aérofreins sortis, finesse de 12 : 2 100 ft/min.
 
@@ -139404,7 +139404,7 @@ Consequence: at the same speed, the aeroplane is further above VMD, hence more s
 ### Angle and rate of descent
 With idle thrust, taken as zero, and constant speed, in still air:
 - **angle**: tangent = CD ÷ CL, greater;
-- **rate** = TAS ÷ lift-to-drag ratio, also greater, at equal TAS.
+- **rate** = TAS ÷ lift-to-drag ratio, also greater, at equal TAS (true airspeed).
 
 Example: TAS of 250 kt, with 1 kt = 101 ft/min. Lift-to-drag ratio of 16: 250 × 101 ÷ 16 = 1,580 ft/min. Speed brakes extended, ratio of 12: 2,100 ft/min.
 
@@ -139688,7 +139688,7 @@ Piège : la température s’emploie en kelvins, et c’est celle du niveau de v
 Un avion de ligne monte à IAS constante, puis à Mach constant. Le changement n’est pas un détail de procédure : il évite trois dangers.
 
 ### À niveau et CAS constants, la température ne change pas le Mach
-Le Mach se déduit de deux pressions : la dynamique, liée à la CAS, et la statique, liée au niveau de vol. Si CAS et niveau sont fixés, **le Mach est fixé**, quelle que soit la température.
+Le Mach se déduit de deux pressions : la dynamique, liée à la CAS (vitesse conventionnelle), et la statique, liée au niveau de vol. Si CAS et niveau sont fixés, **le Mach est fixé**, quelle que soit la température.
 
 Autre façon de le voir : dans l’air plus chaud, la TAS et la vitesse du son augmentent toutes deux comme √T. Leur rapport ne change pas.
 
@@ -139730,7 +139730,7 @@ Le niveau où l’IAS et le Mach choisis donnent la même TAS s’appelle altitu
 La **compressibilité** signifie que la **masse volumique de l’air peut changer le long d’une ligne de courant**. On en tient compte à partir de **Mach 0,4** environ : dans le subsonique élevé, le transsonique et le supersonique. Le **nombre de Mach en est la mesure** : plus il est grand, moins l’air est prévenu à temps, plus il se comprime ou se détend.
 
 ### Ses effets avant toute onde de choc
-La dépression de l’extrados devient plus forte et plus pointue. L’air doit ensuite remonter vers la pression de l’arrière sur une pente plus raide : le **gradient de pression** devient plus défavorable et la couche limite se décolle plus tôt. Globalement, l’aile perd en capacité de portance. Par rapport à la basse vitesse :
+La dépression de l’extrados devient plus forte et plus pointue. L’air doit ensuite remonter vers la pression de l’arrière sur une pente plus raide : le **gradient de pression** (la vitesse à laquelle la pression change le long de l’aile) devient plus défavorable et la couche limite, fine pellicule d’air freinée par la surface, se décolle plus tôt. Globalement, l’aile perd en capacité de portance. Par rapport à la basse vitesse :
 - le CL maximal diminue ;
 - **αCRIT diminue** ;
 - la **vitesse de décrochage (IAS) augmente**, à masse et facteur de charge constants.
@@ -139847,7 +139847,7 @@ Pitfall: the temperature is used in kelvins, and it is that of the flight level,
 An airliner climbs at constant IAS, then at constant Mach number. The change is not a procedural detail: it avoids three hazards.
 
 ### At constant level and CAS, temperature does not change the Mach number
-The Mach number follows from two pressures: dynamic pressure, linked to CAS, and static pressure, linked to the flight level. If CAS and level are fixed, **the Mach number is fixed**, whatever the temperature.
+The Mach number follows from two pressures: dynamic pressure, linked to CAS (calibrated airspeed), and static pressure, linked to the flight level. If CAS and level are fixed, **the Mach number is fixed**, whatever the temperature.
 
 Another way to see it: in warmer air, TAS and the speed of sound both increase as √T. Their ratio does not change.
 
@@ -139889,7 +139889,7 @@ At 100 kt, air behaves like water: the fact that it can be compressed may be for
 **Compressibility** means that the **density of the air can change along a streamline**. It is taken into account from about **Mach 0.4**: in high subsonic, transonic and supersonic flow. The **Mach number is its measure**: the greater it is, the less the air is warned in time, and the more it is compressed or expanded.
 
 ### Its effects before any shock wave
-The suction on the upper surface becomes stronger and more peaked. The air must then return to the pressure of the rear along a steeper slope: the **pressure gradient** becomes more unfavourable and the boundary layer separates earlier. Overall, the wing loses lifting capability. Compared with low speed:
+The suction on the upper surface becomes stronger and more peaked. The air must then return to the pressure of the rear along a steeper slope: the **pressure gradient** (how fast the pressure changes along the wing) becomes more unfavourable and the boundary layer, the thin film of air slowed by the surface, separates earlier. Overall, the wing loses lifting capability. Compared with low speed:
 - the maximum CL decreases;
 - **αCRIT decreases**;
 - the **stall speed (IAS) increases**, at constant mass and load factor.
@@ -140157,7 +140157,7 @@ Un avion peut décrocher à une vitesse de croisière tout à fait normale, simp
 
 ### CL en fonction du Mach, à α constant
 1. **Du bas subsonique à un peu au-dessus de MCRIT**, le CL **augmente** : la compressibilité renforce la dépression de l’extrados.
-2. Puis l’onde de choc devient assez forte pour **décoller la couche limite** derrière elle. Le CL **chute** : c’est le **décrochage par onde de choc** (shock stall), à un α pourtant modéré.
+2. Puis l’onde de choc devient assez forte pour **décoller la couche limite** derrière elle. Le CL **chute** : c’est le **décrochage par onde de choc** (shock stall), à un α pourtant modéré. La couche limite est la fine pellicule d’air ralentie par le frottement contre l’aile ; quand elle se décolle, l’air ne suit plus la surface et la portance baisse.
 3. Vers Mach 1, les ondes ont atteint le bord de fuite, l’air se recolle : le CL remonte en partie.
 
 Une onde faible, juste au-dessus de MCRIT, ne fait donc pas tomber la portance.
@@ -140167,10 +140167,10 @@ Près de l’angle critique, il n’y a pas de phase favorable. Quand le Mach au
 
 ### L’IAS de décrochage et l’altitude
 On compare à masse, configuration et facteur de charge constants.
-- **À basse altitude**, le Mach au décrochage est faible : l’IAS de décrochage reste **pratiquement constante** quand on monte.
+- **À basse altitude**, le Mach au décrochage est faible : l’IAS (vitesse indiquée) de décrochage reste **pratiquement constante** quand on monte.
 - **À haute altitude**, la même IAS correspond à un Mach plus grand. CLMAX diminue, donc l’IAS de décrochage **augmente**.
 
-Exemple : au décrochage, CLMAX vaut 1,45 près du sol et 1,15 au FL 370. VS est multipliée par √(1,45 ÷ 1,15) = 1,12 : 140 kt deviennent 157 kt. En même temps, l’IAS correspondant à MMO diminue avec l’altitude : la marge se réduit des deux côtés.
+Exemple : au décrochage, CLMAX vaut 1,45 près du sol et 1,15 au FL 370. VS est multipliée par √(1,45 ÷ 1,15) = 1,12 : 140 kt deviennent 157 kt. En même temps, l’IAS correspondant à MMO (nombre de Mach maximal en exploitation) diminue avec l’altitude : la marge se réduit des deux côtés.
 
 **À retenir**
 - À α constant : CL augmente, puis chute quand l’onde décolle l’air.
@@ -140322,7 +140322,7 @@ An aeroplane can stall at a perfectly normal cruise speed, simply because the sh
 
 ### CL against Mach number, at constant α
 1. **From low subsonic to slightly above MCRIT**, CL **increases**: compressibility strengthens the suction on the upper surface.
-2. Then the shock wave becomes strong enough to **separate the boundary layer** behind it. CL **drops**: this is the **shock stall**, although α is moderate.
+2. Then the shock wave becomes strong enough to **separate the boundary layer** behind it. CL **drops**: this is the **shock stall**, although α is moderate. The boundary layer is the thin film of air slowed down by friction against the wing; when it separates, the air no longer follows the surface and lift falls.
 3. Close to Mach 1, the shocks have reached the trailing edge and the air reattaches: CL partly recovers.
 
 A weak shock, just above MCRIT, therefore does not make lift fall.
@@ -140332,10 +140332,10 @@ Close to the critical angle there is no favourable phase. As the Mach number inc
 
 ### Stall IAS and altitude
 The comparison is made at constant mass, configuration and load factor.
-- **At low altitude**, the Mach number at the stall is small: the stall IAS remains **practically constant** during the climb.
+- **At low altitude**, the Mach number at the stall is small: the stall IAS (indicated airspeed) remains **practically constant** during the climb.
 - **At high altitude**, the same IAS corresponds to a greater Mach number. CLMAX decreases, so the stall IAS **increases**.
 
-Example: at the stall, CLMAX is 1.45 near the ground and 1.15 at FL 370. VS is multiplied by √(1.45 ÷ 1.15) = 1.12: 140 kt becomes 157 kt. At the same time, the IAS corresponding to MMO decreases with altitude: the margin shrinks from both sides.
+Example: at the stall, CLMAX is 1.45 near the ground and 1.15 at FL 370. VS is multiplied by √(1.45 ÷ 1.15) = 1.12: 140 kt becomes 157 kt. At the same time, the IAS corresponding to MMO (maximum operating Mach number) decreases with altitude: the margin shrinks from both sides.
 
 **Remember**
 - At constant α: CL increases, then drops when the shock separates the flow.
@@ -140764,14 +140764,14 @@ Exemple : masse 20 000 kg, S = 60 m², CLMAX = 1,8, ρ = 1,225 kg/m³. Le poids 
 | **Flèche plus grande** | augmente | CLMAX plus faible |
 | **Altitude, à bas Mach** | constante | la même pression dynamique suffit ; la TAS augmente |
 
-À haute altitude, la compressibilité réduit CLMAX et l’IAS de décrochage augmente.
+À haute altitude, la compressibilité réduit CLMAX et l’IAS (vitesse indiquée) de décrochage augmente.
 
 Piège : la masse change la **vitesse** de décrochage, pas l’**angle** critique.
 
 **À retenir**
 - VS1G : portance maximale égale au poids. VSR n’est jamais plus faible.
 - Vitesse de décrochage : racine carrée de la masse, inverse de la racine de CLMAX.
-- Elle augmente avec un CG avancé, elle diminue avec la puissance.
+- Elle augmente avec un CG (centre de gravité) avancé, elle diminue avec la puissance.
 
 ## Le facteur de charge et le décrochage accéléré
 
@@ -140971,14 +140971,14 @@ At constant CLMAX and configuration, it varies as the **square root** of mass. E
 | **Greater sweep** | increases | lower CLMAX |
 | **Altitude, at low Mach number** | constant | the same dynamic pressure is enough; TAS increases |
 
-At high altitude, compressibility reduces CLMAX and the stall IAS increases.
+At high altitude, compressibility reduces CLMAX and the stall IAS (indicated airspeed) increases.
 
 Pitfall: mass changes the stall **speed**, not the critical **angle**.
 
 **Key points**
 - VS1G: maximum lift equal to weight. VSR is never lower.
 - Stall speed: square root of mass, inverse of the root of CLMAX.
-- It increases with a forward CG, it decreases with power.
+- It increases with a forward CG (centre of gravity), it decreases with power.
 
 ## Load factor and the accelerated stall
 
@@ -141909,12 +141909,12 @@ Vitesse indiquée **faible et presque stable**, taux de chute élevé, rotation 
 
 ### Deux origines
 - **Tremblement de basse vitesse** : α est trop grand, l’air se décolle comme avant tout décrochage.
-- **Tremblement de haute vitesse** (Mach buffet) : l’onde de choc de l’extrados devient assez forte pour **décoller la couche limite** derrière elle. Le sillage agité frappe l’empennage.
+- **Tremblement de haute vitesse** (Mach buffet) : l’onde de choc de l’extrados devient assez forte pour **décoller la couche limite** derrière elle. Le sillage agité frappe l’empennage. La couche limite est la fine pellicule d’air ralentie par le frottement contre l’aile ; quand elle se décolle, l’air ne suit plus la surface et la portance baisse.
 
 Ce second décollement a aussi un effet sur l’équilibre : le centre de poussée recule et la déflexion sur l’empennage diminue. L’avion **pique** : c’est la mise en piqué (Mach tuck). Les deux phénomènes ont donc la **même cause**.
 
 ### Au-delà de MMO
-MMO est la limite d’exploitation en Mach. Jusqu’à elle, en croisière rectiligne, aucun tremblement ne doit être perceptible, sauf celui qui prévient du décrochage (CS-25). Au-delà, on rencontre un **tremblement léger**, puis le début net du tremblement (buffet onset), puis des secousses fortes, des ailerons peu efficaces et une tendance à piquer. On réduit la poussée et on cabre doucement, sans brutalité : un facteur de charge plus grand aggraverait le décollement.
+MMO (nombre de Mach maximal en exploitation) est la limite d’exploitation en Mach. Jusqu’à elle, en croisière rectiligne, aucun tremblement ne doit être perceptible, sauf celui qui prévient du décrochage (CS-25). Au-delà, on rencontre un **tremblement léger**, puis le début net du tremblement (buffet onset), puis des secousses fortes, des ailerons peu efficaces et une tendance à piquer. On réduit la poussée et on cabre doucement, sans brutalité : un facteur de charge plus grand aggraverait le décollement.
 
 ### La marge au tremblement
 La **marge au tremblement** (buffet margin) est l’écart entre le vol présent et le début du tremblement. On la donne en facteur de charge. Tout ce qui augmente le CL nécessaire la réduit :
@@ -141987,7 +141987,7 @@ Aucun équipage ne veut décrocher. Il y arrive par une erreur, par l’atmosph�
 
 ### À basse altitude
 - **Orage, microrafale, cisaillement** : le vent de face se renforce, puis vient une descente d’air et un **vent arrière**. La vitesse indiquée chute. Tirer pour garder la trajectoire augmente α. Parade : éviter, retarder ; sinon pleine poussée, assiette ajustée sans dépasser l’alarme, sans changer la configuration.
-- **Turbulence** : une rafale **ascendante** augmente α d’un coup. L’angle ajouté a pour tangente la vitesse verticale de l’air divisée par la TAS. Exemple : 7 m/s à 80 m/s, soit 5°. Parade : vitesse de pénétration en turbulence.
+- **Turbulence** : une rafale **ascendante** augmente α d’un coup. L’angle ajouté a pour tangente la vitesse verticale de l’air divisée par la TAS (vitesse propre). Exemple : 7 m/s à 80 m/s, soit 5°. Parade : vitesse de pénétration en turbulence.
 - **Turbulence de sillage** : roulis imposé et α variable. Parade : distances de séparation, trajectoire au-dessus de celle de l’avion qui précède.
 - **Givrage** : αCRIT plus petit. Parade : dégivrage, vitesse majorée du manuel.
 
@@ -142103,12 +142103,12 @@ In the incipient phase, it is often enough to reduce α and bring the controls t
 
 ### Two origins
 - **Low-speed buffet**: α is too large, the air separates as before any stall.
-- **High-speed buffet** (Mach buffet): the shock wave on the upper surface becomes strong enough to **separate the boundary layer** behind it. The disturbed wake strikes the tailplane.
+- **High-speed buffet** (Mach buffet): the shock wave on the upper surface becomes strong enough to **separate the boundary layer** behind it. The disturbed wake strikes the tailplane. The boundary layer is the thin film of air slowed down by friction against the wing; when it separates, the air no longer follows the surface and lift falls.
 
 This second separation also affects balance: the centre of pressure moves aft and the downwash on the tailplane decreases. The aeroplane **pitches down**: this is Mach tuck. The two phenomena therefore have the **same cause**.
 
 ### Beyond MMO
-MMO is the operating limit in Mach number. Up to it, in straight cruise, no buffet should be perceptible, except the one that warns of the stall (CS-25). Beyond it come **light buffet**, then clear buffet onset, then strong shaking, weak ailerons and a tendency to pitch down. Reduce thrust and raise the nose gently, without abruptness: a higher load factor would make the separation worse.
+MMO (maximum operating Mach number) is the operating limit in Mach number. Up to it, in straight cruise, no buffet should be perceptible, except the one that warns of the stall (CS-25). Beyond it come **light buffet**, then clear buffet onset, then strong shaking, weak ailerons and a tendency to pitch down. Reduce thrust and raise the nose gently, without abruptness: a higher load factor would make the separation worse.
 
 ### The buffet margin
 The **buffet margin** is the gap between the present flight condition and buffet onset. It is given in load factor. Anything that increases the required CL reduces it:
@@ -142181,7 +142181,7 @@ No crew wants to stall. They get there through an error, the atmosphere or a mis
 
 ### At low altitude
 - **Thunderstorm, microburst, wind shear**: the headwind strengthens, then come a downdraught and a **tailwind**. Indicated airspeed drops. Pulling to hold the flight path increases α. Mitigation: avoid, delay; otherwise full thrust, attitude adjusted without going beyond the warning, no change of configuration.
-- **Turbulence**: an **upward** gust increases α at once. The tangent of the added angle is the vertical speed of the air divided by TAS. Example: 7 m/s at 80 m/s, or 5°. Mitigation: turbulence penetration speed.
+- **Turbulence**: an **upward** gust increases α at once. The tangent of the added angle is the vertical speed of the air divided by TAS (true airspeed). Example: 7 m/s at 80 m/s, or 5°. Mitigation: turbulence penetration speed.
 - **Wake turbulence**: imposed roll and varying α. Mitigation: separation distances, flight path above that of the preceding aeroplane.
 - **Icing**: smaller αCRIT. Mitigation: ice protection, increased speed from the manual.
 
@@ -142647,7 +142647,7 @@ Si on la réduit, tout s’inverse.
 
 **À retenir**
 - L’empennage annule la somme des moments de tangage.
-- CP derrière le CG : force vers le bas, plus grande quand l’IAS augmente.
+- CP derrière le CG : force vers le bas, plus grande quand l’IAS (vitesse indiquée) augmente.
 - Moteurs hauts : plus de poussée fait piquer.
 
 ## Le point neutre
@@ -142831,7 +142831,7 @@ If it is reduced, everything reverses.
 
 **Key points**
 - The tail cancels the sum of the pitching moments.
-- CP behind the CG: downward force, greater when IAS increases.
+- CP behind the CG: downward force, greater when IAS (indicated airspeed) increases.
 - High engines: more thrust pitches the nose down.
 
 ## The neutral point
@@ -143111,7 +143111,7 @@ L’avion est compensé à une vitesse : l’effort y est **nul**. On ne touche 
 Si l’on relâche doucement, l’avion revient vers la vitesse compensée. La CS-25 l’exige : à 7,5 % près en croisière, à 10 % près en montée, en approche et à l’atterrissage. L’écart restant vient surtout du frottement des commandes. Elle demande aussi une pente moyenne d’au moins 1 lbf (4 N) pour 6 kt.
 
 ### Lire la courbe
-L’effort est porté selon l’**IAS**, en général positif quand on tire. La courbe d’un avion stable **descend** et coupe zéro à la vitesse compensée. Une courbe qui monte révèle un avion instable en vitesse : il faudrait tirer pour voler plus vite.
+L’effort est porté selon l’**IAS** (vitesse indiquée), en général positif quand on tire. La courbe d’un avion stable **descend** et coupe zéro à la vitesse compensée. Une courbe qui monte révèle un avion instable en vitesse : il faudrait tirer pour voler plus vite.
 
 ### Ce qui change la pente
 - **CG vers l’avant** : pente **plus forte**, efforts plus grands.
@@ -143155,7 +143155,7 @@ Quatre changements à connaître :
 | altitude plus grande, même IAS | **diminue** |
 | compensation | ne change pas |
 
-- **Altitude** : pendant une manœuvre, l’avion tourne en tangage et l’empennage rencontre l’air sous un angle un peu plus grand, ce qui freine le mouvement. À grande altitude, la TAS est plus élevée pour la même IAS : cet angle est plus petit, le frein est plus faible, et l’effort aussi.
+- **Altitude** : pendant une manœuvre, l’avion tourne en tangage et l’empennage rencontre l’air sous un angle un peu plus grand, ce qui freine le mouvement. À grande altitude, la TAS (vitesse propre) est plus élevée pour la même IAS : cet angle est plus petit, le frein est plus faible, et l’effort aussi.
 - **Compensation** : elle déplace toute la droite. L’effort de départ change, mais pas la **pente**. Compenser à cabrer en virage serré supprime donc une partie de l’effort total qui prévenait la main.
 
 En croisière haute avec un centrage arrière, les deux effets s’ajoutent : on manœuvre avec douceur.
@@ -143300,7 +143300,7 @@ The aeroplane is trimmed at one speed: the force there is **zero**. The trim is 
 If the force is slowly released, the aeroplane returns towards the trim speed. CS-25 requires it: within 7.5% in cruise, within 10% in climb, approach and landing. The remaining difference comes mainly from friction in the controls. It also requires an average slope of at least 1 lbf (4 N) for 6 kt.
 
 ### Reading the curve
-Force is plotted against **IAS**, usually positive when pulling. The curve of a stable aeroplane **slopes down** and crosses zero at the trim speed. A curve that rises reveals an aeroplane unstable in speed: it would be necessary to pull to fly faster.
+Force is plotted against **IAS** (indicated airspeed), usually positive when pulling. The curve of a stable aeroplane **slopes down** and crosses zero at the trim speed. A curve that rises reveals an aeroplane unstable in speed: it would be necessary to pull to fly faster.
 
 ### What changes the slope
 - **CG moving forward**: **steeper** slope, greater forces.
@@ -143344,7 +143344,7 @@ Four changes to know:
 | higher altitude, same IAS | **decreases** |
 | trim | does not change |
 
-- **Altitude**: during a manoeuvre, the aeroplane rotates in pitch and the tail meets the air at a slightly larger angle, which slows the motion. At high altitude, TAS is higher for the same IAS: this angle is smaller, the brake is weaker, and so is the force.
+- **Altitude**: during a manoeuvre, the aeroplane rotates in pitch and the tail meets the air at a slightly larger angle, which slows the motion. At high altitude, TAS (true airspeed) is higher for the same IAS: this angle is smaller, the brake is weaker, and so is the force.
 - **Trim**: it shifts the whole line. The initial force changes, but not the **slope**. Trimming nose-up in a steep turn therefore removes part of the total force that was warning the hand.
 
 In high cruise with an aft CG, the two effects add up: manoeuvre gently.
@@ -144252,7 +144252,7 @@ On peut voir le même effet autrement. La **corde** joint le bord d’attaque au
 Un **plan horizontal monobloc** (all-flying tail) pivote en entier : il change **directement son angle d’attaque**, à cambrure constante. Il est très efficace, même derrière une onde de choc, et sa force est vive : il lui faut des efforts bien dosés.
 
 ### Force et vitesse
-À braquage égal, la force est proportionnelle à la pression dynamique, donc au **carré de l’IAS**. À vitesse réduite, il faut braquer davantage pour le même effet.
+À braquage égal, la force est proportionnelle à la pression dynamique, donc au **carré de l’IAS** (vitesse indiquée). À vitesse réduite, il faut braquer davantage pour le même effet.
 
 ### Les ailerons
 Les deux **ailerons** se braquent en **sens opposés**. Celui qui descend augmente la portance de son aile, celui qui monte la réduit. La différence, loin de l’axe longitudinal, crée le **moment de roulis**. Manche à droite : aileron droit levé, aileron gauche baissé.
@@ -144329,7 +144329,7 @@ Un avion de ligne possède plusieurs organes de roulis et ne s’en sert pas de 
 ### Le taux de roulis
 Le **taux de roulis** (roll rate) est la vitesse de variation de l’inclinaison, en degrés par seconde. L’avion ne s’emballe pas : l’aile qui descend voit son angle d’attaque augmenter, l’autre le voit diminuer. Cet **amortissement en roulis** finit par équilibrer les ailerons, et le taux se stabilise.
 
-À braquage égal, loin des effets de torsion et de Mach, ce taux établi est **proportionnel à la TAS**. Il augmente aussi avec le braquage et la surface des ailerons. Il est plus faible avec une **grande envergure**. Beaucoup de masse aux extrémités (carburant) retarde la mise en roulis.
+À braquage égal, loin des effets de torsion et de Mach, ce taux établi est **proportionnel à la TAS** (vitesse propre). Il augmente aussi avec le braquage et la surface des ailerons. Il est plus faible avec une **grande envergure**. Beaucoup de masse aux extrémités (carburant) retarde la mise en roulis.
 
 ### Ailerons internes et externes
 - Les ailerons **externes** ont un grand bras de levier : utiles à **basse vitesse**, volets sortis.
@@ -144449,7 +144449,7 @@ The same effect can be seen another way. The **chord line** joins the leading ed
 An **all-flying tail** pivots as a whole: it changes **its angle of attack directly**, at constant camber. It is very effective, even behind a shock wave, and its force is lively: it needs well-tuned stick forces.
 
 ### Force and speed
-At equal deflection, the force is proportional to dynamic pressure, hence to the **square of the IAS**. At reduced speed, more deflection is needed for the same effect.
+At equal deflection, the force is proportional to dynamic pressure, hence to the **square of the IAS** (indicated airspeed). At reduced speed, more deflection is needed for the same effect.
 
 ### The ailerons
 The two **ailerons** deflect in **opposite directions**. The one going down increases the lift of its wing, the one going up reduces it. The difference, far from the longitudinal axis, creates the **rolling moment**. Stick to the right: right aileron up, left aileron down.
@@ -144526,7 +144526,7 @@ An airliner has several roll controls and does not use them the same way at 140 
 ### Roll rate
 The **roll rate** is the rate of change of bank angle, in degrees per second. The aeroplane does not run away: the wing going down sees its angle of attack increase, the other sees it decrease. This **roll damping** ends up balancing the ailerons, and the rate settles.
 
-At equal deflection, away from twisting and Mach effects, this steady rate is **proportional to TAS**. It also increases with aileron deflection and area. It is lower with a **large span**. A lot of mass at the tips (fuel) delays the entry into the roll.
+At equal deflection, away from twisting and Mach effects, this steady rate is **proportional to TAS** (true airspeed). It also increases with aileron deflection and area. It is lower with a **large span**. A lot of mass at the tips (fuel) delays the entry into the roll.
 
 ### Inboard and outboard ailerons
 - **Outboard** ailerons have a long lever arm: useful at **low speed**, with flaps extended.
@@ -144865,7 +144865,7 @@ Dans une commande **entièrement assistée** (fully powered), le vérin fournit 
 ### La sensation artificielle
 Le manche serait aussi léger à 300 kt qu’au parking. On fabrique donc un effort :
 - un **ressort** : effort lié au **déplacement** du manche, identique à toute vitesse ;
-- un dispositif alimenté par la **pression dynamique** (q-feel) : pour un même déplacement, l’effort **augmente avec l’IAS**.
+- un dispositif alimenté par la **pression dynamique** (q-feel) : pour un même déplacement, l’effort **augmente avec l’IAS** (vitesse indiquée).
 
 Avantages : le pilote dose ses gestes, il ne **surcharge pas** la structure à grande vitesse, il ressent un écart à la vitesse compensée. Le constructeur choisit la loi d’effort, sans subir celle de l’air.
 
@@ -144889,7 +144889,7 @@ Avec une loi de **facteur de charge**, manche au neutre signifie 1 g, donc une t
 D’autres avions gardent une **stabilité en vitesse** : le nez cherche à retrouver la vitesse compensée, et le pilote compense comme sur un avion classique. Il faut donc savoir quelle loi on a en main.
 
 ### Connaître le centrage
-Le système mesure ou estime la position du CG. Avantages :
+Le système mesure ou estime la position du CG (centre de gravité). Avantages :
 - il **adapte le braquage** : même ordre, même réponse, que le centrage soit avant ou arrière ;
 - il ajuste les protections ;
 - il permet un CG **plus reculé** en croisière, par transfert de carburant : moins de force vers le bas à l’empennage, donc moins de traînée, sans quitter les limites approuvées.
@@ -145085,7 +145085,7 @@ In a **fully powered** control, the actuator supplies **all** the force; the pil
 ### Artificial feel
 The stick would be as light at 300 kt as when parked. A force is therefore manufactured:
 - a **spring**: force linked to stick **displacement**, the same at any speed;
-- a device fed by **dynamic pressure** (q-feel): for the same displacement, the force **increases with IAS**.
+- a device fed by **dynamic pressure** (q-feel): for the same displacement, the force **increases with IAS** (indicated airspeed).
 
 Advantages: the pilot measures out the inputs, does **not overload** the structure at high speed, and feels a departure from the trimmed speed. The manufacturer chooses the force law instead of enduring that of the air.
 
@@ -145109,7 +145109,7 @@ With a **load factor** law, stick neutral means 1 g, hence a flight path that is
 Other aeroplanes keep **speed stability**: the nose seeks the trimmed speed again, and the pilot trims as on a conventional aeroplane. One must therefore know which law is in hand.
 
 ### Knowing the CG
-The system measures or estimates the CG position. Advantages:
+The system measures or estimates the CG (centre of gravity) position. Advantages:
 - it **adapts the deflection**: same order, same response, whether the CG is forward or aft;
 - it adjusts the protections;
 - it allows a CG **further aft** in cruise, by transferring fuel: less downward force on the tail, hence less drag, without leaving the approved limits.
@@ -145398,7 +145398,7 @@ Le **flottement** (flutter) couple la **flexion** et la **torsion**, ou l’aile
 - Structure raide en torsion, commandes sans jeu, vérins irréversibles.
 
 ### La marge exigée
-La CS-25 (25.629) demande un avion **sans flottement jusqu’à VD/MD, augmentée de 15 % en EAS**, sans panne. L’ancienne CS-23 (amendement 4, 23.629) va jusqu’à **1,2 VD** par le calcul. Le pilote qui respecte **VNE** ou **VMO** reste loin de ces vitesses ; au-dessus, la marge fond.
+La CS-25 (25.629) demande un avion **sans flottement jusqu’à VD/MD, augmentée de 15 % en EAS** (équivalent de vitesse), sans panne. L’ancienne CS-23 (amendement 4, 23.629) va jusqu’à **1,2 VD** par le calcul. Le pilote qui respecte **VNE** ou **VMO** reste loin de ces vitesses ; au-dessus, la marge fond.
 
 Si une vibration apparaît : réduire la vitesse, en douceur, sans grand braquage.
 
@@ -145417,7 +145417,7 @@ Ce qui sort de l’avion prend l’air de face et doit tenir. D’où des limite
 Souvent, **VLO est plus basse que VLE**. En mouvement, les trappes sont ouvertes au vent, les jambes ne sont pas verrouillées et les vérins luttent contre l’air. Une fois le train verrouillé et les trappes refermées, l’ensemble supporte davantage. À la rentrée, l’air s’oppose souvent au vérin : la limite y est parfois plus basse encore.
 
 ### Les volets
-**VFE** (flaps **extended**) est la vitesse maximale volets sortis. Elle diminue quand le braquage augmente : il y a **une VFE par position**. Avant de changer de cran, on compare l’IAS à la VFE **du cran que l’on va prendre**.
+**VFE** (flaps **extended**) est la vitesse maximale volets sortis. Elle diminue quand le braquage augmente : il y a **une VFE par position**. Avant de changer de cran, on compare l’IAS (vitesse indiquée) à la VFE **du cran que l’on va prendre**.
 
 Avec les volets sortis, l’aile supporte aussi moins de facteur de charge : +2,0 dans les cas de calcul de la CS-25 et de l’ancienne CS-23.
 
@@ -145612,7 +145612,7 @@ At low speed, the structure absorbs this energy. Above the **critical speed**, t
 - Structure stiff in torsion, controls without play, irreversible actuators.
 
 ### The required margin
-CS-25 (25.629) requires an aeroplane **free from flutter up to VD/MD, increased by 15% in EAS**, without failure. The former CS-23 (Amendment 4, 23.629) goes up to **1.2 VD** by analysis. A pilot who respects **VNE** or **VMO** stays far from these speeds; above them, the margin melts away.
+CS-25 (25.629) requires an aeroplane **free from flutter up to VD/MD, increased by 15% in EAS** (equivalent airspeed), without failure. The former CS-23 (Amendment 4, 23.629) goes up to **1.2 VD** by analysis. A pilot who respects **VNE** or **VMO** stays far from these speeds; above them, the margin melts away.
 
 If a vibration appears: reduce speed, gently, without large deflections.
 
@@ -145631,7 +145631,7 @@ Whatever is extended from the aeroplane faces the air and must hold. Hence limit
 Often, **VLO is lower than VLE**. During movement, the doors are open to the wind, the legs are not locked and the actuators fight the air. Once the gear is locked and the doors closed, the whole can withstand more. During retraction, the air often opposes the actuator: the limit is sometimes lower still.
 
 ### The flaps
-**VFE** (flaps **extended**) is the maximum speed with flaps extended. It decreases as the deflection increases: there is **one VFE per position**. Before changing position, compare the IAS with the VFE **of the position about to be selected**.
+**VFE** (flaps **extended**) is the maximum speed with flaps extended. It decreases as the deflection increases: there is **one VFE per position**. Before changing position, compare the IAS (indicated airspeed) with the VFE **of the position about to be selected**.
 
 With flaps extended, the wing also withstands less load factor: +2.0 in the design cases of CS-25 and of the former CS-23.
 
@@ -146059,7 +146059,7 @@ Sans vrillage, une pale bien calée à 75 % du rayon aurait un α **trop petit, 
 
 **À retenir**
 - Portance et traînée : par rapport au vent relatif. Traction et couple : par rapport à l’axe.
-- Régime et calage constants, IAS en hausse : α, traction et couple diminuent.
+- Régime et calage constants, IAS (vitesse indiquée) en hausse : α, traction et couple diminuent.
 - Vrillage : calage plus fort au pied, pour un α presque uniforme.
 
 ## Calage fixe, calage variable, vitesse constante
